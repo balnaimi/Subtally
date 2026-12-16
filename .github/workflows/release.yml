@@ -25,10 +25,6 @@ jobs:
             os: windows-latest
             builder_args: --win nsis
             asset_glob: release/*.exe
-          - platform: macos
-            os: macos-latest
-            builder_args: --mac dmg
-            asset_glob: release/*.dmg
     env:
       CSC_IDENTITY_AUTO_DISCOVERY: 'false'
     steps:

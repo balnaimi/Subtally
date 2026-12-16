@@ -66,8 +66,10 @@ prereleases, picks the newest semantic version and selects the asset matching th
 (AppImage/DEB on Linux, EXE/MSI on Windows, DMG/ZIP on macOS). A failure returns `hasUpdate: false`
 with a network marker; the UI reports it quietly.
 
-The release tag is `v<version>`. `.github/workflows/release.yml` builds Linux, Windows and macOS
-artifacts on tag push and publishes them through `softprops/action-gh-release`.
+The release tag is `v<version>`. `.github/workflows/release.yml` builds the Linux and Windows
+artifacts on tag push and publishes them through `softprops/action-gh-release`; the separate
+`release-macos.yml` workflow builds the DMG and uploads it to the same release. A macOS job can sit
+in the hosted-runner queue without holding back the main release.
 
 ## Localisation
 
@@ -86,7 +88,9 @@ artifacts on tag push and publishes them through `softprops/action-gh-release`.
   settings and the unpacked native SQLite binary.
 - GitHub Actions:
   - `ci.yml` — install, typecheck, lint, coverage tests and production build.
-  - `release.yml` — build all three desktop targets on a `v*` tag and publish release assets.
+  - `release.yml` — build Linux and Windows packages on a `v*` tag and publish the GitHub Release.
+  - `release-macos.yml` — build the macOS DMG in a separate workflow and attach it to that release
+    when a hosted macOS runner is available, so macOS runner capacity never holds the release open.
   - `pages.yml` — deploy `site/` to GitHub Pages.
   - `codeql.yml` — scheduled and pull-request static analysis.
 - Dependabot keeps npm and GitHub Actions dependencies current.
