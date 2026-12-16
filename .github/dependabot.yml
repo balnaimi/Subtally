@@ -7,6 +7,7 @@ updates:
       day: monday
       time: '05:00'
     open-pull-requests-limit: 8
+    rebase-strategy: auto
     groups:
       npm-minor-and-patch:
         patterns:
@@ -31,3 +32,4 @@ updates:
       day: monday
       time: '05:30'
     open-pull-requests-limit: 5
+    rebase-strategy: auto
