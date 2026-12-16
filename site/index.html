@@ -1,0 +1,593 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Subtally — Subscriptions, tallied.</title>
+    <meta
+      name="description"
+      content="Subtally is a private, offline-first desktop tracker for subscriptions, renewals and payments. English-first with a complete Arabic translation."
+    />
+    <meta name="theme-color" content="#f2f5fb" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Subtally — Subscriptions, tallied." />
+    <meta
+      property="og:description"
+      content="A private, offline-first desktop tracker for subscriptions, renewals and payments."
+    />
+    <meta property="og:url" content="https://balnaimi.github.io/Subtally/" />
+    <meta property="og:image" content="https://balnaimi.github.io/Subtally/assets/og-image.png" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="ar_AR" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://balnaimi.github.io/Subtally/" />
+    <link rel="alternate" hreflang="en" href="https://balnaimi.github.io/Subtally/" />
+    <link rel="alternate" hreflang="ar" href="https://balnaimi.github.io/Subtally/?lang=ar" />
+    <link rel="alternate" hreflang="x-default" href="https://balnaimi.github.io/Subtally/" />
+    <link rel="icon" href="./assets/subtally-mark.svg" type="image/svg+xml" />
+    <link rel="icon" href="./assets/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="./assets/icon-180.png" />
+    <link rel="manifest" href="./site.webmanifest" />
+    <link
+      rel="preload"
+      href="./assets/fonts/sora-latin-700-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="./assets/fonts/manrope-latin-400-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./main.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main" data-i18n="skip.link">Skip to content</a>
+
+    <svg class="icon-sprite" aria-hidden="true" focusable="false">
+      <symbol id="i-arrow" viewBox="0 0 24 24">
+        <path d="M5 12h14M13 6l6 6-6 6" />
+      </symbol>
+      <symbol id="i-external" viewBox="0 0 24 24">
+        <path d="M14 4h6v6M20 4l-9 9M20 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h5" />
+      </symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="9" />
+        <path d="M3 12h18M12 3c2.6 2.4 4 5.5 4 9s-1.4 6.6-4 9c-2.6-2.4-4-5.5-4-9s1.4-6.6 4-9z" />
+      </symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24">
+        <rect x="3" y="5" width="18" height="16" rx="3" />
+        <path d="M8 3v4M16 3v4M3 10h18" />
+      </symbol>
+      <symbol id="i-card" viewBox="0 0 24 24">
+        <rect x="2" y="5" width="20" height="14" rx="3" />
+        <path d="M2 10h20M6 15h4" />
+      </symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24">
+        <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />
+      </symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+        <path d="M9 12l2 2 4-4" />
+      </symbol>
+      <symbol id="i-search" viewBox="0 0 24 24">
+        <circle cx="11" cy="11" r="7" />
+        <path d="M21 21l-4.3-4.3" />
+      </symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24">
+        <rect x="4" y="11" width="16" height="10" rx="3" />
+        <path d="M8 11V8a4 4 0 0 1 8 0v3" />
+      </symbol>
+      <symbol id="i-download" viewBox="0 0 24 24">
+        <path d="M12 3v12M7 10l5 5 5-5M4 21h16" />
+      </symbol>
+      <symbol id="i-terminal" viewBox="0 0 24 24">
+        <rect x="3" y="4" width="18" height="16" rx="2" />
+        <path d="M7 9l3 3-3 3M13 15h4" />
+      </symbol>
+      <symbol id="i-grid" viewBox="0 0 24 24">
+        <rect x="4" y="4" width="6" height="6" rx="1" />
+        <rect x="14" y="4" width="6" height="6" rx="1" />
+        <rect x="4" y="14" width="6" height="6" rx="1" />
+        <rect x="14" y="14" width="6" height="6" rx="1" />
+      </symbol>
+      <symbol id="i-monitor" viewBox="0 0 24 24">
+        <rect x="2" y="3" width="20" height="14" rx="2" />
+        <path d="M8 21h8M12 17v4" />
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="M20 6L9 17l-5-5" />
+      </symbol>
+    </svg>
+
+    <header class="site-header" id="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#top" aria-label="Subtally">
+          <img class="brand-mark" src="./assets/subtally-mark.svg" alt="" width="38" height="38" />
+          <span class="brand-word">Subtally<span class="brand-dot">.</span></span>
+        </a>
+        <nav class="site-nav" aria-label="Primary navigation" data-i18n-attr="aria-label:nav.aria">
+          <a href="#features" data-i18n="nav.features">Features</a>
+          <a href="#privacy" data-i18n="nav.privacy">Privacy</a>
+          <a href="#languages" data-i18n="nav.languages">Languages</a>
+          <a href="#download" data-i18n="nav.download">Download</a>
+        </nav>
+        <div class="header-actions">
+          <a class="github-link" href="https://github.com/balnaimi/Subtally" target="_blank" rel="noopener">
+            <span>GitHub</span>
+            <svg class="icon icon-sm" aria-hidden="true"><use href="#i-external" /></svg>
+          </a>
+          <button
+            class="lang-toggle"
+            id="lang-toggle"
+            type="button"
+            aria-label="Switch this page to Arabic"
+            data-i18n-attr="aria-label:lang.toggleAria"
+          >
+            <svg class="icon icon-sm" aria-hidden="true"><use href="#i-globe" /></svg>
+            <span data-i18n="lang.toggle">Arabic</span>
+          </button>
+          <a class="button button-primary button-small" href="https://github.com/balnaimi/Subtally/releases/latest">
+            <span data-i18n="nav.cta">Get Subtally</span>
+            <svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow" /></svg>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero" id="top">
+        <div class="hero-glow hero-glow-a" aria-hidden="true"></div>
+        <div class="hero-glow hero-glow-b" aria-hidden="true"></div>
+        <div class="hero-gridlines" aria-hidden="true"></div>
+        <div class="container hero-grid">
+          <div class="hero-copy reveal">
+            <p class="eyebrow" data-i18n="hero.badge">Offline-first desktop tracker</p>
+            <h1>
+              <span data-i18n="hero.titleLead">Subscriptions,</span>
+              <span class="highlight" data-i18n="hero.titleAccent">tallied.</span>
+            </h1>
+            <p class="hero-body" data-i18n="hero.body">
+              One calm place for renewals, trials and payment methods. No account, no cloud, no
+              noise — just your data on your device.
+            </p>
+            <div class="hero-actions">
+              <a class="button button-primary" href="https://github.com/balnaimi/Subtally/releases/latest">
+                <svg class="icon" aria-hidden="true"><use href="#i-download" /></svg>
+                <span data-i18n="hero.primary">Download for desktop</span>
+              </a>
+              <a class="button button-ghost" href="https://github.com/balnaimi/Subtally" target="_blank" rel="noopener">
+                <span data-i18n="hero.secondary">Explore the source</span>
+                <svg class="icon" aria-hidden="true"><use href="#i-external" /></svg>
+              </a>
+            </div>
+            <ul class="hero-chips" role="list">
+              <li><span data-i18n="hero.chip1">Local SQLite</span></li>
+              <li><span data-i18n="hero.chip2">No telemetry</span></li>
+              <li><span data-i18n="hero.chip3">English + Arabic</span></li>
+            </ul>
+            <p class="hero-platforms" data-i18n="hero.platforms">Linux · Windows · macOS</p>
+          </div>
+
+          <div class="hero-visual reveal" aria-hidden="true">
+            <div class="app-frame">
+              <div class="frame-bar">
+                <div class="frame-dots"><i></i><i></i><i></i></div>
+                <div class="frame-brand">
+                  <img src="./assets/subtally-mark.svg" alt="" width="20" height="20" />
+                  <span>Subtally</span>
+                </div>
+                <span class="frame-tag" data-i18n="mock.frameTag">Local workspace</span>
+              </div>
+              <div class="mini-app">
+                <div class="mini-topbar">
+                  <span class="mini-brand">Subtally<span>.</span></span>
+                  <div class="mini-nav">
+                    <span class="mini-nav-item active" data-i18n="mock.navHome">Home</span>
+                    <span class="mini-nav-item" data-i18n="mock.navAccounts">Accounts</span>
+                    <span class="mini-nav-item" data-i18n="mock.navPayments">Payments</span>
+                    <span class="mini-nav-item" data-i18n="mock.navInsights">Insights</span>
+                    <span class="mini-nav-item" data-i18n="mock.navSettings">Settings</span>
+                  </div>
+                  <span class="mini-add" data-i18n="mock.add">Add account</span>
+                </div>
+                <div class="mini-hero">
+                  <div>
+                    <span class="mini-eyebrow" data-i18n="mock.eyebrow">Home</span>
+                    <p class="mini-title" data-i18n="mock.title">Subscriptions, tallied.</p>
+                  </div>
+                  <img src="./assets/subtally-mark.svg" alt="" width="64" height="64" />
+                </div>
+                <div class="mini-stats">
+                  <div class="mini-stat">
+                    <span data-i18n="mock.stat1Label">Active accounts</span>
+                    <strong>12</strong>
+                  </div>
+                  <div class="mini-stat">
+                    <span data-i18n="mock.stat2Label">Due this month</span>
+                    <strong>4</strong>
+                    <small data-i18n="mock.stat2Meta">QAR 486</small>
+                  </div>
+                  <div class="mini-stat">
+                    <span data-i18n="mock.stat3Label">Due in 30 days</span>
+                    <strong>3</strong>
+                    <small data-i18n="mock.stat3Meta">QAR 310</small>
+                  </div>
+                  <div class="mini-stat">
+                    <span data-i18n="mock.stat4Label">Recurring</span>
+                    <strong>9</strong>
+                    <small data-i18n="mock.stat4Meta">monthly renewals</small>
+                  </div>
+                </div>
+                <div class="mini-panels">
+                  <div class="mini-panel">
+                    <div class="mini-panel-head">
+                      <span data-i18n="mock.panel1">Needs your attention</span>
+                      <span class="mini-link" data-i18n="mock.panel1Link">View all</span>
+                    </div>
+                    <div class="mini-row">
+                      <span class="mini-avatar mini-avatar-coral">N</span>
+                      <span class="mini-row-text">
+                        <strong data-i18n="mock.item1">Netflix Premium</strong>
+                        <small data-i18n="mock.item1Meta">Due today · QAR 62</small>
+                      </span>
+                      <span class="mini-pill" data-i18n="mock.markPaid">Mark paid</span>
+                    </div>
+                    <div class="mini-row">
+                      <span class="mini-avatar mini-avatar-lime">S</span>
+                      <span class="mini-row-text">
+                        <strong data-i18n="mock.item2">Spotify Family</strong>
+                        <small data-i18n="mock.item2Meta">Due in 3 days · QAR 35</small>
+                      </span>
+                    </div>
+                  </div>
+                  <div class="mini-panel">
+                    <div class="mini-panel-head">
+                      <span data-i18n="mock.panel2">Cash flow</span>
+                    </div>
+                    <div class="mini-cash">
+                      <span data-i18n="mock.cashLabel1">This month</span>
+                      <strong data-i18n="mock.cashValue1">QAR 486</strong>
+                      <span data-i18n="mock.cashLabel2">Next month</span>
+                      <strong data-i18n="mock.cashValue2">QAR 512</strong>
+                    </div>
+                    <div class="mini-bars">
+                      <i style="height: 46%"></i>
+                      <i style="height: 72%"></i>
+                      <i style="height: 58%"></i>
+                      <i style="height: 90%"></i>
+                      <i style="height: 66%"></i>
+                      <i style="height: 100%"></i>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="float-card float-card-a">
+              <svg class="icon" aria-hidden="true"><use href="#i-shield" /></svg>
+              <span data-i18n="hero.chip2">No telemetry</span>
+            </div>
+            <div class="float-card float-card-b">
+              <span class="dot"></span>
+              <span data-i18n="hero.chip1">Local SQLite</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="features">
+        <div class="container">
+          <header class="section-head reveal">
+            <p class="eyebrow" data-i18n="features.eyebrow">Everything in one place</p>
+            <h2 data-i18n="features.title">Built to keep you ahead of every renewal.</h2>
+            <p class="section-body" data-i18n="features.body">
+              Subtally follows the full life of a subscription: the date it renews, what it costs,
+              how you pay and how much it adds up to.
+            </p>
+          </header>
+          <div class="feature-grid">
+            <article class="feature-card reveal">
+              <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-calendar" /></svg></span>
+              <h3 data-i18n="features.renewalsTitle">Renewals that never sneak up</h3>
+              <p data-i18n="features.renewalsBody">
+                Due dates, billing cycles, trials and a clear “needs attention” view for what to pay
+                next.
+              </p>
+            </article>
+            <article class="feature-card reveal">
+              <span class="feature-icon feature-icon-blue"><svg class="icon" aria-hidden="true"><use href="#i-card" /></svg></span>
+              <h3 data-i18n="features.paymentsTitle">Payments that stay linked</h3>
+              <p data-i18n="features.paymentsBody">
+                Wallets, cards, expiry warnings, payment history and automatic snapshots.
+              </p>
+            </article>
+            <article class="feature-card reveal">
+              <span class="feature-icon feature-icon-blue"><svg class="icon" aria-hidden="true"><use href="#i-chart" /></svg></span>
+              <h3 data-i18n="features.insightsTitle">Numbers that make sense</h3>
+              <p data-i18n="features.insightsBody">
+                A 12-month cash-flow forecast, category budgets, price-change reports and duplicate
+                checks.
+              </p>
+            </article>
+            <article class="feature-card reveal">
+              <span class="feature-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield" /></svg></span>
+              <h3 data-i18n="features.privacyTitle">Private by design</h3>
+              <p data-i18n="features.privacyBody">
+                Local SQLite storage, optional PIN lock, encrypted backups and no telemetry.
+              </p>
+            </article>
+            <article class="feature-card reveal">
+              <span class="feature-icon feature-icon-blue"><svg class="icon" aria-hidden="true"><use href="#i-search" /></svg></span>
+              <h3 data-i18n="features.searchTitle">Fast, focused search</h3>
+              <p data-i18n="features.searchBody">
+                Full-text search across accounts, notes, tags and categories, plus a command
+                palette.
+              </p>
+            </article>
+            <article class="feature-card feature-card-featured reveal">
+              <span class="feature-icon feature-icon-lime"><svg class="icon" aria-hidden="true"><use href="#i-globe" /></svg></span>
+              <h3 data-i18n="features.languagesTitle">Two languages, one app</h3>
+              <p data-i18n="features.languagesBody">
+                English-first interface with a complete Arabic translation and right-to-left
+                layout.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-tight" id="privacy">
+        <div class="container">
+          <div class="privacy-panel reveal">
+            <div class="privacy-copy">
+              <p class="eyebrow eyebrow-light" data-i18n="privacy.eyebrow">Private by default</p>
+              <h2 data-i18n="privacy.title">Your subscriptions belong to you.</h2>
+              <p class="privacy-body" data-i18n="privacy.body">
+                Subtally never asks for an account and never phones home. Everything lives in a
+                SQLite database on your device; the only network call is an optional update check
+                against GitHub Releases.
+              </p>
+              <ul class="privacy-points" role="list">
+                <li>
+                  <span class="privacy-point-icon"><svg class="icon" aria-hidden="true"><use href="#i-lock" /></svg></span>
+                  <div>
+                    <h3 data-i18n="privacy.point1Title">Local SQLite storage</h3>
+                    <p data-i18n="privacy.point1Body">Every account, payment and setting stays on this device.</p>
+                  </div>
+                </li>
+                <li>
+                  <span class="privacy-point-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield" /></svg></span>
+                  <div>
+                    <h3 data-i18n="privacy.point2Title">Encrypted backups</h3>
+                    <p data-i18n="privacy.point2Body">
+                      Export to a folder you choose, with optional AES-256 encryption tied to your app PIN.
+                    </p>
+                  </div>
+                </li>
+                <li>
+                  <span class="privacy-point-icon"><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg></span>
+                  <div>
+                    <h3 data-i18n="privacy.point3Title">No telemetry</h3>
+                    <p data-i18n="privacy.point3Body">No analytics, no crash beacons and no third-party scripts.</p>
+                  </div>
+                </li>
+              </ul>
+            </div>
+            <aside class="flow-card">
+              <div class="flow-card-head">
+                <span class="flow-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield" /></svg></span>
+                <h3 data-i18n="privacy.flowTitle">How your data moves</h3>
+              </div>
+              <ol class="flow-list">
+                <li>
+                  <span class="flow-index">01</span>
+                  <div>
+                    <span class="flow-label" data-i18n="privacy.flow1Label">Subscriptions &amp; payments</span>
+                    <strong data-i18n="privacy.flow1Value">Local SQLite database</strong>
+                  </div>
+                </li>
+                <li>
+                  <span class="flow-index">02</span>
+                  <div>
+                    <span class="flow-label" data-i18n="privacy.flow2Label">Backups</span>
+                    <strong data-i18n="privacy.flow2Value">A folder you choose</strong>
+                  </div>
+                </li>
+                <li>
+                  <span class="flow-index">03</span>
+                  <div>
+                    <span class="flow-label" data-i18n="privacy.flow3Label">Updates</span>
+                    <strong data-i18n="privacy.flow3Value">GitHub Releases, optional</strong>
+                  </div>
+                </li>
+              </ol>
+              <p class="flow-note" data-i18n="privacy.flowNote">That is the whole list.</p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="languages">
+        <div class="container languages-grid">
+          <div class="languages-copy reveal">
+            <p class="eyebrow" data-i18n="languages.eyebrow">Bilingual by design</p>
+            <h2 data-i18n="languages.title">English first. Arabic one click away.</h2>
+            <p class="section-body" data-i18n="languages.body">
+              New installs start in English. The top-bar switch changes the entire interface —
+              labels, layout direction and dates — and remembers your choice.
+            </p>
+            <ul class="check-list" role="list">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg><span data-i18n="languages.point1">English by default</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg><span data-i18n="languages.point2">Complete Arabic translation</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check" /></svg><span data-i18n="languages.point3">Right-to-left layout</span></li>
+            </ul>
+          </div>
+          <div class="lang-card reveal">
+            <div class="lang-card-head">
+              <span class="lang-card-icon"><svg class="icon" aria-hidden="true"><use href="#i-globe" /></svg></span>
+              <span data-i18n="languages.demoCaption">The same screen, both directions.</span>
+            </div>
+            <div class="lang-demo" role="presentation">
+              <span class="lang-option is-active" data-lang-option="en" data-i18n="languages.optionEnglish">English</span>
+              <span class="lang-option" data-lang-option="ar" data-i18n="languages.optionArabic">Arabic</span>
+            </div>
+            <div class="lang-sample">
+              <span class="lang-sample-brand">Subtally<span>.</span></span>
+              <p data-i18n="languages.demoText">Subscriptions, tallied.</p>
+              <div class="lang-sample-bars" aria-hidden="true">
+                <i></i><i></i><i></i><i></i>
+              </div>
+            </div>
+            <p class="lang-note" data-i18n="languages.note">
+              Arabic lives in its own translation file, and nothing else in the codebase contains
+              Arabic text.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="download">
+        <div class="container">
+          <header class="section-head reveal">
+            <p class="eyebrow" data-i18n="download.eyebrow">Get Subtally</p>
+            <h2 data-i18n="download.title">Ready when you are.</h2>
+            <p class="section-body" data-i18n="download.body">
+              Download the latest build from GitHub Releases. Every release is compiled and
+              attached by GitHub Actions from a tagged commit.
+            </p>
+          </header>
+          <div class="download-grid">
+            <a class="download-card reveal" href="https://github.com/balnaimi/Subtally/releases/latest">
+              <span class="download-icon"><svg class="icon" aria-hidden="true"><use href="#i-terminal" /></svg></span>
+              <h3 data-i18n="download.linuxTitle">Linux</h3>
+              <span class="download-format" data-i18n="download.linuxFormat">AppImage</span>
+              <p data-i18n="download.linuxNote">Portable — chmod +x and run.</p>
+              <span class="download-cta"><span data-i18n="download.linuxCta">Get the AppImage</span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow" /></svg></span>
+            </a>
+            <a class="download-card reveal" href="https://github.com/balnaimi/Subtally/releases/latest">
+              <span class="download-icon download-icon-blue"><svg class="icon" aria-hidden="true"><use href="#i-grid" /></svg></span>
+              <h3 data-i18n="download.windowsTitle">Windows</h3>
+              <span class="download-format" data-i18n="download.windowsFormat">Installer (.exe)</span>
+              <p data-i18n="download.windowsNote">Standard setup, Start Menu shortcut included.</p>
+              <span class="download-cta"><span data-i18n="download.windowsCta">Get the installer</span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow" /></svg></span>
+            </a>
+            <a class="download-card reveal" href="https://github.com/balnaimi/Subtally/releases/latest">
+              <span class="download-icon download-icon-dark"><svg class="icon" aria-hidden="true"><use href="#i-monitor" /></svg></span>
+              <h3 data-i18n="download.macTitle">macOS</h3>
+              <span class="download-format" data-i18n="download.macFormat">DMG</span>
+              <p data-i18n="download.macNote">Unsigned: right-click the app and choose Open on first launch.</p>
+              <span class="download-cta"><span data-i18n="download.macCta">Get the DMG</span><svg class="icon icon-sm" aria-hidden="true"><use href="#i-arrow" /></svg></span>
+            </a>
+          </div>
+          <div class="download-footer reveal">
+            <a class="button button-primary" href="https://github.com/balnaimi/Subtally/releases/latest">
+              <span data-i18n="download.cta">Open latest release</span>
+              <svg class="icon" aria-hidden="true"><use href="#i-external" /></svg>
+            </a>
+            <p data-i18n="download.note">Source code is always available on GitHub.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section-tight" id="faq">
+        <div class="container faq-grid">
+          <header class="section-head faq-head reveal">
+            <p class="eyebrow" data-i18n="faq.eyebrow">Good to know</p>
+            <h2 data-i18n="faq.title">Questions, answered.</h2>
+            <p class="section-body">
+              <a href="https://github.com/balnaimi/Subtally/discussions" target="_blank" rel="noopener" data-i18n="faq.more">
+                More questions? Start a discussion
+              </a>
+            </p>
+          </header>
+          <div class="faq-list reveal">
+            <details class="faq-item">
+              <summary data-i18n="faq.q1">Is my data sent anywhere?</summary>
+              <p data-i18n="faq.a1">
+                No. Subtally is offline-first. Your subscriptions live in a local SQLite database;
+                only the optional update check contacts GitHub.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary data-i18n="faq.q2">Do I need an account?</summary>
+              <p data-i18n="faq.a2">
+                No account, no sign-in and no cloud sync. Subtally itself is free to use.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary data-i18n="faq.q3">Which platforms are supported?</summary>
+              <p data-i18n="faq.a3">
+                The release pipeline builds a Linux AppImage, a Windows installer and a macOS DMG.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary data-i18n="faq.q4">Can I use it in Arabic?</summary>
+              <p data-i18n="faq.a4">
+                Yes. The app and this page both have a language switch. English is the default;
+                Arabic is a complete translation with right-to-left support.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary data-i18n="faq.q5">How do backups work?</summary>
+              <p data-i18n="faq.a5">
+                Export plain or encrypted JSON backups to a folder you choose, then restore them on
+                the same or another device. Automatic backups and on-demand snapshots are included.
+              </p>
+            </details>
+            <details class="faq-item">
+              <summary data-i18n="faq.q6">Is Subtally open source?</summary>
+              <p data-i18n="faq.a6">
+                The source is public on GitHub under CC BY-NC-SA 4.0 — non-commercial use with
+                attribution and share-alike.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <a class="brand brand-light" href="#top" aria-label="Subtally">
+            <img class="brand-mark" src="./assets/subtally-mark.svg" alt="" width="38" height="38" />
+            <span class="brand-word">Subtally<span class="brand-dot">.</span></span>
+          </a>
+          <p class="footer-tagline" data-i18n="footer.tagline">Subscriptions, tallied.</p>
+          <p class="footer-description" data-i18n="footer.description">
+            A private, offline-first desktop tracker for subscriptions, renewals and payments.
+          </p>
+        </div>
+        <nav class="footer-col" aria-label="Product" data-i18n-attr="aria-label:footer.productAria">
+          <h3 data-i18n="footer.product">Product</h3>
+          <a href="#features" data-i18n="footer.features">Features</a>
+          <a href="https://github.com/balnaimi/Subtally/releases" data-i18n="footer.releases">Releases</a>
+          <a href="https://github.com/balnaimi/Subtally/blob/main/CHANGELOG.md" data-i18n="footer.changelog">Changelog</a>
+          <a href="#download" data-i18n="footer.download">Download</a>
+        </nav>
+        <nav class="footer-col" aria-label="Community" data-i18n-attr="aria-label:footer.communityAria">
+          <h3 data-i18n="footer.community">Community</h3>
+          <a href="https://github.com/balnaimi/Subtally" data-i18n="footer.github">GitHub</a>
+          <a href="https://github.com/balnaimi/Subtally/discussions" data-i18n="footer.discussions">Discussions</a>
+          <a href="https://github.com/balnaimi/Subtally/issues" data-i18n="footer.issues">Issues</a>
+          <a href="https://github.com/balnaimi/Subtally/blob/main/CONTRIBUTING.md" data-i18n="footer.contributing">Contributing</a>
+        </nav>
+        <nav class="footer-col" aria-label="Resources" data-i18n-attr="aria-label:footer.resourcesAria">
+          <h3 data-i18n="footer.resources">Resources</h3>
+          <a href="https://github.com/balnaimi/Subtally/blob/main/docs/PRIVACY.md" data-i18n="footer.privacy">Privacy</a>
+          <a href="https://github.com/balnaimi/Subtally/blob/main/SECURITY.md" data-i18n="footer.security">Security</a>
+          <a href="https://github.com/balnaimi/Subtally/blob/main/LICENSE" data-i18n="footer.license">License</a>
+          <a href="https://github.com/balnaimi/Subtally" data-i18n="footer.source">Source code</a>
+        </nav>
+      </div>
+      <div class="container footer-bottom">
+        <p data-i18n="footer.rights">© 2026 balnaimi. Subtally is released under CC BY-NC-SA 4.0.</p>
+        <p data-i18n="footer.built">Built with Electron, React and local SQLite.</p>
+      </div>
+    </footer>
+  </body>
+</html>

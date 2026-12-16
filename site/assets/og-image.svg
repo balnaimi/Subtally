@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <radialGradient id="lime" cx="82%" cy="8%" r="55%">
+      <stop offset="0%" stop-color="#c8f451" stop-opacity=".34"/>
+      <stop offset="100%" stop-color="#c8f451" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#080d19"/>
+      <stop offset="58%" stop-color="#142455"/>
+      <stop offset="128%" stop-color="#2e49f5"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1b2fcb"/>
+      <stop offset="100%" stop-color="#5b72ff"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M48 0H0V48" fill="none" stroke="white" stroke-opacity=".055" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <rect width="1200" height="630" fill="url(#lime)"/>
+  <g transform="translate(785 115) scale(0.7)">
+    <rect x="84" y="150" width="64" height="240" rx="32" fill="url(#bar)"/>
+    <rect x="184" y="150" width="64" height="240" rx="32" fill="url(#bar)"/>
+    <rect x="284" y="150" width="64" height="240" rx="32" fill="url(#bar)"/>
+    <rect x="384" y="150" width="64" height="240" rx="32" fill="url(#bar)"/>
+    <path d="M70 362 L448 150" stroke="#c8f451" stroke-width="58" stroke-linecap="round"/>
+  </g>
+  <g font-family="Noto Sans, Liberation Sans, sans-serif" fill="#ffffff">
+    <text x="88" y="176" font-size="34" font-weight="700" letter-spacing="-1">Subtally.</text>
+    <text x="88" y="300" font-size="68" font-weight="700" letter-spacing="-2">Subscriptions,</text>
+    <text x="88" y="378" font-size="68" font-weight="700" letter-spacing="-2">tallied.</text>
+    <text x="88" y="438" font-size="23" fill-opacity=".72">A private, offline-first desktop tracker</text>
+    <text x="88" y="472" font-size="23" fill-opacity=".72">for subscriptions, renewals and payments.</text>
+  </g>
+  <g font-family="Noto Sans, Liberation Sans, sans-serif" font-size="20" font-weight="700" fill="#ffffff">
+    <rect x="88" y="520" width="160" height="46" rx="23" fill="#ffffff" fill-opacity=".09" stroke="#ffffff" stroke-opacity=".16"/>
+    <text x="110" y="550" fill-opacity=".85">Local SQLite</text>
+    <rect x="260" y="520" width="180" height="46" rx="23" fill="#ffffff" fill-opacity=".09" stroke="#ffffff" stroke-opacity=".16"/>
+    <text x="282" y="550" fill-opacity=".85">No telemetry</text>
+    <rect x="452" y="520" width="230" height="46" rx="23" fill="#c8f451"/>
+    <text x="474" y="550" fill="#111a05">English + Arabic</text>
+  </g>
+</svg>

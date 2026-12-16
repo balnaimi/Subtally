@@ -1,0 +1,68 @@
+appId: com.balnaimi.subtally
+productName: Subtally
+copyright: Copyright © 2026 balnaimi
+directories:
+  buildResources: build
+  output: release
+files:
+  - '!**/*.map'
+  - '!src/**'
+  - '!electron.vite.config.{js,ts,mjs,cjs}'
+  - '!tsconfig.json'
+  - '!tsconfig.*.json'
+  - '!.npmrc'
+  - '!.npm-cache/**'
+  - '!.npm-logs/**'
+  - '!.electron-cache/**'
+  - '!.cache/**'
+  - '!tests/**'
+  - '!coverage/**'
+  - '!vitest.config.ts'
+  - '!eslint.config.mjs'
+  - '!build/**'
+  - '!release/**'
+  - '!dist/**'
+  - '!site/**'
+  - '!docs/**'
+  - '!**/*.md'
+asar: true
+# better-sqlite3 is a native module: rebuild it for Electron while packaging and
+# keep the .node binary outside the asar archive.
+npmRebuild: true
+asarUnpack:
+  - '**/*.node'
+extraResources:
+  - from: build/icon.png
+    to: icon.png
+linux:
+  target:
+    - AppImage
+  category: Office
+  synopsis: Private, offline-first subscription and payment tracker
+  description: Subtally keeps subscriptions, renewals, payment methods and budgets in a local, private desktop workspace.
+  syncDesktopName: true
+  icon: build/icons
+  executableName: subtally
+  maintainer: balnaimi <bghub@balnaimi.com>
+  vendor: balnaimi
+appImage:
+  artifactName: Subtally-${version}-linux-${arch}.${ext}
+win:
+  target:
+    - nsis
+  icon: build/icon.ico
+  artifactName: Subtally-Setup-${version}.${ext}
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  shortcutName: Subtally
+  uninstallDisplayName: Subtally
+mac:
+  target:
+    - dmg
+  icon: build/icon.icns
+  category: public.app-category.finance
+  artifactName: Subtally-${version}-mac-${arch}.${ext}
+dmg:
+  title: Subtally ${version}

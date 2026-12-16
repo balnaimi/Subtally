@@ -1,0 +1,118 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build ${{ matrix.platform }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: linux
+            os: ubuntu-latest
+            builder_args: --linux AppImage
+            asset_glob: release/*.AppImage
+          - platform: windows
+            os: windows-latest
+            builder_args: --win nsis
+            asset_glob: release/*.exe
+          - platform: macos
+            os: macos-latest
+            builder_args: --mac dmg
+            asset_glob: release/*.dmg
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build app
+        run: npm run build
+
+      - name: Package desktop app
+        run: npx electron-builder ${{ matrix.builder_args }} --publish never
+
+      - name: Smoke-test the packaged Linux app
+        if: matrix.platform == 'linux'
+        run: npm run smoke
+
+      - name: Collect release files and checksums
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist-assets
+          cp ${{ matrix.asset_glob }} dist-assets/
+          cd dist-assets
+          for file in *; do
+            sha256sum "$file" > "$file.sha256"
+          done
+          ls -lh
+
+      - name: Upload package
+        uses: actions/upload-artifact@v4
+        with:
+          name: subtally-${{ matrix.platform }}
+          path: dist-assets/
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    name: Publish GitHub Release
+    needs: build
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Download packages
+        uses: actions/download-artifact@v4
+        with:
+          path: release-assets
+          pattern: subtally-*
+          merge-multiple: true
+
+      - name: Extract release notes
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          import re
+
+          tag = '${{ github.ref_name }}'.lstrip('v')
+          changelog = pathlib.Path('CHANGELOG.md').read_text(encoding='utf-8')
+          match = re.search(
+              r'^## \[' + re.escape(tag) + r'\][^\n]*\n(.*?)(?=^## \[|\Z)',
+              changelog,
+              re.M | re.S,
+          )
+          body = match.group(1).strip() if match else f'Subtally {tag}'
+          pathlib.Path('release-notes.md').write_text(body + '\n', encoding='utf-8')
+          PY
+
+      - name: Publish release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: Subtally ${{ github.ref_name }}
+          body_path: release-notes.md
+          files: release-assets/*
+          fail_on_unmatched_files: true
+          overwrite_files: true
+          token: ${{ secrets.GITHUB_TOKEN }}

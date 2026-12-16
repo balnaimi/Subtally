@@ -1,0 +1,101 @@
+# Architecture
+
+Subtally is an Electron desktop application with three processes and one shared TypeScript layer.
+
+```
+src/
+├── main/       Electron main process — lifecycle, SQLite, backups, tray, reminders, IPC, updater
+├── preload/    contextBridge — exposes a narrow typed `window.api`
+├── shared/     types, date/format helpers, locales and settings keys used by both sides
+└── renderer/   React UI — pages, components, hooks, lib helpers, local SQLite access layer, CSS
+```
+
+## Process model
+
+- **Main** (`src/main/index.ts`) owns the database handle, migrations, backup exports/imports,
+  snapshots, PIN hashing, notifications, tray and window lifecycle. Electron's app identity is set
+  to `Subtally` before any user-data path is derived. On first launch, `profileMigration.ts` copies
+  a pre-5.0 profile database (`ishtarkati.db` under the old app-data folder) into the new profile
+  when the new database is absent, leaving the old folder untouched.
+- **Preload** (`src/preload/index.ts`) exposes `window.api` through `contextBridge`. Renderer sandbox,
+  context isolation and no Node integration are enforced by `createWindow()`. `src/preload/index.d.ts`
+  describes the bridge for TypeScript.
+- **Renderer** renders React 19 with a `HashRouter` so deep links work in Electron's `file://`
+  context. Pages are loaded lazily. The locale bootstrap loads the saved language (default English)
+  and the saved theme before the app shell renders.
+
+## Data layer
+
+- SQLite is provided by `better-sqlite3` in the main process. The database is
+  `app.getPath('userData')/subtally.db` with WAL mode and foreign keys on.
+- `src/main/migrations.ts` is the single ordered migration chain. `CURRENT_SCHEMA_VERSION` is 19 for
+  the 5.0 release; migrations are append-only. A pre-migration snapshot is written with
+  `VACUUM INTO` (or a file copy) before a schema upgrade touches an existing database.
+- The renderer's data access layer (`src/renderer/src/db/repo.ts`) calls a small set of generic
+  queries through IPC (`db:select`, `db:execute`, `db:executeTransaction`, `db:transaction`), keeping
+  SQL and domain logic close to the UI while the native handle stays in main.
+- FTS5 trigram triggers keep `subscriptions_fts` in sync for title, notes, account label, website
+  and tags. Search falls back to `LIKE` for terms too short for trigram matching.
+- `src/main/backup.ts` builds and restores full/partial JSON backups. `backupCrypto.ts` wraps a
+  backup in an AES-256-GCM envelope with scrypt key derivation. Both current and legacy
+  `ishtarkati-encrypted-backup` envelopes are accepted on read.
+- `autoBackup.ts` writes the latest snapshot after debounced data changes, keeps dated history, and
+  enforces retention. `snapshots.ts` lists and restores the pre-migration and pre-restore copies.
+
+## IPC surface
+
+`registerCoreIpc` handles the framework-level channels: app state/language, clipboard, external URL
+opening and the update check. Application channels cover database queries, backups, snapshots, PIN
+management, diagnostics and notifications. The bridge is the only way the renderer can reach the
+main process; it is typed in `src/shared/types.ts` and `src/shared/backupIPC.ts`.
+
+## Security boundaries
+
+- Renderer: sandboxed, context-isolated, no Node integration.
+- `shell.openExternal` only accepts `http:`, `https:` and `mailto:` URLs.
+- PINs are stored as salted scrypt hashes; attempts are rate-limited.
+- The update checker reads public GitHub Releases over HTTPS and degrades silently when offline.
+- No token or credential is baked into the app. The repository's GitHub token is not stored in the
+  project; the app needs no token at runtime.
+
+## Updates
+
+`src/main/updates.ts` calls
+`https://api.github.com/repos/balnaimi/Subtally/releases?per_page=30`, filters out drafts and
+prereleases, picks the newest semantic version and selects the asset matching the running platform
+(AppImage/DEB on Linux, EXE/MSI on Windows, DMG/ZIP on macOS). A failure returns `hasUpdate: false`
+with a network marker; the UI reports it quietly.
+
+The release tag is `v<version>`. `.github/workflows/release.yml` builds Linux, Windows and macOS
+artifacts on tag push and publishes them through `softprops/action-gh-release`.
+
+## Localisation
+
+- English source: `src/shared/locales/en.ts`; Arabic translation: `src/shared/locales/ar.ts`.
+- Both bundles include renderer UI strings, main-process dialog strings and currency names.
+- New installs seed `app_language = en`. A saved choice overrides it on every launch.
+- `i18n.ts` initialises i18next with English; `LocaleBootstrap` applies the persisted language and
+  sets `<html lang dir>`. All layouts use CSS logical properties.
+- The public site uses the same pattern with `site/locales/ar.json` and `site/main.js`.
+
+## Build and delivery
+
+- `electron-vite` builds main, preload and renderer into `out/`. React pages are lazy-loaded; the
+  renderer is minified with esbuild.
+- `electron-builder.yml` defines AppImage, NSIS installers and DMG images, icon resources, ASAR
+  settings and the unpacked native SQLite binary.
+- GitHub Actions:
+  - `ci.yml` — install, typecheck, lint, coverage tests and production build.
+  - `release.yml` — build all three desktop targets on a `v*` tag and publish release assets.
+  - `pages.yml` — deploy `site/` to GitHub Pages.
+  - `codeql.yml` — scheduled and pull-request static analysis.
+- Dependabot keeps npm and GitHub Actions dependencies current.
+
+## Tests
+
+- Vitest runs unit, integration and jsdom UI scenarios. `tests/harness/` builds the real schema in
+  memory and supplies a `window.api` that operates on it.
+- `tests/project-guards.test.ts` guards the visual identity, stylesheet helper coverage, the
+  English-only rule, the top-bar shell and package metadata.
+- `scripts/smoke-test.mjs` launches the packaged Linux build on a throwaway profile and verifies the
+  database, indexes, FTS triggers and search mutation paths before a release publishes it.

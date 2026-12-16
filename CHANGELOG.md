@@ -1,0 +1,88 @@
+# Changelog
+
+All notable changes to **Subtally** are documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project follows [Semantic Versioning](https://semver.org/).
+
+Release notes for a tag are extracted from the matching section of this file by
+`.github/workflows/release.yml`, which builds the desktop artifacts and attaches them to the
+GitHub release.
+
+## Versioning policy
+
+- **Major** (`X.0.0`) — a relaunch or a breaking change: storage format, IPC API, or behaviour that
+  requires user action.
+- **Minor** (`X.Y.0`) — new features or notable improvements.
+- **Patch** (`X.Y.Z`) — bug fixes, small UI tweaks and documentation.
+
+## [Unreleased]
+
+## [5.0.0] - 2026-12-16
+
+### Added
+
+- **A new identity.** The app is now **Subtally**, with a new transparent-background icon (four
+  tally bars crossed by an acid-lime slash) and an SVG source at `build/icon.svg`. The generator
+  emits PNG, ICO and ICNS assets, including the 16–1024 px Linux icon set.
+- **The Tally design system.** A full visual relaunch: cool-paper and ink surfaces, electric cobalt
+  for actions, acid lime for accents, Sora display type, Manrope UI type and IBM Plex Sans Arabic
+  for the Arabic locale. Light and dark themes were rebuilt from new tokens.
+- **A top command bar.** Navigation, search, quick-add, the theme switch and the language switch now
+  live in a responsive top bar; the fixed sidebar is gone. The shell also adds a high-contrast active
+  navigation pill and a compact footer status line.
+- **Redesigned screens.** New Home hero panel and metric cards, a split-screen onboarding flow, a
+  branded loading screen and lock screen, refreshed tables, forms, dialogs, toasts and empty states.
+- **English-first interface.** New installations open in English and Arabic is available from the top
+  bar. The onboarding flow no longer asks for a language before showing the welcome screen.
+- **GitHub-native delivery.** GitHub Actions now provide CI, a cross-platform release pipeline
+  (Linux AppImage, Windows NSIS, macOS DMG) and a GitHub Pages deployment.
+- **Public landing page.** `site/` is an English-first landing page with a one-click Arabic switch,
+  deployed to <https://balnaimi.github.io/Subtally/>.
+- **GitHub repository features.** Issue and pull-request templates, discussions guidance, a code of
+  conduct, a contributing guide, a security policy, Dependabot updates, CodeQL analysis and
+  CODEOWNERS.
+- **Project guards.** `tests/project-guards.test.ts` protects the Tally tokens, the top-bar shell,
+  stylesheet coverage, the new font stack and the rule that Arabic exists only in the Arabic locale
+  files.
+- **Legacy profile import.** The first 5.0 launch copies an existing pre-rename profile
+  (`ishtarkati.db` in the old app-data folder) into the new profile when no Subtally database exists.
+  Old encrypted backup files still open with their original passphrase.
+- Release checking now reads the GitHub Releases API and picks the asset that matches the running
+  platform.
+
+### Changed
+
+- Version 5.0.0; package name `subtally`; app id `com.balnaimi.subtally`; author identity
+  `balnaimi <bghub@balnaimi.com>`.
+- Native database, backup and diagnostics filenames and prefixes now use `subtally` (for example
+  `subtally.db`, `subtally-latest-<device>.json`, `subtally-backup-<device>-<stamp>.json`).
+- The app window title, tray tooltip, diagnostics report header and repository links point to
+  Subtally and its GitHub repository.
+- Onboarding, loading and lock screens now share one visual language instead of the previous
+  generic dialogs.
+- New installs seed the app language to English; a saved Arabic preference still wins when present.
+- The release script and workflow now target GitHub tags and attach the AppImage, installer and DMG
+  as GitHub release assets.
+
+### Removed
+
+- The desktop-standard theme (warm gray, maroon and gold), the 236 px sidebar, the Tajawal/Inter font
+  pairing and the screenshot-era sidebar footer controls.
+- The Forgejo CI and release workflows, the Forgejo update endpoint and all Forgejo repository links.
+- Arabic strings from English source files, tests and documentation. Arabic now lives only in
+  `src/shared/locales/ar.ts` and `site/locales/ar.json` (enforced by a guard test).
+- Hard-coded colours from components; every colour resolves through a token in `global.css`.
+
+### Fixed
+
+- The default language for the main-process UI strings is now English rather than Arabic.
+- The top-bar language switch is the single source of truth for document direction and language,
+  and it persists the choice in SQLite.
+
+### Compatibility
+
+- Existing account data is copied automatically on the first 5.0 launch when the old profile is
+  present. The old folder is left untouched.
+- Plain backups restore through the normal import dialog. Encrypted pre-5.0 backups are accepted by
+  the new reader even though new envelopes use the `subtally-encrypted-backup` format tag.

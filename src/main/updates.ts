@@ -1,0 +1,92 @@
+import { app } from 'electron'
+import type { UpdateInfo } from '../shared/types'
+import { compareVersions, latestReleaseInfo } from './version'
+
+/** GitHub API root used for release metadata. */
+export const UPDATE_API = 'https://api.github.com'
+/** Public repository that publishes Subtally's releases. */
+export const UPDATE_REPO = 'balnaimi/Subtally'
+
+interface RawRelease {
+  draft?: boolean
+  prerelease?: boolean
+  tag_name?: string
+  name?: string
+  html_url?: string
+  body?: string
+  assets?: Array<{ name?: string; browser_download_url?: string }>
+}
+
+/** Fetch the release list. Returns `null` when the server cannot be reached. */
+async function fetchReleases(): Promise<RawRelease[] | null> {
+  const controller = new AbortController()
+  const timer = setTimeout(() => controller.abort(), 8000)
+  try {
+    const res = await fetch(`${UPDATE_API}/repos/${UPDATE_REPO}/releases?per_page=30`, {
+      headers: {
+        Accept: 'application/vnd.github+json',
+        'X-GitHub-Api-Version': '2022-11-28',
+        'User-Agent': 'Subtally'
+      },
+      signal: controller.signal
+    })
+    if (!res.ok) return null
+    const data: unknown = await res.json()
+    return Array.isArray(data) ? (data as RawRelease[]) : null
+  } catch {
+    return null
+  } finally {
+    clearTimeout(timer)
+  }
+}
+
+/** Pick the asset that matches the running operating system, else the release page. */
+function pickDownloadUrl(release: RawRelease): string {
+  const assets = release.assets ?? []
+  const patterns: RegExp[] =
+    process.platform === 'win32'
+      ? [/\.exe$/i, /\.msi$/i]
+      : process.platform === 'darwin'
+        ? [/\.dmg$/i, /\.zip$/i]
+        : [/\.AppImage$/i, /\.deb$/i]
+  const match = assets.find((asset) =>
+    patterns.some((pattern) => pattern.test(asset.name ?? ''))
+  )
+  return match?.browser_download_url || release.html_url || assets[0]?.browser_download_url || ''
+}
+
+/**
+ * Check the GitHub Releases API for a newer version. Never throws: a failure
+ * degrades silently into `hasUpdate: false` with an `error` marker so the UI can
+ * distinguish "up to date" from "could not check".
+ */
+export async function checkForUpdates(): Promise<UpdateInfo> {
+  const currentVersion = app.getVersion()
+  const empty: UpdateInfo = {
+    currentVersion,
+    latestVersion: currentVersion,
+    hasUpdate: false,
+    name: '',
+    url: '',
+    sourceUrl: '',
+    notes: ''
+  }
+
+  const releases = await fetchReleases()
+  if (releases === null) return { ...empty, error: 'network' }
+
+  const latest = latestReleaseInfo(releases)
+  if (!latest) return empty
+
+  const raw = releases.find((r) => (r.tag_name || '').replace(/^v/i, '') === latest.tag) ?? {}
+
+  return {
+    currentVersion,
+    latestVersion: latest.tag,
+    hasUpdate: compareVersions(latest.tag, currentVersion) > 0,
+    name: latest.name,
+    url: pickDownloadUrl(raw),
+    sourceUrl: latest.sourceUrl,
+    notes: (raw.body ?? '').trim()
+  }
+}

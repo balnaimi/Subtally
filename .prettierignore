@@ -1,0 +1,12 @@
+node_modules
+out
+dist
+release
+coverage
+package-lock.json
+
+.cache
+.home
+.preview-profile
+site/assets/fonts
+site/assets/og-image.svg

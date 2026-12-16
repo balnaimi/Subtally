@@ -1,0 +1,50 @@
+name: Feature request
+description: Suggest a new capability or an improvement for Subtally.
+title: "[Feature]: "
+labels:
+  - enhancement
+  - triage
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for sharing an idea. Explain the problem first — the best solutions usually come from a concrete workflow.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+      description: Describe the situation where Subtally is missing something today.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: What would you like Subtally to do?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Other ways you have tried to solve this, or alternative designs you have in mind.
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Subscriptions and renewals
+        - Payments and cards
+        - Insights and budgets
+        - Backup, sync and recovery
+        - Design and accessibility
+        - Arabic translation
+        - GitHub, docs and tooling
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Extra context
+      description: Mockups, screenshots, links, or related issues are welcome.

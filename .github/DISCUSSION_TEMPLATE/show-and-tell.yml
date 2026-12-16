@@ -1,0 +1,16 @@
+title: "[Show and tell]: "
+labels:
+  - show-and-tell
+body:
+  - type: textarea
+    id: story
+    attributes:
+      label: What are you sharing?
+      description: A workflow, a design idea, a translation improvement, a screenshot set, or something you built with Subtally.
+    validations:
+      required: true
+  - type: textarea
+    id: screenshot
+    attributes:
+      label: Screenshots or links
+      description: Add images or links if they help explain your post.
