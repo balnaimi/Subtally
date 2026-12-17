@@ -30,6 +30,32 @@ instead of the old sidebar. English is now the default language; Arabic ships as
 **Live landing page:** <https://balnaimi.github.io/Subtally/> — English by default, with a one-click
 Arabic switch.
 
+## Why Subtally exists
+
+It starts with a sentence we all know: “That email is already registered.”
+
+You try to sign up for something new, and the website tells you that past-you has been here before.
+Past-you, unfortunately, kept no notes.
+
+I had accounts everywhere — games, AI tools, hosting, streaming, apps I tried once and apps I use
+every day. Some started free. Then a free plan quietly turned into a paid one. Each bill was small,
+the price of a coffee or a snack. But when they arrive every month from every direction, “small”
+becomes a number you can feel.
+
+So I built Subtally: one place to note every account, what it costs and when it renews. Nothing
+complicated — just an honest tally.
+
+Then I pointed it at my own life, and it got a little awkward. There were accounts I had forgotten.
+There were services I paid for and barely opened. “It’s only a few riyals” turned out to be a monthly
+collection I could have skipped.
+
+Subtally began as an experiment. It helped me tidy up my own subscriptions, and it felt only fair to
+share it. Maybe you’ll get the same useful surprise.
+
+If it helps you the way it helped me, it has done its job. Happy tallying.
+
+> See the illustrated tally on the [website version of the story](https://balnaimi.github.io/Subtally/#story).
+
 ## Highlights
 
 - **Renewals without surprises** — due dates, billing cycles, trials, pause/resume, and a "needs
@@ -173,4 +199,3 @@ Contributions are welcome — bug reports, translations, design feedback and pul
 
 Subtally is licensed under [CC BY-NC-SA 4.0](LICENSE): non-commercial use, attribution and
 share-alike. See [`LICENSE`](LICENSE) for the full text.
-

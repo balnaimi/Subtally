@@ -18,6 +18,12 @@ GitHub release.
 
 ## [Unreleased]
 
+### Added
+
+- **The origin story.** The landing page now has a "Why Subtally exists" section, presented as a
+  short story and an illustrated honest tally, available in English and Arabic. The same story is
+  also in the README.
+
 ## [5.0.0] - 2026-12-16
 
 ### Added
