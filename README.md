@@ -37,20 +37,25 @@ It starts with a sentence we all know: “That email is already registered.”
 You try to sign up for something new, and the website tells you that past-you has been here before.
 Past-you, unfortunately, kept no notes.
 
-I had accounts everywhere — games, AI tools, hosting, streaming, apps I tried once and apps I use
-every day. Some started free. Then a free plan quietly turned into a paid one. Each bill was small,
-the price of a coffee or a snack. But when they arrive every month from every direction, “small”
-becomes a number you can feel.
+The surprising part is that most of those accounts never cost a thing. I would visit a forum to reply
+to a thread, be asked to sign in, and only then discover an old account I had forgotten I ever made.
+Games, AI tools, hosting, streaming — some paid, many free. I did not need a wallet tracker; I needed
+a memory for every registration.
 
-So I built Subtally: one place to note every account, what it costs and when it renews. Nothing
-complicated — just an honest tally.
+Then there are the paid ones. A free plan quietly turns into a paid subscription, each bill small
+enough to ignore — a coffee here, a snack there. Sometimes I add a payment method to a family
+member's account, and I want to remember that too. Individually, everything looked small. Together,
+it added up.
+
+So I built Subtally: one place to record every account, paid or free, what it costs — if anything —
+how it is paid for and when it renews. Nothing complicated — just an honest tally.
 
 Then I pointed it at my own life, and it got a little awkward. There were accounts I had forgotten.
 There were services I paid for and barely opened. “It’s only a few riyals” turned out to be a monthly
 collection I could have skipped.
 
-Subtally began as an experiment. It helped me tidy up my own subscriptions, and it felt only fair to
-share it. Maybe you’ll get the same useful surprise.
+Subtally began as an experiment. It helped me tidy up my own accounts, and it felt only fair to share
+it. Maybe you’ll get the same useful surprise.
 
 If it helps you the way it helped me, it has done its job. Happy tallying.
 
