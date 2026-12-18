@@ -23,6 +23,7 @@ import Database from 'better-sqlite3'
 import { CURRENT_SCHEMA_VERSION, runMigrations } from './migrations'
 import { registerCoreIpc } from './ipc'
 import { registerBackupIpc } from './backupIpc'
+import { registerReportIpc } from './reportIpc'
 import { isManagedSnapshotPath, listSnapshots, restoreSnapshotFile } from './snapshots'
 import { electronUiStrings, electronFatalStartupDialog } from './uiLocale'
 import { migrateLegacyProfile } from './profileMigration'
@@ -160,7 +161,8 @@ function snapshotBeforeMigration(database: Database.Database, userDataDir: strin
   }
 }
 
-function openDatabase(): void {  const dir = app.getPath('userData')
+function openDatabase(): void {
+  const dir = app.getPath('userData')
   const fp = path.join(dir, 'subtally.db')
   try {
     db = new Database(fp)
@@ -375,7 +377,9 @@ function registerIpc(): void {
       locale: dbGetSetting(database, APP_LANGUAGE_KEY) ?? 'en',
       searchIndexed: Boolean(
         database
-          .prepare("SELECT 1 AS x FROM sqlite_master WHERE type = 'table' AND name = 'subscriptions_fts' LIMIT 1")
+          .prepare(
+            "SELECT 1 AS x FROM sqlite_master WHERE type = 'table' AND name = 'subscriptions_fts' LIMIT 1"
+          )
           .get()
       ),
       snapshots: listSnapshots(userDataDir),
@@ -495,6 +499,7 @@ function registerIpc(): void {
       if (db) scheduleBackupAfterDataChange(db)
     }
   )
+  registerReportIpc()
 
   ipcMain.handle('app:showWindow', () => {
     showMainWindow(win)

@@ -21,6 +21,7 @@ import { CategoryBudgetPanel } from '../components/insights/CategoryBudgetPanel'
 import { SummaryTab } from '../components/insights/SummaryTab'
 import { CalendarTab } from '../components/insights/CalendarTab'
 import { HistoryTab } from '../components/insights/HistoryTab'
+import { YearSummaryTab } from '../components/insights/YearSummaryTab'
 import { useInsightsData } from '../components/insights/useInsightsData'
 import {
   chipClass,
@@ -83,13 +84,7 @@ export function InsightsPage() {
   }, [])
   const budgetRows = useMemo(
     () =>
-      computeCategoryBudgets(
-        subs,
-        categories,
-        categoryLimits,
-        monthBounds.start,
-        monthBounds.end
-      ),
+      computeCategoryBudgets(subs, categories, categoryLimits, monthBounds.start, monthBounds.end),
     [subs, categories, categoryLimits, monthBounds]
   )
 
@@ -105,7 +100,8 @@ export function InsightsPage() {
           [
             ['summary', t('insights.tabSummary')] as const,
             ['calendar', t('insights.tabCalendar')] as const,
-            ['history', t('insights.tabHistory')] as const
+            ['history', t('insights.tabHistory')] as const,
+            ['year', t('insights.tabYear')] as const
           ] as const
         ).map(([id, label]) => (
           <button
@@ -194,6 +190,15 @@ export function InsightsPage() {
           setHistSubId={setHistSubId}
           histSort={histSort}
           setHistSort={setHistSort}
+        />
+      ) : null}
+
+      {tab === 'year' ? (
+        <YearSummaryTab
+          years={histYears}
+          primaryCode={primaryCode}
+          locale={locale}
+          dateLocale={dateLocale}
         />
       ) : null}
     </div>

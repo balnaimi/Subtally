@@ -59,6 +59,8 @@ const api = {
     ipcRenderer.invoke('backup:prepareImport', opts ?? {}),
   backupApplyImport: (payload: BackupImportApplyArgs): Promise<Result<unknown>> =>
     ipcRenderer.invoke('backup:applyImport', payload),
+  saveReportPdf: (defaultName?: string): Promise<Result<{ path: string }>> =>
+    ipcRenderer.invoke('report:savePdf', defaultName),
   /** Recovery copies the app took before a migration or a restore. */
   listSnapshots: (): Promise<SnapshotInfo[]> => ipcRenderer.invoke('backup:listSnapshots'),
   restoreSnapshot: (snapshotPath: string): Promise<Result<{ safetyPath: string | null }>> =>

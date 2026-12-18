@@ -88,7 +88,7 @@ export function useInsightsData(tab: MainTab) {
   }, [hydrate, reload])
 
   useEffect(() => {
-    if (tab !== 'history') return
+    if (tab !== 'history' && tab !== 'year') return
     void reloadHistory()
   }, [tab, reloadHistory])
 

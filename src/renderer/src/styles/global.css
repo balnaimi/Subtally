@@ -1164,7 +1164,11 @@ html[lang='ar'] .label {
   width: 120px;
   height: 120px;
   border-radius: 50%;
-  background: radial-gradient(circle, color-mix(in srgb, var(--accent) 18%, transparent), transparent 68%);
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--accent) 18%, transparent),
+    transparent 68%
+  );
   pointer-events: none;
 }
 
@@ -1571,7 +1575,11 @@ tbody tr:last-child td {
 }
 .due-bar-fill.due,
 .due-bar-fill.overdue {
-  background: linear-gradient(90deg, var(--danger), color-mix(in srgb, var(--danger) 55%, var(--warning)));
+  background: linear-gradient(
+    90deg,
+    var(--danger),
+    color-mix(in srgb, var(--danger) 55%, var(--warning))
+  );
 }
 
 .tone-danger {
@@ -2368,7 +2376,10 @@ html[lang='ar'] .onboarding-title {
   margin-inline: auto;
 }
 
-.grid, .grid-1, .grid-cols-2, .grid-cols-3 {
+.grid,
+.grid-1,
+.grid-cols-2,
+.grid-cols-3 {
   display: grid;
   gap: var(--gap, 12px);
 }
@@ -2571,7 +2582,7 @@ html[lang='ar'] .onboarding-title {
 }
 .no-marker::-webkit-details-marker {
   display: none;
-}/* Surfaces */
+} /* Surfaces */
 .bg-surface-2 {
   background: var(--surface-2);
 }
@@ -2624,7 +2635,7 @@ html[lang='ar'] .onboarding-title {
 }
 .last-no-border:last-child {
   border-bottom: none;
-}/* Text tones for status copy */
+} /* Text tones for status copy */
 .tone-success {
   color: var(--success);
 }
@@ -2636,7 +2647,7 @@ html[lang='ar'] .onboarding-title {
 }
 .text-primary {
   color: var(--primary-text);
-}/* Widths that are not part of the numeric scale */
+} /* Widths that are not part of the numeric scale */
 .max-w-xs {
   max-width: 20rem;
 }
@@ -2677,6 +2688,40 @@ html[lang='ar'] .onboarding-title {
 }
 .z-150 {
   z-index: 150;
+}
+
+@media print {
+  html,
+  body {
+    background: #fff !important;
+  }
+
+  body * {
+    visibility: hidden !important;
+  }
+
+  .report-print,
+  .report-print * {
+    visibility: visible !important;
+  }
+
+  .report-print {
+    position: absolute !important;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    width: 100%;
+    padding: 0;
+    color: #000;
+  }
+
+  .report-print .panel,
+  .report-print .stat-card {
+    box-shadow: none !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
 }
 
 /* ==========================================================================

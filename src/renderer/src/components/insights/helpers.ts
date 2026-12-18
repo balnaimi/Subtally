@@ -1,4 +1,4 @@
-export type MainTab = 'summary' | 'calendar' | 'history'
+export type MainTab = 'summary' | 'calendar' | 'history' | 'year'
 export type CalMode = 'year' | 'month'
 export type HistFilter = 'month' | 'subscription'
 export type HistSort = 'desc' | 'asc'

@@ -1754,6 +1754,88 @@ export async function loadPaymentHistoryByYear(): Promise<{ year: string; total:
   )
 }
 
+export interface YearReviewAccount {
+  id: number
+  title: string
+  total: number
+  count: number
+}
+
+export interface YearReviewMonth {
+  ym: string
+  total: number
+  count: number
+}
+
+export interface YearReview {
+  year: string
+  total: number
+  paymentCount: number
+  accountCount: number
+  accounts: YearReviewAccount[]
+  months: YearReviewMonth[]
+  priceChanges: PriceChangeRow[]
+}
+
+/** Payments, top accounts and price changes for one calendar year. */
+export async function loadYearReview(year: string): Promise<YearReview> {
+  const safeYear = /^\d{4}$/.test(year) ? year : String(new Date().getFullYear())
+  const start = `${safeYear}-01-01`
+  const end = `${String(Number(safeYear) + 1).padStart(4, '0')}-01-01`
+  const db = await getDb()
+  const [totalsRows, accountRows, monthRows, priceRows] = await Promise.all([
+    db.select<{ total: number; paymentCount: number; accountCount: number }>(
+      `SELECT COALESCE(SUM(amount_qar), 0) AS total,
+              COUNT(*) AS paymentCount,
+              COUNT(DISTINCT subscription_id) AS accountCount
+       FROM payment_events
+       WHERE paid_at >= $1 AND paid_at < $2`,
+      [start, end]
+    ),
+    db.select<{ id: number; title: string; total: number; count: number }>(
+      `SELECT pe.subscription_id AS id, s.title AS title,
+              COALESCE(SUM(pe.amount_qar), 0) AS total, COUNT(*) AS count
+       FROM payment_events pe
+       INNER JOIN subscriptions s ON s.id = pe.subscription_id
+       WHERE pe.paid_at >= $1 AND pe.paid_at < $2
+       GROUP BY pe.subscription_id, s.title
+       ORDER BY total DESC, s.title ASC
+       LIMIT 10`,
+      [start, end]
+    ),
+    db.select<YearReviewMonth>(
+      `SELECT substr(paid_at, 1, 7) AS ym,
+              COALESCE(SUM(amount_qar), 0) AS total, COUNT(*) AS count
+       FROM payment_events
+       WHERE paid_at >= $1 AND paid_at < $2
+       GROUP BY ym
+       ORDER BY ym ASC`,
+      [start, end]
+    ),
+    db.select<PriceChangeRow>(
+      `SELECT a.id, a.subscription_id, s.title AS subscription_title, s.currency_code,
+              a.old_value, a.new_value, a.changed_at
+       FROM subscription_audit_log a
+       INNER JOIN subscriptions s ON s.id = a.subscription_id
+       WHERE a.field_name = 'amount_original'
+         AND a.changed_at >= $1 AND a.changed_at < $2
+       ORDER BY a.changed_at DESC, a.id DESC
+       LIMIT 25`,
+      [start, end]
+    )
+  ])
+  const totals = totalsRows[0]
+  return {
+    year: safeYear,
+    total: Number(totals?.total ?? 0),
+    paymentCount: Number(totals?.paymentCount ?? 0),
+    accountCount: Number(totals?.accountCount ?? 0),
+    accounts: accountRows,
+    months: monthRows,
+    priceChanges: priceRows
+  }
+}
+
 export type PaymentHistoryDetailRow = {
   id: number
   subscription_id: number
