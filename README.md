@@ -88,7 +88,7 @@ Grab the latest installable from the [Releases](https://github.com/balnaimi/Subt
 | Windows | `Subtally-Setup-<version>.exe` |
 | macOS | `Subtally-<version>-mac-<arch>.dmg` |
 
-The release pipeline builds these with GitHub Actions from a version tag such as `v5.0.0`; the macOS DMG is produced by a separate workflow so macOS runner availability never blocks the release. Installers are currently
+The release pipeline builds these with GitHub Actions from a version tag such as `v5.1.0`; the macOS DMG is produced by a separate workflow so macOS runner availability never blocks the release. Installers are currently
 unsigned: on macOS, right-click the app and choose **Open** the first time; on Linux, mark the
 AppImage as executable:
 
@@ -138,7 +138,7 @@ language switch in the top bar (or **Settings → Language**) persists the choic
 
 ## Development
 
-Requirements: Node.js 20 or newer, npm, and a platform toolchain for the native SQLite module.
+Requirements: Node.js 22.22.2+, 24.15.0+, or 26.0.0+ (Node.js 26 LTS recommended), npm, and a platform toolchain for the native SQLite module.
 
 ```bash
 npm install          # installs dependencies and rebuilds better-sqlite3 for Electron
@@ -160,7 +160,7 @@ npm run package:mac     # DMG (run on macOS)
 ```
 
 `better-sqlite3` is a native module: `postinstall` rebuilds it for Electron, while `pretest` and
-`posttest` switch it to Node for the test run and back again. CI and the release workflow use Node 22.
+`posttest` switch it to Node for the test run and back again. CI and the release workflow use Node 26.
 
 ### Tests and guards
 

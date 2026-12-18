@@ -25,10 +25,9 @@ export default defineConfig({
       __APP_VERSION__: JSON.stringify(pkg.version)
     },
     build: {
-      // electron-vite ships the renderer with minification disabled, so the
-      // packaged app carried an unminified 1.18 MB entry bundle. esbuild is
-      // Vite's built-in minifier and needs no extra dependency.
-      minify: 'esbuild'
+      // electron-vite ships the renderer with minification disabled. Vite 8
+      // uses Oxc as its built-in minifier, so no extra dependency is needed.
+      minify: 'oxc'
     },
     plugins: [react()]
   }

@@ -20,7 +20,7 @@ requests are all welcome.
 
 ## Set up
 
-Requirements: Node.js 20 or newer, npm, Python and a native build toolchain for `better-sqlite3`.
+Requirements: Node.js 22.22.2+, 24.15.0+, or 26.0.0+ (Node.js 26 LTS recommended), npm, Python and a native build toolchain for `better-sqlite3`.
 
 ```bash
 git clone https://github.com/balnaimi/Subtally.git

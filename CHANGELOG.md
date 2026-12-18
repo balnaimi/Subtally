@@ -18,11 +18,24 @@ GitHub release.
 
 ## [Unreleased]
 
+## [5.1.0] - 2026-12-18
+
 ### Added
 
 - **The origin story.** The landing page now has a "Why Subtally exists" section, presented as a
   short story and an illustrated honest tally, available in English and Arabic. The same story is
   also in the README.
+
+### Changed
+
+- **Refreshed toolchain and dependencies.** Electron 45.8.2, electron-vite 6.0.0, Vite 8.4.4,
+  React 19.3.1, TypeScript 6.0.3, better-sqlite3 13.2.0, i18next 27.2.15, react-i18next 18.0.3,
+  jsdom 31.3.0, @testing-library/jest-dom 8.0.0, @types/node 26.6.12 and
+  @types/better-sqlite3 9.6.0. The renderer is now minified with Vite 8's built-in Oxc minifier.
+- **Node.js 26 LTS in CI.** CI and the release workflows use Node.js 26, and the development
+  toolchain supports Node.js 22.22+, 24.15+, or 26+.
+- **Dependabot policy.** Electron-family major upgrades are no longer ignored. TypeScript major
+  upgrades remain paused until typescript-eslint supports the TypeScript 7 compiler API.
 
 ## [5.0.0] - 2026-12-16
 

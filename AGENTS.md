@@ -5,7 +5,7 @@ Instructions for automated contributors working on **Subtally**.
 ## What this project is
 
 Subtally is an offline-first desktop tracker for subscriptions, renewals and payments.
-It is an Electron 44 + electron-vite 5 + React 19 + TypeScript 5.9 application. The UI has its
+It is an Electron 45 + electron-vite 6 + React 19 + TypeScript 6.0 application. The UI has its
 own **Tally** design system — do not reintroduce the old sidebar, warm-gray/maroon palette, or any
 other pre-5.0 visual language. The public landing page in `site/` is deployed to GitHub Pages.
 
@@ -24,7 +24,7 @@ other pre-5.0 visual language. The public landing page in `site/` is deployed to
   account data in diagnostics, tests or error messages.
 - **No emoji in the interface.** Use the fixed-size stroke icons in
   `src/renderer/src/icons.tsx`; add new glyphs there rather than inline SVGs.
-- **Fixed stack.** Electron 44, electron-vite 5, React 19, TypeScript, Vitest, CSS variables only
+- **Fixed stack.** Electron 45, electron-vite 6, React 19, TypeScript 6.0, Vitest, CSS variables only
   (no Tailwind, no CSS-in-JS, no component colour literals).
 
 ## Design system (Tally)
