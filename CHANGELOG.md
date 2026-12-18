@@ -18,6 +18,20 @@ GitHub release.
 
 ## [Unreleased]
 
+## [5.5.0] - 2026-12-19
+
+### Added
+
+- **Receipts and attachments.** Any account can carry PNG, JPEG, WebP or PDF receipts up to 10 MB
+  each. The detail page lists attachments with name, size and date, opens them in the system
+  viewer, and removes them with confirmation. File bytes live in the local database, so trash
+  snapshots restore them with the account and a merge moves them to the surviving account.
+- **Attachments in backups.** Backup export version 10 carries attachment bytes. Older v9 backups
+  still import; merge imports place receipts with the account they belong to. Encrypted backups
+  encrypt the receipts too.
+- **Temporary preview files.** Opening an attachment writes a copy to a temporary folder for the
+  system viewer; the app clears that folder on startup.
+
 ## [5.4.0] - 2026-12-19
 
 ### Added

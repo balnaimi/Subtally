@@ -74,6 +74,8 @@ If it helps you the way it helped me, it has done its job. Happy tallying.
   cancel, or delete them, and see the monthly recurring cost you removed. Review dates are saved.
 - **A trash with a memory** — deleted accounts, payments and audit history stay in a Trash tab for
   30 days, ready to restore from the app, while the undo toast remains available too.
+- **Receipts that travel with the account** — attach images or PDFs up to 10 MB to any account and
+  open them in the system viewer. Trash restores them, merges move them, and backups include them.
 - **Statements that reveal forgotten charges** — scan a bank or card CSV for merchants that repeat
   on a regular schedule, see likely matches among your accounts, and jump to a prefilled add form.
   Statement transactions are not stored.
@@ -103,7 +105,7 @@ Grab the latest installable from the [Releases](https://github.com/balnaimi/Subt
 | Windows | `Subtally-Setup-<version>.exe` |
 | macOS | `Subtally-<version>-mac-<arch>.dmg` |
 
-The release pipeline builds these with GitHub Actions from a version tag such as `v5.4.0`; the macOS DMG is produced by a separate workflow so macOS runner availability never blocks the release. Installers are currently
+The release pipeline builds these with GitHub Actions from a version tag such as `v5.5.0`; the macOS DMG is produced by a separate workflow so macOS runner availability never blocks the release. Installers are currently
 unsigned: on macOS, right-click the app and choose **Open** the first time; on Linux, mark the
 AppImage as executable:
 

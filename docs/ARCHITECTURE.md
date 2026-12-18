@@ -28,8 +28,8 @@ src/
 
 - SQLite is provided by `better-sqlite3` in the main process. The database is
   `app.getPath('userData')/subtally.db` with WAL mode and foreign keys on.
-- `src/main/migrations.ts` is the single ordered migration chain. `CURRENT_SCHEMA_VERSION` is 22 for
-  the 5.4 release; migrations are append-only. A pre-migration snapshot is written with
+- `src/main/migrations.ts` is the single ordered migration chain. `CURRENT_SCHEMA_VERSION` is 23 for
+  the 5.5 release; migrations are append-only. A pre-migration snapshot is written with
   `VACUUM INTO` (or a file copy) before a schema upgrade touches an existing database.
 - The renderer's data access layer (`src/renderer/src/db/repo.ts`) calls a small set of generic
   queries through IPC (`db:select`, `db:execute`, `db:executeTransaction`, `db:transaction`), keeping
@@ -37,7 +37,8 @@ src/
 - FTS5 trigram triggers keep `subscriptions_fts` in sync for title, notes, account label, login
   username, website and tags. The account holder is checked with `LIKE`; search falls back to
   `LIKE` for terms too short for trigram matching.
-- `src/main/backup.ts` builds and restores full/partial JSON backups. `backupCrypto.ts` wraps a
+- `src/main/backup.ts` builds and restores full/partial JSON backups. Export version 10 includes
+  attachments alongside accounts, payments, tags and audit rows. `backupCrypto.ts` wraps a
   backup in an AES-256-GCM envelope with scrypt key derivation. Both current and legacy
   `ishtarkati-encrypted-backup` envelopes are accepted on read.
 - `autoBackup.ts` writes the latest snapshot after debounced data changes, keeps dated history, and
@@ -47,9 +48,9 @@ src/
 
 `registerCoreIpc` handles the framework-level channels: app state/language, clipboard, external URL
 opening and the update check. Application channels cover database queries, backups, snapshots, PIN
-management, diagnostics, notifications and PDF report export. The bridge is the only way the
-renderer can reach the main process; it is typed in `src/shared/types.ts` and
-`src/shared/backupIPC.ts`.
+management, diagnostics, notifications, PDF report export and opening attached receipts. The
+bridge is the only way the renderer can reach the main process; it is typed in
+`src/shared/types.ts` and `src/shared/backupIPC.ts`.
 
 ## Security boundaries
 

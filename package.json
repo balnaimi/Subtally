@@ -1,6 +1,6 @@
 {
   "name": "subtally",
-  "version": "5.4.0",
+  "version": "5.5.0",
   "description": "Subtally — a private, offline-first desktop tracker for subscriptions, renewals and payments (Electron, SQLite, English-first with Arabic translation).",
   "desktopName": "subtally.desktop",
   "main": "./out/main/index.js",

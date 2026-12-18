@@ -14,6 +14,7 @@ All of the following is kept in a SQLite database on your device:
 - Amounts, currency codes, optional FX snapshots and payment events.
 - Payment methods: wallet services and account text, card brand/last four digits/expiry and
   description. Full card numbers are never requested by the app.
+- Receipts and invoices attached to accounts, including their original file names and bytes.
 - Settings: primary currency, language, theme, budget, reminders, backup configuration, device label
   and PIN status, including the optional idle auto-lock window. The PIN itself is stored only as a
   salted scrypt hash; attempts are rate-limited.
@@ -48,8 +49,9 @@ links to GitHub (for source, releases, discussions and issues) — following a l
 - Backups are readable JSON by default. You can enable AES-256-GCM encryption in Settings; the key
   is derived from the app-lock PIN you enter and the passphrase is held in memory only.
 - The recovery passphrase is never stored. If you lose it, the encrypted file cannot be opened.
-- Restoring a backup replaces or merges your local data as you choose. Snapshots of the database
-  before restores/migrations are kept under the app's user-data folder.
+- Restoring a backup replaces or merges your local data as you choose, including attachment bytes
+  when the backup contains them. Snapshots of the database before restores/migrations are kept
+  under the app's user-data folder.
 
 ## Imports and clipboard
 
@@ -60,6 +62,8 @@ links to GitHub (for source, releases, discussions and issues) — following a l
 - Bank and card statement CSVs are processed in memory. Transactions are not stored; the scan only
   creates the on-screen list of repeating merchants and compares them with your local accounts.
 - A year-in-review PDF is written only to the path you pick in the save dialog.
+- Opening an attachment writes a temporary copy for the system viewer. The app clears this
+  temporary folder the next time it starts.
 
 ## Diagnostics and logs
 
