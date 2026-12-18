@@ -138,6 +138,26 @@ export function cashflowByCategoryInRange(
     .sort((a, b) => b.amountPrimary - a.amountPrimary)
 }
 
+/** Projected primary-currency spend in a date range, grouped by account holder. */
+export function cashflowByHolderInRange(
+  subs: Array<CashflowSub & { holder?: string | null }>,
+  rangeStartDay: string,
+  rangeEndDay: string
+): { name: string; amountPrimary: number }[] {
+  const holderMap = new Map<string, number>()
+  for (const s of subs) {
+    const amt = s.amount_qar_snapshot
+    if (amt == null) continue
+    const n = listDueDatesInInclusiveRange(s, rangeStartDay, rangeEndDay).length
+    if (n === 0) continue
+    const holder = s.holder?.trim() || '—'
+    holderMap.set(holder, (holderMap.get(holder) ?? 0) + n * amt)
+  }
+  return [...holderMap.entries()]
+    .map(([name, amountPrimary]) => ({ name, amountPrimary }))
+    .sort((a, b) => b.amountPrimary - a.amountPrimary)
+}
+
 /** For a calendar year, total projected primary per month (1–12). */
 export function projectedTotalsByMonthIndex(subs: CashflowSub[], year: number): number[] {
   const totals = new Array(12).fill(0)

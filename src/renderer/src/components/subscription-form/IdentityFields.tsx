@@ -46,6 +46,21 @@ export function IdentityFields({ v, setField }: { v: SubscriptionFormValues; set
       ) : null}
 
       <div>
+        <label className="label" htmlFor="field-holder">
+          {t('form.holder')}
+        </label>
+        <input
+          id="field-holder"
+          className="input"
+          value={v.holder}
+          onChange={(e) => setField('holder', e.target.value)}
+          placeholder={t('form.holderPlaceholder')}
+          autoComplete="off"
+        />
+        <p className="mt-s6 fs-12 muted">{t('form.holderHint')}</p>
+      </div>
+
+      <div>
         <label className="label" htmlFor="field-loginusername">
           {t('form.loginUsername')}
         </label>

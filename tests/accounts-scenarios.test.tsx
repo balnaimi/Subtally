@@ -38,7 +38,8 @@ const L = {
   paymentsSectionHeading: text('detail.payments'),
   stopPayConfirmBtn: text('detail.stopPayConfirmBtn'),
   mergeIntoThis: text('accounts.mergeIntoThis'),
-  mergeConfirmBtn: text('accounts.mergeConfirmBtn')
+  mergeConfirmBtn: text('accounts.mergeConfirmBtn'),
+  holder: text('form.holder')
 }
 
 let db: TestDb
@@ -170,6 +171,7 @@ describe('accounts scenarios', () => {
     await user.click(screen.getByRole('button', { name: L.payPaid }))
     await user.type(field(L.serviceName), 'Netflix Premium')
     await user.type(screen.getByPlaceholderText(L.websitePlaceholder), 'netflix.com')
+    await user.type(field(L.holder), 'A friend')
     fireEvent.change(field(L.startDate), { target: { value: '2026-03-01' } })
     await user.type(field(L.amount), '49.99')
 
@@ -187,6 +189,7 @@ describe('accounts scenarios', () => {
       start_date: string
       next_due_date: string
       website_url: string
+      holder: string | null
       cancelled_at: string | null
     }>('SELECT * FROM subscriptions')
     expect(saved.title).toBe('Netflix Premium')
@@ -197,6 +200,7 @@ describe('accounts scenarios', () => {
     expect(saved.start_date).toBe('2026-03-01')
     expect(saved.next_due_date).toBe('2026-04-01')
     expect(saved.website_url).toContain('netflix.com')
+    expect(saved.holder).toBe('A friend')
     expect(saved.cancelled_at).toBeNull()
   })
 

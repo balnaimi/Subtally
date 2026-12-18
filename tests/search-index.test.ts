@@ -150,8 +150,11 @@ describe('buildSubscriptionQuery with the index', () => {
   it('consults the FTS table and keeps one value per placeholder', () => {
     const { sql, args } = buildSubscriptionQuery({ search: 'netflix', ftsIndex: true })
     expect(sql).toContain('subscriptions_fts MATCH')
-    expect(args).toHaveLength(2)
+    expect(args).toHaveLength(3)
     expect(args[0]).toBe('"netflix"')
+    expect(args[1]).toBe('%netflix%')
+    expect(args[2]).toBe('%netflix%')
+    expect(sql).toContain('s.holder')
     expect((sql.match(/\$\d+/g) ?? []).length).toBe(args.length)
   })
 
@@ -163,6 +166,7 @@ describe('buildSubscriptionQuery with the index', () => {
   it('uses the portable LIKE scan when the caller has no index', () => {
     const { sql, args } = buildSubscriptionQuery({ search: 'netflix' })
     expect(sql).not.toContain('subscriptions_fts')
-    expect(args).toHaveLength(6)
+    expect(args).toHaveLength(7)
+    expect(sql).toContain('s.holder')
   })
 })

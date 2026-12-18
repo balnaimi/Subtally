@@ -118,6 +118,11 @@ export function AccountRow({
                 {s.account_label.trim()}
               </button>
             ) : null}
+            {s.holder?.trim() ? (
+              <span className="max-w-full truncate">
+                {t('detail.holder')}: {s.holder.trim()}
+              </span>
+            ) : null}
             {!free ? <span className="grow-0">{billingLabel(s.billing_model)}</span> : null}
           </div>
           {!free && s.next_due_date ? (

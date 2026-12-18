@@ -13,6 +13,7 @@ import {
 } from '../lib/schedule'
 import {
   cashflowByCategoryInRange,
+  cashflowByHolderInRange,
   countAndSumCashflowInRange,
   isoCalendarMonthBounds
 } from '../lib/cashflowProjection'
@@ -461,15 +462,17 @@ export function buildSubscriptionQuery(filters: {
       // exactly the set of rows the all-`LIKE` version matched.
       const pFts = next(toFtsPhrase(term))
       const pCategory = sqlLikeContains(term, next)
+      const pHolder = sqlLikeContains(term, next)
       clauses.push(
-        `(s.id IN (SELECT rowid FROM ${SUBSCRIPTIONS_FTS_TABLE} WHERE ${SUBSCRIPTIONS_FTS_TABLE} MATCH ${pFts}) OR IFNULL(c.name,'') LIKE ${pCategory} ESCAPE '\\')`
+        `(s.id IN (SELECT rowid FROM ${SUBSCRIPTIONS_FTS_TABLE} WHERE ${SUBSCRIPTIONS_FTS_TABLE} MATCH ${pFts}) OR IFNULL(c.name,'') LIKE ${pCategory} ESCAPE '\\' OR IFNULL(s.holder,'') LIKE ${pHolder} ESCAPE '\\')`
       )
     } else {
       const escaped = term.replace(/[%_\\]/g, (c) => `\\${c}`)
       const pat = `%${escaped}%`
       // One bound parameter per placeholder: reusing a single `$n` six times made
       // SQLite see six placeholders and one value, so every search threw.
-      const [pTitle, pNotes, pLabel, pSite, pCategory, pTags] = [
+      const [pTitle, pNotes, pLabel, pHolder, pSite, pCategory, pTags] = [
+        next(pat),
         next(pat),
         next(pat),
         next(pat),
@@ -478,7 +481,7 @@ export function buildSubscriptionQuery(filters: {
         next(pat)
       ]
       clauses.push(
-        `(s.title LIKE ${pTitle} ESCAPE '\\' OR IFNULL(s.notes,'') LIKE ${pNotes} ESCAPE '\\' OR IFNULL(s.account_label,'') LIKE ${pLabel} ESCAPE '\\' OR IFNULL(s.website_url,'') LIKE ${pSite} ESCAPE '\\' OR IFNULL(c.name,'') LIKE ${pCategory} ESCAPE '\\' OR IFNULL(s.tags,'') LIKE ${pTags} ESCAPE '\\')`
+        `(s.title LIKE ${pTitle} ESCAPE '\\' OR IFNULL(s.notes,'') LIKE ${pNotes} ESCAPE '\\' OR IFNULL(s.account_label,'') LIKE ${pLabel} ESCAPE '\\' OR IFNULL(s.holder,'') LIKE ${pHolder} ESCAPE '\\' OR IFNULL(s.website_url,'') LIKE ${pSite} ESCAPE '\\' OR IFNULL(c.name,'') LIKE ${pCategory} ESCAPE '\\' OR IFNULL(s.tags,'') LIKE ${pTags} ESCAPE '\\')`
       )
     }
   }
@@ -605,6 +608,19 @@ export async function loadAllAccountEmails(): Promise<{ email: string; count: nu
   )
 }
 
+/** Distinct account holders of active accounts, for the list filter. */
+export async function loadAllAccountHolders(): Promise<{ holder: string; count: number }[]> {
+  const db = await getDb()
+  return db.select<{ holder: string; count: number }>(
+    `SELECT MIN(holder) AS holder, COUNT(*) AS count
+     FROM subscriptions
+     WHERE cancelled_at IS NULL
+       AND holder IS NOT NULL AND TRIM(holder) != ''
+     GROUP BY LOWER(TRIM(holder))
+     ORDER BY holder ASC`
+  )
+}
+
 /** @deprecated Use loadAllAccountEmails */
 export async function loadFreeAccountEmails(): Promise<{ email: string; count: number }[]> {
   return loadAllAccountEmails()
@@ -660,6 +676,7 @@ export async function insertSubscription(row: {
   end_date: string | null
   is_domain: number
   account_label: string | null
+  holder: string | null
   credit_card_id: number | null
   wallet_method_id: number | null
   tags: string | null
@@ -677,11 +694,11 @@ export async function insertSubscription(row: {
     `INSERT INTO subscriptions (
       title, notes, website_url, category_id, billing_model, interval_unit, interval_months,
       interval_count, auto_renew, amount_original, currency_code, amount_qar_snapshot, fx_rate_used, fx_quote_at,
-      start_date, next_due_date, end_date, is_domain, tags, account_label, credit_card_id, wallet_method_id,
-      cancelled_at, trial_ends_on, renewal_cancelled, platform_type, login_username, login_phone,
-      recovery_contact, recovery_contact_kind, created_at, updated_at
+      start_date, next_due_date, end_date, is_domain, tags, account_label, holder, credit_card_id,
+      wallet_method_id, cancelled_at, trial_ends_on, renewal_cancelled, platform_type, login_username,
+      login_phone, recovery_contact, recovery_contact_kind, created_at, updated_at
     ) VALUES (
-      $1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23,$24,$25,$26,$27,$28,$29,$30,$31,$32
+      $1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23,$24,$25,$26,$27,$28,$29,$30,$31,$32,$33
     )`,
     [
       row.title,
@@ -704,6 +721,7 @@ export async function insertSubscription(row: {
       row.is_domain,
       row.tags,
       row.account_label,
+      row.holder,
       row.credit_card_id,
       row.wallet_method_id,
       null,
@@ -745,6 +763,7 @@ export interface SubscriptionUpdateRow {
   end_date: string | null
   is_domain: number
   account_label: string | null
+  holder: string | null
   credit_card_id: number | null
   wallet_method_id: number | null
   tags: string | null
@@ -763,11 +782,11 @@ const SUBSCRIPTION_UPDATE_SQL = `UPDATE subscriptions SET
       billing_model = $5, interval_unit = $6, interval_months = $7, interval_count = $8, auto_renew = $9,
       amount_original = $10, currency_code = $11, amount_qar_snapshot = $12,
       fx_rate_used = $13, fx_quote_at = $14, start_date = $15, next_due_date = $16,
-      end_date = $17, is_domain = $18, tags = $19, account_label = $20, credit_card_id = $21,
-      wallet_method_id = $22, trial_ends_on = $23, renewal_cancelled = $24,
-      platform_type = $25, login_username = $26, login_phone = $27,
-      recovery_contact = $28, recovery_contact_kind = $29, updated_at = $30
-    WHERE id = $31`
+      end_date = $17, is_domain = $18, tags = $19, account_label = $20, holder = $21,
+      credit_card_id = $22, wallet_method_id = $23, trial_ends_on = $24,
+      renewal_cancelled = $25, platform_type = $26, login_username = $27, login_phone = $28,
+      recovery_contact = $29, recovery_contact_kind = $30, updated_at = $31
+    WHERE id = $32`
 
 function subscriptionUpdateParams(
   row: SubscriptionUpdateRow,
@@ -795,6 +814,7 @@ function subscriptionUpdateParams(
     row.is_domain,
     row.tags,
     row.account_label,
+    row.holder,
     row.credit_card_id,
     row.wallet_method_id,
     row.trial_ends_on,
@@ -1183,6 +1203,7 @@ export async function mergeSubscriptionInto(keepId: number, mergeId: number): Pr
     end_date: pickMergedText(keep.end_date, merge.end_date),
     is_domain: keep.is_domain || merge.is_domain ? 1 : 0,
     account_label: pickMergedText(keep.account_label, merge.account_label),
+    holder: pickMergedText(keep.holder, merge.holder),
     credit_card_id: keep.credit_card_id ?? merge.credit_card_id,
     wallet_method_id: keep.wallet_method_id ?? merge.wallet_method_id,
     tags: mergeTagsText(keep.tags, merge.tags),
@@ -1572,6 +1593,7 @@ export async function statsSummary(): Promise<{
   due30Projected: { totalPrimary: number; dueCount: number }
   recurringCount: number
   byCategory: { name: string; amountPrimary: number }[]
+  byHolder: { name: string; amountPrimary: number }[]
 }> {
   const [rows, primaryCode, recurringRow] = await Promise.all([
     loadSubscriptionsForCashflow(),
@@ -1606,6 +1628,7 @@ export async function statsSummary(): Promise<{
   const d30Sum = countAndSumCashflowInRange(rows, today, d30)
 
   const byCategory = cashflowByCategoryInRange(rows, cur.start, cur.end)
+  const byHolder = cashflowByHolderInRange(rows, cur.start, cur.end)
 
   const recurringCount = recurringRow[0]?.n ?? 0
 
@@ -1630,7 +1653,8 @@ export async function statsSummary(): Promise<{
     },
     due30Projected: { totalPrimary: d30Sum.totalPrimary, dueCount: d30Sum.dueCount },
     recurringCount,
-    byCategory
+    byCategory,
+    byHolder
   }
 }
 

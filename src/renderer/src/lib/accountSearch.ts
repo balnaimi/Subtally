@@ -5,6 +5,7 @@ export type AccountSearchRow = {
   notes: string | null
   website_url: string | null
   account_label: string | null
+  holder?: string | null
   login_username?: string | null
   login_phone?: string | null
   recovery_contact?: string | null
@@ -19,6 +20,7 @@ export function accountSearchHaystack(row: AccountSearchRow): string {
     row.title,
     row.notes,
     row.account_label,
+    row.holder,
     row.login_username,
     row.login_phone,
     row.recovery_contact,

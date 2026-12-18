@@ -134,6 +134,7 @@ describe('migration chain', () => {
     for (const col of [
       'tags',
       'account_label',
+      'holder',
       'cancelled_at',
       'trial_ends_on',
       'renewal_cancelled',

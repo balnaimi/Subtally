@@ -14,7 +14,7 @@ import { dbSetSetting } from './settings'
 import { SCHEMA_V1_STATEMENTS } from './schema'
 
 /** Highest schema version this build understands. */
-export const CURRENT_SCHEMA_VERSION = 19
+export const CURRENT_SCHEMA_VERSION = 20
 
 const V4_PAYMENT_SIDE_TABLES_DDL = `
   CREATE TABLE IF NOT EXISTS credit_cards (
@@ -731,5 +731,18 @@ export function runMigrations(database: Database.Database): void {
       }
     }
     database.prepare('UPDATE schema_version SET version = 19').run()
+  }
+
+  if (version < 20) {
+    // Account holder: a general, free-text person label (self, friend, family
+    // member…). Keeping it open-ended avoids deciding for the user who counts
+    // as family.
+    if (sqliteTableExists(database, 'subscriptions')) {
+      const cols = database.pragma('table_info(subscriptions)') as { name: string }[]
+      if (!cols.some((c) => c.name === 'holder')) {
+        database.exec('ALTER TABLE subscriptions ADD COLUMN holder TEXT')
+      }
+    }
+    database.prepare('UPDATE schema_version SET version = 20').run()
   }
 }

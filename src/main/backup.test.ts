@@ -67,6 +67,7 @@ function createTestDatabase(): Database.Database {
       credit_card_id INTEGER REFERENCES credit_cards(id) ON DELETE SET NULL,
       wallet_method_id INTEGER REFERENCES wallet_methods(id) ON DELETE SET NULL,
       account_label TEXT,
+      holder TEXT,
       cancelled_at TEXT,
       trial_ends_on TEXT,
       renewal_cancelled INTEGER NOT NULL DEFAULT 0,

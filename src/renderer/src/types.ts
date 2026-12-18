@@ -71,6 +71,8 @@ export interface Subscription {
   renewal_cancelled: number
   /** User-defined label for the logged-in / family account (optional). */
   account_label: string | null
+  /** Optional person label for the account (self, friend, family member…). */
+  holder: string | null
   /** website | app | both — where the account is registered. */
   platform_type: PlatformType
   /** Login username when the service supports it (optional). */
@@ -122,6 +124,7 @@ export interface SubscriptionFormValues {
   next_due_date: string
   end_date: string
   account_label: string
+  holder: string
   platform_type: PlatformType
   login_username: string
   login_phone: string

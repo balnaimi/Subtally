@@ -5,6 +5,7 @@ import {
   confirmSubscriptionPaid,
   countIncompleteAccounts,
   loadAllAccountEmails,
+  loadAllAccountHolders,
   loadDistinctSubscriptionCurrencies,
   loadSubscriptions,
   loadCategories,
@@ -50,11 +51,13 @@ export function SubscriptionsListPage() {
   const [tagOptions, setTagOptions] = useState<{ id: number; name: string }[]>([])
   const [currencyOptions, setCurrencyOptions] = useState<AppCurrency[]>([])
   const [emails, setEmails] = useState<{ email: string; count: number }[]>([])
+  const [holders, setHolders] = useState<{ holder: string; count: number }[]>([])
   const [primaryCode, setPrimaryCode] = useState('QAR')
   const [catFilter, setCatFilter] = useState('')
   const [tagFilter, setTagFilter] = useState('')
   const [curFilter, setCurFilter] = useState('')
   const [emailFilter, setEmailFilter] = useState('')
+  const [holderFilter, setHolderFilter] = useState('')
   const [dueSoon, setDueSoon] = useState(false)
   const [recordKind, setRecordKind] = useState<RecordKindFilter>('all')
   const [platformFilter, setPlatformFilter] = useState<'' | PlatformType>('')
@@ -78,7 +81,7 @@ export function SubscriptionsListPage() {
     setLoading(true)
     try {
       const q = deferredSearch.trim()
-      const [list, cats, tags, curs, prim, mailRows, incompleteN] = await Promise.all([
+      const [list, cats, tags, curs, prim, mailRows, holderRows, incompleteN] = await Promise.all([
         loadSubscriptions({
           categoryId: catFilter ? parseInt(catFilter, 10) : undefined,
           tagName: tagFilter || undefined,
@@ -96,6 +99,7 @@ export function SubscriptionsListPage() {
         ),
         getPrimaryCurrencyCode(),
         loadAllAccountEmails(),
+        loadAllAccountHolders(),
         countIncompleteAccounts()
       ])
       if (seq !== reloadSeq.current) return // a newer reload already landed
@@ -106,6 +110,7 @@ export function SubscriptionsListPage() {
       setCurrencyOptions(curs)
       setPrimaryCode(prim)
       setEmails(mailRows)
+      setHolders(holderRows)
       setIncompleteCount(incompleteN)
     } catch (e) {
       if (seq === reloadSeq.current) setLoadError(formatUiError(t, e))
@@ -141,6 +146,7 @@ export function SubscriptionsListPage() {
     Boolean(tagFilter) ||
     Boolean(curFilter) ||
     Boolean(emailFilter) ||
+    Boolean(holderFilter) ||
     dueSoon ||
     incompleteOnly ||
     recordKind !== 'all' ||
@@ -148,10 +154,17 @@ export function SubscriptionsListPage() {
     platformFilter !== ''
 
   const displayedItems = useMemo(() => {
-    if (!emailFilter.trim()) return sortedItems
-    const needle = emailFilter.trim().toLowerCase()
-    return sortedItems.filter((s) => (s.account_label ?? '').trim().toLowerCase() === needle)
-  }, [sortedItems, emailFilter])
+    let out = sortedItems
+    const emailNeedle = emailFilter.trim().toLowerCase()
+    if (emailNeedle) {
+      out = out.filter((s) => (s.account_label ?? '').trim().toLowerCase() === emailNeedle)
+    }
+    const holderNeedle = holderFilter.trim().toLowerCase()
+    if (holderNeedle) {
+      out = out.filter((s) => (s.holder ?? '').trim().toLowerCase() === holderNeedle)
+    }
+    return out
+  }, [sortedItems, emailFilter, holderFilter])
 
   const visibleItems = useMemo(() => {
     if (statusChip !== 'overdue') return displayedItems
@@ -268,6 +281,9 @@ export function SubscriptionsListPage() {
             emails={emails}
             emailFilter={emailFilter}
             setEmailFilter={setEmailFilter}
+            holders={holders}
+            holderFilter={holderFilter}
+            setHolderFilter={setHolderFilter}
             categories={categories}
             catFilter={catFilter}
             setCatFilter={setCatFilter}

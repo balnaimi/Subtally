@@ -92,6 +92,27 @@ export function SummaryTab({
               ) : null}
             </section>
           </div>
+
+          {summary.byHolder.length > 0 ? (
+            <section className="panel">
+              <div className="panel-head">
+                <div>
+                  <h2 className="card-title">{t('insights.byHolderTitle')}</h2>
+                  <p className="mt-s2 fs-12 muted">{t('insights.byHolderHint')}</p>
+                </div>
+              </div>
+              <ul className="bordered-t bordered px-s12 py-s10 stack-s4">
+                {summary.byHolder.map((row) => (
+                  <li key={row.name} className="row row-between gap-s8 fs-12">
+                    <span className="truncate">{row.name}</span>
+                    <span className="grow-0 fw-500">
+                      {formatMoney(row.amountPrimary, primary, locale)}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
         </>
       )}
     </div>

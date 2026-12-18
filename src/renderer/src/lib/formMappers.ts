@@ -20,6 +20,7 @@ export function defaultFormValues(): SubscriptionFormValues {
     next_due_date: '',
     end_date: '',
     account_label: '',
+    holder: '',
     platform_type: 'website',
     login_username: '',
     login_phone: '',
@@ -64,6 +65,7 @@ export function subscriptionToForm(s: Subscription): SubscriptionFormValues {
     next_due_date: s.next_due_date?.slice(0, 10) ?? '',
     end_date: s.end_date?.slice(0, 10) ?? '',
     account_label: s.account_label ?? '',
+    holder: s.holder ?? '',
     platform_type: normalizePlatformType(s.platform_type),
     login_username: s.login_username ?? '',
     login_phone: s.login_phone ?? '',
@@ -114,6 +116,7 @@ export function formToRow(
   end_date: string | null
   is_domain: number
   account_label: string | null
+  holder: string | null
   credit_card_id: number | null
   wallet_method_id: number | null
   tags: string | null
@@ -163,6 +166,7 @@ export function formToRow(
       end_date: null,
       is_domain: 0,
       account_label: v.account_label.trim() || null,
+      holder: v.holder.trim() || null,
       credit_card_id: null,
       wallet_method_id: null,
       tags: joinTags([v.tags]),
@@ -212,6 +216,7 @@ export function formToRow(
     end_date: v.end_date.trim() || null,
     is_domain: 0,
     account_label: v.account_label.trim() || null,
+    holder: v.holder.trim() || null,
     credit_card_id: v.wallet_method_id
       ? null
       : v.credit_card_id

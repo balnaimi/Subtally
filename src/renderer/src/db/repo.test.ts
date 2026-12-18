@@ -21,9 +21,9 @@ describe('buildSubscriptionQuery', () => {
 
   it('binds one value per placeholder for a search filter', () => {
     const { sql, args } = buildSubscriptionQuery({ search: 'netflix' })
-    // title, notes, account_label, website_url, category name, tags
-    expect(placeholderCount(sql)).toBe(6)
-    expect(args).toHaveLength(6)
+    // title, notes, account_label, holder, website_url, category name, tags
+    expect(placeholderCount(sql)).toBe(7)
+    expect(args).toHaveLength(7)
     expect(new Set(args)).toEqual(new Set(['%netflix%']))
   })
 

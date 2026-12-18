@@ -119,6 +119,11 @@ export function DetailHeader({
                 {sub.recovery_contact.trim()}
               </p>
             ) : null}
+            {sub.holder?.trim() ? (
+              <p className="fs-14 muted">
+                {t('detail.holder')}: {sub.holder.trim()}
+              </p>
+            ) : null}
             <p className="fs-14 muted">
               {sub.category_name ?? '—'}
               {!free && sub.next_due_date

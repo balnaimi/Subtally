@@ -8,6 +8,9 @@ export interface AccountFiltersProps {
   emails: { email: string; count: number }[]
   emailFilter: string
   setEmailFilter: (v: string) => void
+  holders: { holder: string; count: number }[]
+  holderFilter: string
+  setHolderFilter: (v: string) => void
   categories: { id: number; name: string }[]
   catFilter: string
   setCatFilter: (v: string) => void
@@ -31,6 +34,9 @@ export function AccountFilters({
   emails,
   emailFilter,
   setEmailFilter,
+  holders,
+  holderFilter,
+  setHolderFilter,
   categories,
   catFilter,
   setCatFilter,
@@ -67,6 +73,25 @@ export function AccountFilters({
           {emails.map((row) => (
             <option key={row.email} value={row.email}>
               {row.email} ({row.count})
+            </option>
+          ))}
+        </select>
+      </div>
+
+      <div>
+        <label className="label" htmlFor="list-holder-filter">
+          {t('accounts.filterByHolder')}
+        </label>
+        <select
+          id="list-holder-filter"
+          className="filter-select"
+          value={holderFilter}
+          onChange={(e) => setHolderFilter(e.target.value)}
+        >
+          <option value="">{t('accounts.allHolders')}</option>
+          {holders.map((row) => (
+            <option key={row.holder} value={row.holder}>
+              {row.holder} ({row.count})
             </option>
           ))}
         </select>
