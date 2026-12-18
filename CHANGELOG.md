@@ -18,6 +18,21 @@ GitHub release.
 
 ## [Unreleased]
 
+## [5.3.0] - 2026-12-19
+
+### Added
+
+- **Bank and card statement scan.** In Settings → Backup & export, load a statement CSV with
+  date, description and amount (or debit) columns. Subtally ignores credits, groups repeating
+  merchants with consistent amounts, classifies the rhythm from weekly to yearly, and flags
+  possible matches among active accounts. A result can open the matched account or start the
+  new-account form with the merchant prefilled. Statement transactions are never stored and the
+  file stays on the device.
+- **Year in review.** A new Insights tab summarizes one calendar year: total paid, payments and
+  accounts paid, the highest month, top accounts, month-by-month totals and recorded price changes.
+- **PDF reports.** The year-in-review report can be saved as a PDF through the native save dialog.
+  Print styles keep the app chrome out of the exported file.
+
 ## [5.2.0] - 2026-12-19
 
 ### Added

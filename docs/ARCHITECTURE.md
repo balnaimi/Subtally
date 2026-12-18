@@ -47,8 +47,9 @@ src/
 
 `registerCoreIpc` handles the framework-level channels: app state/language, clipboard, external URL
 opening and the update check. Application channels cover database queries, backups, snapshots, PIN
-management, diagnostics and notifications. The bridge is the only way the renderer can reach the
-main process; it is typed in `src/shared/types.ts` and `src/shared/backupIPC.ts`.
+management, diagnostics, notifications and PDF report export. The bridge is the only way the
+renderer can reach the main process; it is typed in `src/shared/types.ts` and
+`src/shared/backupIPC.ts`.
 
 ## Security boundaries
 

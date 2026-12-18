@@ -57,6 +57,9 @@ links to GitHub (for source, releases, discussions and issues) — following a l
   are mapped into new accounts; password columns are discarded and never written to SQLite.
 - Clipboard quick-add reads the system clipboard only when you press **Add from clipboard**. It
   never watches the clipboard in the background.
+- Bank and card statement CSVs are processed in memory. Transactions are not stored; the scan only
+  creates the on-screen list of repeating merchants and compares them with your local accounts.
+- A year-in-review PDF is written only to the path you pick in the save dialog.
 
 ## Diagnostics and logs
 

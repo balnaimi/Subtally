@@ -72,12 +72,16 @@ If it helps you the way it helped me, it has done its job. Happy tallying.
   your device.
 - **A review you can finish** — walk through active accounts, mark them as still in use, pause,
   cancel, or delete them, and see the monthly recurring cost you removed. Review dates are saved.
+- **Statements that reveal forgotten charges** — scan a bank or card CSV for merchants that repeat
+  on a regular schedule, see likely matches among your accounts, and jump to a prefilled add form.
+  Statement transactions are not stored.
 - **One place per person** — optional account-holder labels for yourself, family, or friends, with
   a list filter and a per-person spending breakdown.
 - **Payments that stay linked** — wallets and cards, card-expiry warnings, payment history and
   automatic balance snapshots.
 - **Spending that makes sense** — a twelve-month cash-flow forecast, a calendar of due dates,
-  category budgets, price-change reports, dormant-account detection and duplicate-account checks.
+  category budgets, price-change reports, dormant-account detection, duplicate-account checks and a
+  year-in-review report you can save as PDF.
 - **Quietly private** — offline by default, an optional app-lock PIN with brute-force protection
   and idle auto-lock, encrypted backups, and a diagnostics report that never includes account data.
 - **Backup and restore on your terms** — manual or scheduled exports to a folder you choose,
@@ -97,7 +101,7 @@ Grab the latest installable from the [Releases](https://github.com/balnaimi/Subt
 | Windows | `Subtally-Setup-<version>.exe` |
 | macOS | `Subtally-<version>-mac-<arch>.dmg` |
 
-The release pipeline builds these with GitHub Actions from a version tag such as `v5.2.0`; the macOS DMG is produced by a separate workflow so macOS runner availability never blocks the release. Installers are currently
+The release pipeline builds these with GitHub Actions from a version tag such as `v5.3.0`; the macOS DMG is produced by a separate workflow so macOS runner availability never blocks the release. Installers are currently
 unsigned: on macOS, right-click the app and choose **Open** the first time; on Linux, mark the
 AppImage as executable:
 
