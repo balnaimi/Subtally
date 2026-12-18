@@ -885,6 +885,9 @@ function importIntoDb(database: Database.Database, data: BackupPayload): void {
       if (tableExists(database, 'subscription_audit_log')) {
         database.prepare('DELETE FROM subscription_audit_log').run()
       }
+      if (tableExists(database, 'trash_entries')) {
+        database.prepare('DELETE FROM trash_entries').run()
+      }
       insertBackupPayloadSnapshot(database, data, stripPayLinks)
       insertBackupAuditLog(database, data)
       resetBackupTableSequences(database)
@@ -900,6 +903,9 @@ function importIntoDb(database: Database.Database, data: BackupPayload): void {
     if (tableExists(database, 'tags')) database.prepare('DELETE FROM tags').run()
     if (tableExists(database, 'subscription_audit_log')) {
       database.prepare('DELETE FROM subscription_audit_log').run()
+    }
+    if (tableExists(database, 'trash_entries')) {
+      database.prepare('DELETE FROM trash_entries').run()
     }
     const localDeviceSettings = readLocalDeviceSettings(database)
     database.prepare('DELETE FROM settings').run()

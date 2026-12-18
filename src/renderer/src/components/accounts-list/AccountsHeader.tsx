@@ -68,7 +68,8 @@ export function AccountsHeader({
         {(
           [
             ['active', t('accounts.tabActive')] as const,
-            ['deleted', t('accounts.tabDeleted')] as const
+            ['deleted', t('accounts.tabDeleted')] as const,
+            ['trash', t('trash.tab')] as const
           ] as const
         ).map(([id, label]) => (
           <button

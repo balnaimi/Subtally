@@ -25,6 +25,7 @@ import {
   type UndoSnapshot
 } from './undoSnapshots'
 import { removeTagFromString } from './tags'
+import { removeTrashEntry, saveTrashedAccount } from './trash'
 
 async function ids(query: string, params: unknown[] = []): Promise<number[]> {
   const db = await getDb()
@@ -39,11 +40,37 @@ function withoutEmpty(restores: UndoSnapshot['restores']): UndoSnapshot['restore
 /** Deletes an account with its payment history and audit trail. */
 export async function deleteAccountUndoably(id: number, title: string): Promise<void> {
   const snapshot = await captureAccount(id)
-  await deleteSubscription(id)
+  let trashId: string | null = null
+  try {
+    trashId = await saveTrashedAccount(snapshot, title)
+  } catch {
+    // A deletion must still work if the local trash cannot be written.
+  }
+  try {
+    await deleteSubscription(id)
+  } catch (error) {
+    if (trashId) {
+      try {
+        await removeTrashEntry(trashId)
+      } catch {
+        /* ignore cleanup failure and rethrow the delete error */
+      }
+    }
+    throw error
+  }
   offerUndo({
     labelKey: 'undo.accountDeleted',
     detail: title,
-    run: () => applyUndoSnapshot(snapshot)
+    run: async () => {
+      await applyUndoSnapshot(snapshot)
+      if (trashId) {
+        try {
+          await removeTrashEntry(trashId)
+        } catch {
+          /* the conflict check still protects against restoring it twice */
+        }
+      }
+    }
   })
 }
 
@@ -67,7 +94,9 @@ export async function deleteCategoryUndoably(id: number, name: string): Promise<
   const snapshot: UndoSnapshot = {
     restores: withoutEmpty([
       { table: 'categories', rows: await captureRows('categories', [id]) },
-      await captureAccountRows(await ids('SELECT id FROM subscriptions WHERE category_id = $1', [id]))
+      await captureAccountRows(
+        await ids('SELECT id FROM subscriptions WHERE category_id = $1', [id])
+      )
     ]),
     removes: []
   }
@@ -92,10 +121,7 @@ export async function deleteTagUndoably(id: number, name: string): Promise<void>
     .map((s) => s.id)
 
   const snapshot: UndoSnapshot = {
-    restores: withoutEmpty([
-      { table: 'tags', rows },
-      await captureAccountRows(affected)
-    ]),
+    restores: withoutEmpty([{ table: 'tags', rows }, await captureAccountRows(affected)]),
     removes: []
   }
   await deleteTag(id)

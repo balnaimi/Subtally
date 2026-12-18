@@ -27,6 +27,7 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
     () => [
       { kind: 'nav', id: 'home', label: t('nav.home'), to: '/' },
       { kind: 'nav', id: 'accounts', label: t('nav.accounts'), to: '/accounts' },
+      { kind: 'nav', id: 'trash', label: t('trash.tab'), to: '/accounts?tab=trash' },
       { kind: 'nav', id: 'review', label: t('review.cta'), to: '/review' },
       { kind: 'nav', id: 'import', label: t('accountImport.cta'), to: '/settings?tab=export' },
       { kind: 'nav', id: 'new', label: t('commandPalette.newAccount'), to: '/new' },

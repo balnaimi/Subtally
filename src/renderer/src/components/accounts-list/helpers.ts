@@ -7,7 +7,7 @@ import {
 } from '../../lib/subscriptionKind'
 
 export type SortKey = 'next_due' | 'title' | 'category' | 'amount' | 'primary'
-export type PageTab = 'active' | 'deleted'
+export type PageTab = 'active' | 'deleted' | 'trash'
 export type StatusChip = 'all' | 'dueSoon' | 'overdue'
 
 export function categoryTagClass(categoryId: number | null | undefined): string {

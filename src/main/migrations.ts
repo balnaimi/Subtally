@@ -14,7 +14,7 @@ import { dbSetSetting } from './settings'
 import { SCHEMA_V1_STATEMENTS } from './schema'
 
 /** Highest schema version this build understands. */
-export const CURRENT_SCHEMA_VERSION = 21
+export const CURRENT_SCHEMA_VERSION = 22
 
 const V4_PAYMENT_SIDE_TABLES_DDL = `
   CREATE TABLE IF NOT EXISTS credit_cards (
@@ -756,5 +756,21 @@ export function runMigrations(database: Database.Database): void {
       }
     }
     database.prepare('UPDATE schema_version SET version = 21').run()
+  }
+
+  if (version < 22) {
+    // Recently deleted accounts, kept so a mistaken deletion can be restored
+    // after the undo toast is gone. Snapshots are account rows only.
+    database.exec(`
+      CREATE TABLE IF NOT EXISTS trash_entries (
+        id TEXT PRIMARY KEY,
+        kind TEXT NOT NULL,
+        label TEXT NOT NULL,
+        deleted_at TEXT NOT NULL,
+        snapshot_json TEXT NOT NULL
+      );
+      CREATE INDEX IF NOT EXISTS idx_trash_deleted_at ON trash_entries(deleted_at);
+    `)
+    database.prepare('UPDATE schema_version SET version = 22').run()
   }
 }

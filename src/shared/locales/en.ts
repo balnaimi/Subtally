@@ -379,6 +379,33 @@ const en = {
       '«{{merge}}» will be merged into «{{keep}}», payments moved, and the duplicate deleted. This cannot be undone.',
     mergeConfirmBtn: 'Yes, merge'
   },
+  trash: {
+    title: 'Trash',
+    tab: 'Trash',
+    subtitle: 'Deleted accounts stay here for 30 days. Restore one, or remove it for good.',
+    empty: 'Trash is empty.',
+    kindAccount: 'Account',
+    deletedAt: 'Deleted {{date}}',
+    expiresAt: 'Kept until {{date}}',
+    restore: 'Restore',
+    deleteForever: 'Delete permanently',
+    deleteForeverTitle: 'Delete this account permanently?',
+    deleteForeverMessage:
+      'This removes the saved copy of “{{title}}” for good. It cannot be restored.',
+    deleteForeverConfirm: 'Delete permanently',
+    emptyTrash: 'Empty trash',
+    emptyTitle: 'Empty the trash?',
+    emptyMessage: 'Every saved copy in the trash will be removed for good. This cannot be undone.',
+    emptyConfirm: 'Empty trash',
+    restoreSuccess: 'Restored “{{title}}”.',
+    restoreConflict:
+      'Could not restore “{{title}}” because a record with the same ID already exists.',
+    restoreMissing: 'That item is no longer in the trash.',
+    restoreInvalid: 'That saved copy could not be read.',
+    deleteSuccess: 'Removed “{{title}}” from the trash.',
+    emptySuccess: 'The trash is empty.',
+    loadError: 'Could not load the trash.'
+  },
   interval: {
     day: 'Daily',
     week: 'Weekly',
@@ -622,7 +649,7 @@ const en = {
     backfillDone_many: 'Added {{count}} payments.',
     backfillDone_other: 'Added {{count}} payments.',
     backfillNoteAuto: 'Generated past payment',
-    confirmDeleteSub: 'Delete this account and all its payments?',
+    confirmDeleteSub: 'Move this account and all its payments to Trash?',
     copyTitle: 'Copy name',
     copyDue: 'Copy due date',
     copyUrl: 'Copy URL',
@@ -1299,7 +1326,7 @@ const en = {
     cancelConfirmButton: 'Yes, cancel subscription',
     deleteConfirmTitle: 'Delete this account?',
     deleteConfirmBody:
-      '«{{title}}» and its payment history will be removed. You can undo this from the toast that appears.',
+      '«{{title}}» and its payment history will move to Trash. You can undo this from the toast or restore it for 30 days.',
     deleteConfirmButton: 'Yes, delete account',
     loadError: 'Could not load accounts for review.'
   },

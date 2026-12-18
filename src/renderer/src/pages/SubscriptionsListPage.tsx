@@ -18,6 +18,7 @@ import {
 import { formatUiError } from '../lib/uiErrors'
 import { useFxManager } from '../hooks/useFx'
 import { CancelledAccountsTab } from '../components/CancelledAccountsTab'
+import { TrashTab } from '../components/TrashTab'
 import { computeDueProgress, dueProgressTone } from '../lib/dueProgress'
 import { toFormatLocale } from '../lib/format'
 import { isFreeAccount, type RecordKindFilter } from '../lib/subscriptionKind'
@@ -42,7 +43,12 @@ export function SubscriptionsListPage() {
   const locale = toFormatLocale(i18n.language)
   const nav = useNavigate()
   const [searchParams, setSearchParams] = useSearchParams()
-  const pageTab: PageTab = searchParams.get('tab') === 'deleted' ? 'deleted' : 'active'
+  const pageTab: PageTab =
+    searchParams.get('tab') === 'deleted'
+      ? 'deleted'
+      : searchParams.get('tab') === 'trash'
+        ? 'trash'
+        : 'active'
 
   const searchRef = useRef<HTMLInputElement>(null)
   const filterDetailsRef = useRef<HTMLDetailsElement>(null)
@@ -230,8 +236,8 @@ export function SubscriptionsListPage() {
   }, [])
 
   function setPageTab(tab: PageTab) {
-    if (tab === 'deleted') {
-      setSearchParams({ tab: 'deleted' }, { replace: true })
+    if (tab === 'trash' || tab === 'deleted') {
+      setSearchParams({ tab }, { replace: true })
     } else {
       setSearchParams({}, { replace: true })
     }
@@ -256,6 +262,8 @@ export function SubscriptionsListPage() {
           <p className="fs-14 muted">{t('cancelled.subtitle')}</p>
           <CancelledAccountsTab />
         </div>
+      ) : pageTab === 'trash' ? (
+        <TrashTab />
       ) : (
         <>
           {incompleteCount > 0 ? (
