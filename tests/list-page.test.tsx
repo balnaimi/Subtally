@@ -109,4 +109,12 @@ describe('deep links into the list', () => {
     const chip = await screen.findByRole('button', { name: text('list.filterStatusDueSoon') })
     expect(chip.className).toContain('chip-active')
   })
+
+  it('opens the trash tab from a deep link', async () => {
+    renderWithProviders(<SubscriptionsListPage />, { route: '/accounts?tab=trash' })
+
+    await screen.findByText(text('trash.empty'))
+    const chip = screen.getByRole('button', { name: text('trash.tab') })
+    expect(chip.className).toContain('chip-active')
+  })
 })
