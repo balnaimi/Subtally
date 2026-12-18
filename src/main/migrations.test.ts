@@ -108,9 +108,9 @@ describe('migration chain', () => {
     expect(count(db, 'payment_events')).toBe(3)
     expect(count(db, 'categories')).toBe(1)
 
-    const rows = db
-      .prepare('SELECT * FROM subscriptions ORDER BY id')
-      .all() as Array<Record<string, unknown>>
+    const rows = db.prepare('SELECT * FROM subscriptions ORDER BY id').all() as Array<
+      Record<string, unknown>
+    >
     expect(rows.map((r) => r.title)).toEqual(['Netflix', 'Domain renewal'])
     expect(rows[0].amount_original).toBe(42.5)
     expect(rows[0].amount_qar_snapshot).toBe(155)
@@ -135,6 +135,7 @@ describe('migration chain', () => {
       'tags',
       'account_label',
       'holder',
+      'reviewed_at',
       'cancelled_at',
       'trial_ends_on',
       'renewal_cancelled',
@@ -151,9 +152,9 @@ describe('migration chain', () => {
     // The new full-text index sees the rows that predate it.
     expect(ftsMatches(db, 'Netflix')).toEqual(['Netflix'])
     expect(ftsMatches(db, 'Domain')).toEqual(['Domain renewal'])
-    expect(
-      db.prepare("SELECT value FROM settings WHERE key = 'search_fts_enabled'").get()
-    ).toEqual({ value: '1' })
+    expect(db.prepare("SELECT value FROM settings WHERE key = 'search_fts_enabled'").get()).toEqual(
+      { value: '1' }
+    )
 
     db.close()
   })
@@ -174,9 +175,11 @@ describe('migration chain', () => {
     expect(db.prepare('SELECT tags FROM subscriptions WHERE id = ?').get(id)).toEqual({
       tags: 'Work, Urgent'
     })
-    const tagNames = (db.prepare('SELECT name FROM tags ORDER BY sort_order').all() as Array<{
-      name: string
-    }>).map((t) => t.name)
+    const tagNames = (
+      db.prepare('SELECT name FROM tags ORDER BY sort_order').all() as Array<{
+        name: string
+      }>
+    ).map((t) => t.name)
     expect(tagNames).toEqual(['Work', 'Urgent'])
     db.close()
   })

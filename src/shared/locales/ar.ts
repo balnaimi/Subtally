@@ -97,8 +97,7 @@ const ar = {
     backupOpenTitle: 'استعادة نسخة احتياطية',
     diagnosticsSaveTitle: 'حفظ تقرير التشخيص',
     fatalStartupTitle: 'تعذّر تشغيل Subtally',
-    fatalStartupBody:
-      '{{detail}}\n\nبياناتك محفوظة عادةً هنا (لا تُحذف بتحديث البرنامج):\n{{dbPath}}'
+    fatalStartupBody: '{{detail}}\n\nبياناتك محفوظة عادةً هنا (لا تُحذف بتحديث البرنامج):\n{{dbPath}}'
   },
   errors: {
     generic: 'حدث خطأ. جرّب مرة أخرى أو أعد تشغيل البرنامج.',
@@ -756,8 +755,7 @@ const ar = {
     forecastEmpty: 'لا يوجد ما يمكن تقديره بعد.',
     forecastMonthsCount: '{{count}} موعد دفع',
     duplicatesTitle: 'اشتراكات قد تُدفع مرتين',
-    duplicatesHint:
-      'هذي الحسابات تبدو نفس الاشتراك. افتح أحدها لدمج الاثنين في حساب واحد.',
+    duplicatesHint: 'هذي الحسابات تبدو نفس الاشتراك. افتح أحدها لدمج الاثنين في حساب واحد.',
     duplicatesEmpty: 'لا توجد حسابات متشابهة.',
     duplicatesAccounts: '{{count}} حسابات',
     duplicatesOpen: 'فتح',
@@ -769,8 +767,7 @@ const ar = {
     dormantNeverPaid: 'لا توجد دفعات مسجّلة',
     dormantMonths: '{{count}} شهرًا بلا دفعة',
     categoryBudgetTitle: 'ميزانية كل تصنيف',
-    categoryBudgetHint:
-      'حدّد سقفًا شهريًا للتصنيف لمقارنته بما هو مستحق فعلًا. اتركه فارغًا لبلا سقف.',
+    categoryBudgetHint: 'حدّد سقفًا شهريًا للتصنيف لمقارنته بما هو مستحق فعلًا. اتركه فارغًا لبلا سقف.',
     categoryBudgetNone: 'لا توجد حدود محددة للتصنيفات.',
     categoryBudgetOver: 'تجاوز بمقدار {{amount}}',
     categoryBudgetLeft: 'متبقٍ {{amount}}',
@@ -1220,8 +1217,7 @@ const ar = {
     duplicates: 'المكرّر: {{count}}',
     skipped: 'صفوف تم تخطّيها: {{count}}',
     skipDuplicates: 'تخطّي الحسابات الموجودة مسبقًا',
-    freeNote:
-      'تُضاف الحسابات المستوردة كحسابات مجانية، ويمكنك تفعيل تتبع الدفع لأي منها لاحقًا.',
+    freeNote: 'تُضاف الحسابات المستوردة كحسابات مجانية، ويمكنك تفعيل تتبع الدفع لأي منها لاحقًا.',
     importButton: 'استيراد الحسابات',
     importing: 'جارٍ الاستيراد…',
     success: 'تم استيراد {{count}} حسابًا. أصبحت الآن في قائمة حساباتك.',
@@ -1234,6 +1230,36 @@ const ar = {
     tooLarge: 'الملف كبير جدًا. اختر ملف CSV أصغر من 5 ميغابايت.',
     noCandidates: 'لم يُعثر على حسابات في هذا الملف.',
     viewAccounts: 'عرض الحسابات'
+  },
+  review: {
+    cta: 'مراجعة الحسابات',
+    title: 'مراجعة الحسابات',
+    subtitle: 'راجع حساباتك وقرّر ما يستحق البقاء فيها، مجانًا كان أو مدفوعًا.',
+    progress: 'تمت مراجعة {{done}} من {{total}}',
+    neverReviewed: 'لم تُراجع بعد',
+    lastReviewed: 'آخر مراجعة {{date}}',
+    keep: 'ما زلت أستخدمه — أبقِه',
+    pause: 'إيقاف مؤقت',
+    cancelSubscription: 'إلغاء الاشتراك',
+    deleteAccount: 'حذف الحساب',
+    open: 'فتح الحساب',
+    noAccountsTitle: 'لا توجد حسابات نشطة',
+    noAccountsBody: 'أضف حسابًا ثم عُد لمراجعته هنا.',
+    doneTitle: 'تمت المراجعة',
+    doneBody: 'راجعت كل الحسابات النشطة. هذه نتائج الجلسة.',
+    kept: 'تم الإبقاء: {{count}}',
+    paused: 'تم الإيقاف المؤقت: {{count}}',
+    cancelled: 'تم الإلغاء: {{count}}',
+    deleted: 'تم الحذف: {{count}}',
+    monthlyStopped: 'المبلغ الشهري المتكرر الذي أُوقف أو أُزيل: {{amount}}',
+    backToAccounts: 'العودة إلى الحسابات',
+    cancelConfirmTitle: 'إلغاء هذا الاشتراك؟',
+    cancelConfirmBody: 'سيُعلَّم حساب «{{title}}» كحساب ملغى، ويبقى سجل دفعاته في Subtally.',
+    cancelConfirmButton: 'نعم، إلغاء الاشتراك',
+    deleteConfirmTitle: 'حذف هذا الحساب؟',
+    deleteConfirmBody: 'سيُحذف حساب «{{title}}» وسجل دفعاته. يمكنك التراجع من الإشعار الذي يظهر.',
+    deleteConfirmButton: 'نعم، حذف الحساب',
+    loadError: 'تعذّر تحميل الحسابات للمراجعة.'
   },
   notify: {
     digestTitle: 'Subtally',

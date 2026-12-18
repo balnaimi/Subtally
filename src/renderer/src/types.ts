@@ -87,6 +87,8 @@ export interface Subscription {
   cancelled_at: string | null
   /** When set (ISO), the account is paused: saved, but out of every due list. */
   paused_at: string | null
+  /** Last date (YYYY-MM-DD) the account was reviewed in the guided review flow. */
+  reviewed_at: string | null
   /** 1 when pinned to the top of lists and shown on Home. */
   is_pinned: number
   credit_card_id: number | null

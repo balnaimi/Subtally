@@ -14,7 +14,7 @@ import { dbSetSetting } from './settings'
 import { SCHEMA_V1_STATEMENTS } from './schema'
 
 /** Highest schema version this build understands. */
-export const CURRENT_SCHEMA_VERSION = 20
+export const CURRENT_SCHEMA_VERSION = 21
 
 const V4_PAYMENT_SIDE_TABLES_DDL = `
   CREATE TABLE IF NOT EXISTS credit_cards (
@@ -696,9 +696,10 @@ export function runMigrations(database: Database.Database): void {
     // Read the *stored* version: the local variable above only tracks the first
     // step, so it cannot tell an upgrade from a routine start.
     const stored =
-      (database.prepare('SELECT version FROM schema_version LIMIT 1').get() as
-        | { version: number }
-        | undefined)?.version ?? 0
+      (
+        database.prepare('SELECT version FROM schema_version LIMIT 1').get() as
+          { version: number } | undefined
+      )?.version ?? 0
     try {
       ensureSubscriptionsSearchIndex(database, stored < 18)
       dbSetSetting(database, SEARCH_FTS_ENABLED_KEY, '1')
@@ -722,7 +723,7 @@ export function runMigrations(database: Database.Database): void {
     }
     for (const stmt of [
       'CREATE INDEX IF NOT EXISTS idx_subs_paused ON subscriptions(paused_at)',
-      "CREATE INDEX IF NOT EXISTS idx_subs_active_due ON subscriptions(cancelled_at, paused_at, next_due_date)"
+      'CREATE INDEX IF NOT EXISTS idx_subs_active_due ON subscriptions(cancelled_at, paused_at, next_due_date)'
     ]) {
       try {
         database.exec(stmt)
@@ -744,5 +745,16 @@ export function runMigrations(database: Database.Database): void {
       }
     }
     database.prepare('UPDATE schema_version SET version = 20').run()
+  }
+
+  if (version < 21) {
+    // Last time the user reviewed this account in the guided review flow.
+    if (sqliteTableExists(database, 'subscriptions')) {
+      const cols = database.pragma('table_info(subscriptions)') as { name: string }[]
+      if (!cols.some((c) => c.name === 'reviewed_at')) {
+        database.exec('ALTER TABLE subscriptions ADD COLUMN reviewed_at TEXT')
+      }
+    }
+    database.prepare('UPDATE schema_version SET version = 21').run()
   }
 }

@@ -330,6 +330,7 @@ type NormalizedImportSubscription = {
   wallet_method_id: number | null
   account_label: string | null
   holder: string | null
+  reviewed_at: string | null
   cancelled_at: string | null
   platform_type: string
   login_username: string | null
@@ -430,6 +431,10 @@ function normalizeImportedSubscription(row: Record<string, unknown>): Normalized
     holder:
       'holder' in row && row.holder != null && String(row.holder).trim() !== ''
         ? String(row.holder).trim()
+        : null,
+    reviewed_at:
+      'reviewed_at' in row && row.reviewed_at != null && String(row.reviewed_at).trim() !== ''
+        ? String(row.reviewed_at).trim().slice(0, 10)
         : null,
     cancelled_at:
       'cancelled_at' in row && row.cancelled_at != null && String(row.cancelled_at).trim() !== ''
@@ -683,6 +688,7 @@ function subscriptionRowParams(r: NormalizedImportSubscription, finalId: number)
     r.wallet_method_id,
     r.account_label,
     r.holder,
+    r.reviewed_at,
     r.cancelled_at,
     r.trial_ends_on,
     r.renewal_cancelled,
@@ -768,10 +774,10 @@ function insertBackupPayloadSnapshot(
         id, title, notes, website_url, category_id, billing_model, interval_unit, interval_months,
         interval_count, auto_renew, amount_original, currency_code, amount_qar_snapshot, fx_rate_used, fx_quote_at,
         start_date, next_due_date, end_date, is_domain, tags, credit_card_id, wallet_method_id,
-        account_label, holder, cancelled_at, trial_ends_on, renewal_cancelled,
+        account_label, holder, reviewed_at, cancelled_at, trial_ends_on, renewal_cancelled,
         platform_type, login_username, login_phone, recovery_contact, recovery_contact_kind,
         is_pinned, created_at, updated_at
-      ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+      ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
     `)
   for (const row of data.subscriptions) {
     if (!isRecord(row)) throw new Error('Invalid subscription row')
@@ -1093,10 +1099,10 @@ function mergeImportIntoDb(
         id, title, notes, website_url, category_id, billing_model, interval_unit, interval_months,
         interval_count, auto_renew, amount_original, currency_code, amount_qar_snapshot, fx_rate_used, fx_quote_at,
         start_date, next_due_date, end_date, is_domain, tags, credit_card_id, wallet_method_id,
-        account_label, holder, cancelled_at, trial_ends_on, renewal_cancelled,
+        account_label, holder, reviewed_at, cancelled_at, trial_ends_on, renewal_cancelled,
         platform_type, login_username, login_phone, recovery_contact, recovery_contact_kind,
         is_pinned, created_at, updated_at
-      ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+      ) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
     `)
     const updSub = database.prepare(`
       UPDATE subscriptions SET
@@ -1104,7 +1110,8 @@ function mergeImportIntoDb(
         interval_months = ?, interval_count = ?, auto_renew = ?, amount_original = ?, currency_code = ?,
         amount_qar_snapshot = ?, fx_rate_used = ?, fx_quote_at = ?, start_date = ?, next_due_date = ?,
         end_date = ?, is_domain = ?, tags = ?, credit_card_id = ?, wallet_method_id = ?,
-        account_label = ?, holder = ?, cancelled_at = ?, trial_ends_on = ?, renewal_cancelled = ?,
+        account_label = ?, holder = ?, reviewed_at = ?, cancelled_at = ?, trial_ends_on = ?,
+        renewal_cancelled = ?,
         platform_type = ?, login_username = ?, login_phone = ?, recovery_contact = ?, recovery_contact_kind = ?,
         is_pinned = ?, created_at = ?, updated_at = ?
       WHERE id = ?
@@ -1139,6 +1146,7 @@ function mergeImportIntoDb(
           imp.wallet_method_id,
           imp.account_label,
           imp.holder,
+          imp.reviewed_at,
           imp.cancelled_at,
           imp.trial_ends_on,
           imp.renewal_cancelled,

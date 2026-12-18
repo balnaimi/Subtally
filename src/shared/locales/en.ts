@@ -1248,6 +1248,38 @@ const en = {
     noCandidates: 'No accounts were found in that file.',
     viewAccounts: 'View accounts'
   },
+  review: {
+    cta: 'Review accounts',
+    title: 'Account review',
+    subtitle: 'Go through your accounts and decide what still earns its place — free and paid.',
+    progress: '{{done}} of {{total}} reviewed',
+    neverReviewed: 'Never reviewed',
+    lastReviewed: 'Last reviewed {{date}}',
+    keep: 'Still using — keep',
+    pause: 'Pause',
+    cancelSubscription: 'Cancel subscription',
+    deleteAccount: 'Delete account',
+    open: 'Open account',
+    noAccountsTitle: 'No active accounts',
+    noAccountsBody: 'Add an account, then come back to review it here.',
+    doneTitle: 'Review complete',
+    doneBody: 'You went through every active account. Here is what changed in this session.',
+    kept: 'Kept: {{count}}',
+    paused: 'Paused: {{count}}',
+    cancelled: 'Cancelled: {{count}}',
+    deleted: 'Deleted: {{count}}',
+    monthlyStopped: 'Monthly recurring cost paused or removed: {{amount}}',
+    backToAccounts: 'Back to accounts',
+    cancelConfirmTitle: 'Cancel this subscription?',
+    cancelConfirmBody:
+      '«{{title}}» will be marked as cancelled. Its payment history stays in Subtally.',
+    cancelConfirmButton: 'Yes, cancel subscription',
+    deleteConfirmTitle: 'Delete this account?',
+    deleteConfirmBody:
+      '«{{title}}» and its payment history will be removed. You can undo this from the toast that appears.',
+    deleteConfirmButton: 'Yes, delete account',
+    loadError: 'Could not load accounts for review.'
+  },
   notify: {
     digestTitle: 'Subtally',
     digestBody_one: 'You have {{count}} account due within a week.',

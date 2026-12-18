@@ -701,39 +701,39 @@ const SUBSCRIPTION_INSERT_SQL = `INSERT INTO subscriptions (
 
 function subscriptionInsertParams(row: SubscriptionInsertRow, now: string): unknown[] {
   return [
-      row.title,
-      row.notes,
-      row.website_url,
-      row.category_id,
-      row.billing_model,
-      row.interval_unit,
-      row.interval_months,
-      row.interval_count,
-      row.auto_renew,
-      row.amount_original,
-      row.currency_code,
-      row.amount_qar_snapshot,
-      row.fx_rate_used,
-      row.fx_quote_at,
-      row.start_date,
-      row.next_due_date,
-      row.end_date,
-      row.is_domain,
-      row.tags,
-      row.account_label,
-      row.holder,
-      row.credit_card_id,
-      row.wallet_method_id,
-      null,
-      row.trial_ends_on,
-      row.renewal_cancelled,
-      row.platform_type,
-      row.login_username,
-      row.login_phone,
-      row.recovery_contact,
-      row.recovery_contact_kind,
-      now,
-      now
+    row.title,
+    row.notes,
+    row.website_url,
+    row.category_id,
+    row.billing_model,
+    row.interval_unit,
+    row.interval_months,
+    row.interval_count,
+    row.auto_renew,
+    row.amount_original,
+    row.currency_code,
+    row.amount_qar_snapshot,
+    row.fx_rate_used,
+    row.fx_quote_at,
+    row.start_date,
+    row.next_due_date,
+    row.end_date,
+    row.is_domain,
+    row.tags,
+    row.account_label,
+    row.holder,
+    row.credit_card_id,
+    row.wallet_method_id,
+    null,
+    row.trial_ends_on,
+    row.renewal_cancelled,
+    row.platform_type,
+    row.login_username,
+    row.login_phone,
+    row.recovery_contact,
+    row.recovery_contact_kind,
+    now,
+    now
   ]
 }
 
@@ -1121,6 +1121,17 @@ export async function resumeSubscription(id: number): Promise<void> {
   const db = await getDb()
   await db.execute('UPDATE subscriptions SET paused_at = NULL, updated_at = $1 WHERE id = $2', [
     new Date().toISOString(),
+    id
+  ])
+}
+
+/** Marks an account as reviewed as of today's local calendar day. */
+export async function markSubscriptionReviewed(id: number): Promise<void> {
+  const db = await getDb()
+  const now = new Date().toISOString()
+  await db.execute('UPDATE subscriptions SET reviewed_at = $1, updated_at = $2 WHERE id = $3', [
+    toLocalIsoDate(),
+    now,
     id
   ])
 }

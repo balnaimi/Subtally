@@ -21,6 +21,9 @@ export function AccountsHeader({
         </div>
         {pageTab === 'active' ? (
           <div className="row row-wrap gap-s8">
+            <Link to="/review" className="btn btn-secondary no-underline">
+              {t('review.cta')}
+            </Link>
             <Link to="/settings?tab=export" className="btn btn-secondary no-underline">
               {t('accountImport.cta')}
             </Link>

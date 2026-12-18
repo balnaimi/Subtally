@@ -30,6 +30,7 @@ const EditSubscriptionPage = lazy(() =>
 const SettingsPage = lazy(() =>
   import('./pages/SettingsPage').then((m) => ({ default: m.SettingsPage }))
 )
+const ReviewPage = lazy(() => import('./pages/ReviewPage').then((m) => ({ default: m.ReviewPage })))
 
 function PageFallback() {
   return (
@@ -58,6 +59,14 @@ export default function App() {
                   element={
                     <LazyPage>
                       <SubscriptionsListPage />
+                    </LazyPage>
+                  }
+                />
+                <Route
+                  path="review"
+                  element={
+                    <LazyPage>
+                      <ReviewPage />
                     </LazyPage>
                   }
                 />

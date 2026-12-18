@@ -27,6 +27,8 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
     () => [
       { kind: 'nav', id: 'home', label: t('nav.home'), to: '/' },
       { kind: 'nav', id: 'accounts', label: t('nav.accounts'), to: '/accounts' },
+      { kind: 'nav', id: 'review', label: t('review.cta'), to: '/review' },
+      { kind: 'nav', id: 'import', label: t('accountImport.cta'), to: '/settings?tab=export' },
       { kind: 'nav', id: 'new', label: t('commandPalette.newAccount'), to: '/new' },
       { kind: 'nav', id: 'payments', label: t('nav.payments'), to: '/payments' },
       { kind: 'nav', id: 'insights', label: t('nav.insights'), to: '/insights' },
@@ -99,8 +101,8 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
       <div
         className="modal full max-w-lg overflow-hidden p-s0 sh-lg"
         role="dialog"
-      ref={trapRef}
-      tabIndex={-1}
+        ref={trapRef}
+        tabIndex={-1}
         aria-modal="true"
         aria-label={t('commandPalette.title')}
         onClick={(e) => e.stopPropagation()}

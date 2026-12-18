@@ -63,6 +63,7 @@ function createMinimalDb(): Database.Database {
       wallet_method_id INTEGER,
       account_label TEXT,
       holder TEXT,
+      reviewed_at TEXT,
       cancelled_at TEXT,
       trial_ends_on TEXT,
       renewal_cancelled INTEGER NOT NULL DEFAULT 0,
@@ -431,7 +432,9 @@ describe('encrypted automatic backups', () => {
 
   function configuredDb(): Database.Database {
     setAutoBackupSettings(db, backupDir, { enabled: true })
-    db.prepare("INSERT OR REPLACE INTO settings (key, value) VALUES ('auto_backup_encrypt', '1')").run()
+    db.prepare(
+      "INSERT OR REPLACE INTO settings (key, value) VALUES ('auto_backup_encrypt', '1')"
+    ).run()
     return db
   }
 
@@ -479,7 +482,9 @@ describe('encrypted automatic backups', () => {
   it('still writes plaintext when the user has not asked for encryption', () => {
     setAutoBackupPassphrase(null)
     setAutoBackupSettings(db, backupDir, { enabled: true })
-    db.prepare("INSERT OR REPLACE INTO settings (key, value) VALUES ('auto_backup_encrypt', '0')").run()
+    db.prepare(
+      "INSERT OR REPLACE INTO settings (key, value) VALUES ('auto_backup_encrypt', '0')"
+    ).run()
 
     const result = writeAutoBackupSnapshot(db, { now: Date.now(), latestOnly: true })
     expect(result.ok).toBe(true)

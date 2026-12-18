@@ -68,6 +68,7 @@ function createTestDatabase(): Database.Database {
       wallet_method_id INTEGER REFERENCES wallet_methods(id) ON DELETE SET NULL,
       account_label TEXT,
       holder TEXT,
+      reviewed_at TEXT,
       cancelled_at TEXT,
       trial_ends_on TEXT,
       renewal_cancelled INTEGER NOT NULL DEFAULT 0,
@@ -142,6 +143,7 @@ function seedComprehensive(db: Database.Database): void {
   ).run()
   db.prepare("UPDATE subscriptions SET holder = 'Me' WHERE id = 1").run()
   db.prepare("UPDATE subscriptions SET holder = 'A friend' WHERE id = 2").run()
+  db.prepare("UPDATE subscriptions SET reviewed_at = '2026-05-01' WHERE id = 2").run()
   db.prepare(
     `INSERT INTO payment_events (id, subscription_id, paid_at, amount_original, currency, amount_qar, renewal_years, renewal_step_count, note)
      VALUES
@@ -534,11 +536,19 @@ describe('comprehensive round-trip (all account types)', () => {
       expect(tableSnapshot(restored, 'settings', 'key')).toEqual(before.settings)
 
       const free = restored
-        .prepare('SELECT billing_model, account_label, holder FROM subscriptions WHERE id = 2')
-        .get() as { billing_model: string; account_label: string; holder: string }
+        .prepare(
+          'SELECT billing_model, account_label, holder, reviewed_at FROM subscriptions WHERE id = 2'
+        )
+        .get() as {
+        billing_model: string
+        account_label: string
+        holder: string
+        reviewed_at: string
+      }
       expect(free.billing_model).toBe('free_account')
       expect(free.account_label).toBe('reader@mail.com')
       expect(free.holder).toBe('A friend')
+      expect(free.reviewed_at).toBe('2026-05-01')
 
       const cancelled = restored
         .prepare('SELECT cancelled_at FROM subscriptions WHERE id = 3')
