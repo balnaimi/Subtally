@@ -20,10 +20,15 @@ export function AccountsHeader({
           <p className="page-subtitle">{t('accounts.subtitle')}</p>
         </div>
         {pageTab === 'active' ? (
-          <Link to="/new" className="btn btn-primary no-underline">
-            <Icon name="plus" size={16} />
-            {t('accounts.addCta')}
-          </Link>
+          <div className="row row-wrap gap-s8">
+            <Link to="/settings?tab=export" className="btn btn-secondary no-underline">
+              {t('accountImport.cta')}
+            </Link>
+            <Link to="/new" className="btn btn-primary no-underline">
+              <Icon name="plus" size={16} />
+              {t('accounts.addCta')}
+            </Link>
+          </div>
         ) : null}
       </div>
 

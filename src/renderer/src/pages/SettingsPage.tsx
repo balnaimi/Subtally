@@ -35,6 +35,7 @@ import { PinSection, type PinPanel } from '../components/settings/PinSection'
 import { FxSection } from '../components/settings/FxSection'
 import { UpdateSection } from '../components/settings/UpdateSection'
 import { BackupSection } from '../components/settings/BackupSection'
+import { ImportAccountsSection } from '../components/settings/ImportAccountsSection'
 import { SnapshotsSection } from '../components/settings/SnapshotsSection'
 import { DiagnosticsSection } from '../components/settings/DiagnosticsSection'
 import { ExportSection } from '../components/settings/ExportSection'
@@ -387,6 +388,8 @@ export function SettingsPage() {
       {tab === 'tags' ? <TagsPage omitTitle /> : null}
       {tab === 'export' ? (
         <div className="stack-s24">
+          <ImportAccountsSection />
+
           <BackupSection
             backupMsg={backupMsg}
             setBackupMsg={setBackupMsg}

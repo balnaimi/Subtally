@@ -656,7 +656,7 @@ export async function getSubscription(id: number): Promise<SubscriptionListRow |
   return rows[0] ?? null
 }
 
-export async function insertSubscription(row: {
+export interface SubscriptionInsertRow {
   title: string
   notes: string | null
   website_url: string | null
@@ -687,11 +687,9 @@ export async function insertSubscription(row: {
   login_phone: string | null
   recovery_contact: string | null
   recovery_contact_kind: RecoveryContactKind | null
-}): Promise<number> {
-  const db = await getDb()
-  const now = new Date().toISOString()
-  const r = await db.execute(
-    `INSERT INTO subscriptions (
+}
+
+const SUBSCRIPTION_INSERT_SQL = `INSERT INTO subscriptions (
       title, notes, website_url, category_id, billing_model, interval_unit, interval_months,
       interval_count, auto_renew, amount_original, currency_code, amount_qar_snapshot, fx_rate_used, fx_quote_at,
       start_date, next_due_date, end_date, is_domain, tags, account_label, holder, credit_card_id,
@@ -699,8 +697,10 @@ export async function insertSubscription(row: {
       login_phone, recovery_contact, recovery_contact_kind, created_at, updated_at
     ) VALUES (
       $1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,$12,$13,$14,$15,$16,$17,$18,$19,$20,$21,$22,$23,$24,$25,$26,$27,$28,$29,$30,$31,$32,$33
-    )`,
-    [
+    )`
+
+function subscriptionInsertParams(row: SubscriptionInsertRow, now: string): unknown[] {
+  return [
       row.title,
       row.notes,
       row.website_url,
@@ -734,13 +734,75 @@ export async function insertSubscription(row: {
       row.recovery_contact_kind,
       now,
       now
-    ]
-  )
+  ]
+}
+
+export async function insertSubscription(row: SubscriptionInsertRow): Promise<number> {
+  const db = await getDb()
+  const now = new Date().toISOString()
+  const r = await db.execute(SUBSCRIPTION_INSERT_SQL, subscriptionInsertParams(row, now))
   if (r.lastInsertId != null && r.lastInsertId > 0) {
     return r.lastInsertId
   }
   const idRows = await db.select<{ id: number }>('SELECT last_insert_rowid() AS id')
   return idRows[0]?.id ?? 0
+}
+
+export interface ImportedFreeAccountInput {
+  title: string
+  notes: string | null
+  website_url: string | null
+  account_label: string | null
+  login_username: string | null
+  login_phone: string | null
+  holder?: string | null
+}
+
+/** Adds imported free accounts in one transaction, with no passwords involved. */
+export async function insertImportedFreeAccounts(
+  rows: ImportedFreeAccountInput[],
+  primaryCurrencyCode: string
+): Promise<void> {
+  if (rows.length === 0) return
+  const db = await getDb()
+  const now = new Date().toISOString()
+  const currency = primaryCurrencyCode.trim().toUpperCase() || 'QAR'
+  const ops = rows.map((row) => {
+    const insertRow: SubscriptionInsertRow = {
+      title: row.title.trim(),
+      notes: row.notes?.trim() || null,
+      website_url: row.website_url?.trim() || null,
+      category_id: null,
+      billing_model: 'free_account',
+      interval_unit: null,
+      interval_months: null,
+      interval_count: 1,
+      auto_renew: 0,
+      amount_original: 0,
+      currency_code: currency,
+      amount_qar_snapshot: 0,
+      fx_rate_used: 1,
+      fx_quote_at: null,
+      start_date: null,
+      next_due_date: null,
+      end_date: null,
+      is_domain: 0,
+      account_label: row.account_label?.trim() || null,
+      holder: row.holder?.trim() || null,
+      credit_card_id: null,
+      wallet_method_id: null,
+      tags: null,
+      trial_ends_on: null,
+      renewal_cancelled: 0,
+      platform_type: 'website',
+      login_username: row.login_username?.trim() || null,
+      login_phone: row.login_phone?.trim() || null,
+      recovery_contact: null,
+      recovery_contact_kind: null
+    }
+    return { sql: SUBSCRIPTION_INSERT_SQL, params: subscriptionInsertParams(insertRow, now) }
+  })
+  await db.executeTransaction(ops)
 }
 
 export interface SubscriptionUpdateRow {

@@ -140,6 +140,8 @@ function seedComprehensive(db: Database.Database): void {
      5, 0, 120, 'USD', 438, 3.65, '${NOW}', '2026-02-01', NULL, '2031-02-01', 1, NULL, 1,
      NULL, NULL, NULL, '${NOW}', '${NOW}')`
   ).run()
+  db.prepare("UPDATE subscriptions SET holder = 'Me' WHERE id = 1").run()
+  db.prepare("UPDATE subscriptions SET holder = 'A friend' WHERE id = 2").run()
   db.prepare(
     `INSERT INTO payment_events (id, subscription_id, paid_at, amount_original, currency, amount_qar, renewal_years, renewal_step_count, note)
      VALUES
@@ -532,10 +534,11 @@ describe('comprehensive round-trip (all account types)', () => {
       expect(tableSnapshot(restored, 'settings', 'key')).toEqual(before.settings)
 
       const free = restored
-        .prepare('SELECT billing_model, account_label FROM subscriptions WHERE id = 2')
-        .get() as { billing_model: string; account_label: string }
+        .prepare('SELECT billing_model, account_label, holder FROM subscriptions WHERE id = 2')
+        .get() as { billing_model: string; account_label: string; holder: string }
       expect(free.billing_model).toBe('free_account')
       expect(free.account_label).toBe('reader@mail.com')
+      expect(free.holder).toBe('A friend')
 
       const cancelled = restored
         .prepare('SELECT cancelled_at FROM subscriptions WHERE id = 3')

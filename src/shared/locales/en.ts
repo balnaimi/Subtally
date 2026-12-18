@@ -1209,6 +1209,36 @@ const en = {
     icsButton: 'Download .ics file',
     icsHint: 'Due dates as all-day events; import the file into your calendar app.'
   },
+  accountImport: {
+    cta: 'Import accounts',
+    title: 'Import accounts',
+    hint: 'Bring your existing logins from a password manager. Passwords are ignored — only the site name, link, username, and notes are read.',
+    formats:
+      'CSV exports from Chrome, Edge, Firefox, Bitwarden, 1Password, KeePassXC, or a generic CSV are supported.',
+    privacy: 'The file is processed on this device and is never uploaded.',
+    choose: 'Choose CSV file',
+    file: 'File: {{name}}',
+    format: 'Detected format: {{format}}',
+    entries: 'Entries in file: {{total}}',
+    ready: 'Ready to import: {{count}}',
+    duplicates: 'Duplicates: {{count}}',
+    skipped: 'Rows skipped: {{count}}',
+    skipDuplicates: 'Skip accounts that already exist',
+    freeNote:
+      'Imported entries start as free accounts. You can enable payment tracking for any of them later.',
+    importButton: 'Import accounts',
+    importing: 'Importing…',
+    success: 'Imported {{count}} accounts. They are now in your account list.',
+    nothing: 'There are no new accounts to import.',
+    errorRead: 'Could not read that file.',
+    errorUnsupported: 'This CSV does not look like a supported password-manager export.',
+    errorEmpty: 'The selected CSV file is empty.',
+    errorInvalid: 'The selected CSV file is malformed.',
+    errorImport: 'Could not import the accounts. Nothing was changed.',
+    tooLarge: 'That file is too large. Choose a CSV smaller than 5 MB.',
+    noCandidates: 'No accounts were found in that file.',
+    viewAccounts: 'View accounts'
+  },
   notify: {
     digestTitle: 'Subtally',
     digestBody_one: 'You have {{count}} account due within a week.',
