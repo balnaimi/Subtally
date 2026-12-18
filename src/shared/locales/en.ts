@@ -330,6 +330,7 @@ const en = {
     allEmails: 'All email addresses',
     filterByHolder: 'Filter by account holder',
     allHolders: 'All account holders',
+    addFromClipboard: 'Add from clipboard',
     emailMatchCount_one: '{{count}} account uses {{email}}',
     emailMatchCount_zero: '{{count}} accounts use {{email}}',
     emailMatchCount_two: '{{count}} accounts use {{email}}',

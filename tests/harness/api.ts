@@ -46,6 +46,7 @@ export function installApi(db: TestDb, overrides: Partial<Record<string, unknown
       ).run(currentLanguage)
     },
     writeClipboard: async () => {},
+    readClipboard: async () => '',
     checkForUpdates: async () => ({
       currentVersion: '5.0.0-test',
       latestVersion: '5.0.0-test',

@@ -329,6 +329,7 @@ const ar = {
     allEmails: 'كل البريد الإلكتروني',
     filterByHolder: 'تصفية حسب صاحب الحساب',
     allHolders: 'كل أصحاب الحسابات',
+    addFromClipboard: 'إضافة من الحافظة',
     emailMatchCount_zero: 'لا حسابات تستخدم {{email}}',
     emailMatchCount_one: 'حساب واحد يستخدم {{email}}',
     emailMatchCount_two: 'حسابان يستخدمان {{email}}',

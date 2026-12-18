@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { SubscriptionForm } from '../components/SubscriptionForm'
 import { useFxManager } from '../hooks/useFx'
@@ -16,12 +16,22 @@ import type { SubscriptionFormValues } from '../types'
 export function NewSubscriptionPage() {
   const { t } = useTranslation()
   const nav = useNavigate()
+  const [searchParams] = useSearchParams()
   const { fx, hydrate, refresh } = useFxManager()
   const [categories, setCategories] = useState<{ id: number; name: string }[]>([])
   const [primaryCode, setPrimaryCode] = useState('QAR')
   const [paymentMethodCount, setPaymentMethodCount] = useState<number | null>(null)
 
-  const initial = useMemo(() => defaultFreeAccountFormValues(primaryCode), [primaryCode])
+  const prefillTitle = searchParams.get('title') ?? ''
+  const prefillWebsite = searchParams.get('website') ?? ''
+  const initial = useMemo(
+    () => ({
+      ...defaultFreeAccountFormValues(primaryCode),
+      title: prefillTitle.trim(),
+      website_url: prefillWebsite.trim()
+    }),
+    [primaryCode, prefillTitle, prefillWebsite]
+  )
 
   const reloadMeta = useCallback(async () => {
     const cats = await loadCategories()

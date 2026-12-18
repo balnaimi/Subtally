@@ -32,5 +32,7 @@ export function registerCoreIpc(host: CoreIpcHost): void {
     clipboard.writeText(String(text ?? ''))
   })
 
+  ipcMain.handle('clipboard:readText', () => clipboard.readText())
+
   ipcMain.handle('updates:check', () => checkForUpdates())
 }

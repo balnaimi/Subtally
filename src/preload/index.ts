@@ -24,8 +24,7 @@ export interface AutoBackupStatus {
 }
 
 export type Result<T> =
-  | ({ ok: true } & T)
-  | { ok: false; error?: string; canceled?: boolean; filePath?: string }
+  ({ ok: true } & T) | { ok: false; error?: string; canceled?: boolean; filePath?: string }
 
 const api = {
   // --- core bridge surface ------------------------------------------------
@@ -33,6 +32,7 @@ const api = {
   setLanguage: (language: Language): Promise<void> =>
     ipcRenderer.invoke('settings:setLanguage', language),
   writeClipboard: (text: string): Promise<void> => ipcRenderer.invoke('clipboard:write', text),
+  readClipboard: (): Promise<string> => ipcRenderer.invoke('clipboard:readText'),
   checkForUpdates: (): Promise<UpdateInfo> => ipcRenderer.invoke('updates:check'),
 
   // --- application surface ----------------------------------------------
@@ -51,9 +51,7 @@ const api = {
     route?: string
   }): Promise<boolean> => ipcRenderer.invoke('notification:show', opts),
 
-  backupExport: (
-    opts?: BackupExportArgs
-  ): Promise<Result<{ path: string; encrypted?: boolean }>> =>
+  backupExport: (opts?: BackupExportArgs): Promise<Result<{ path: string; encrypted?: boolean }>> =>
     ipcRenderer.invoke('backup:export', opts ?? {}),
   backupPrepareImport: (
     opts?: BackupPrepareImportArgs
