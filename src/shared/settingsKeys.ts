@@ -13,6 +13,7 @@ export const LAST_MANUAL_BACKUP_AT_KEY = 'last_manual_backup_at'
 export const PIN_ENABLED_KEY = 'pin_enabled'
 export const PIN_SALT_KEY = 'app_pin_salt'
 export const PIN_HASH_KEY = 'app_pin_hash'
+export const PIN_AUTO_LOCK_MINUTES_KEY = 'pin_auto_lock_minutes'
 
 /** When '1', automatic backups are encrypted with the app-lock PIN. */
 export const AUTO_BACKUP_ENCRYPT_KEY = 'auto_backup_encrypt'
@@ -35,7 +36,8 @@ export const DEVICE_LOCAL_SETTINGS_KEYS = [
   // The PIN belongs to this installation: a restore must not replace or clear it.
   PIN_ENABLED_KEY,
   PIN_SALT_KEY,
-  PIN_HASH_KEY
+  PIN_HASH_KEY,
+  PIN_AUTO_LOCK_MINUTES_KEY
 ] as const
 
 /** Settings that are never written to a backup file. */
@@ -43,6 +45,7 @@ export const NON_EXPORTABLE_SETTINGS_KEYS = [
   PIN_ENABLED_KEY,
   PIN_SALT_KEY,
   PIN_HASH_KEY,
+  PIN_AUTO_LOCK_MINUTES_KEY,
   // Records whether this installation could build the search index; that is a
   // property of the SQLite build here, not of the user's data.
   SEARCH_FTS_ENABLED_KEY

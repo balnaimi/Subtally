@@ -1580,7 +1580,7 @@ export {
 export const PRIMARY_CURRENCY_KEY = 'primary_currency'
 
 /** When `'1'`, PIN lock is active (see Electron `setPin` / `clearPin`). */
-export { PIN_ENABLED_KEY } from '../../../shared/settingsKeys'
+export { PIN_AUTO_LOCK_MINUTES_KEY, PIN_ENABLED_KEY } from '../../../shared/settingsKeys'
 
 export async function getSetting(key: string): Promise<string | null> {
   const db = await getDb()

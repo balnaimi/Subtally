@@ -5,8 +5,7 @@
  * "later" half of the usual notification actions lives here as a plain setting:
  * reminders stay quiet until a calendar day passes.
  *
- * Pure so it can be tested without Electron. The renderer computes the target day
- * with `localIsoDateInDays` from `src/shared/date`.
+ * Shared so the background service and the renderer's digest agree on the rule.
  */
 
 /**

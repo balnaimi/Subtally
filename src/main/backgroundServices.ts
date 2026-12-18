@@ -22,7 +22,7 @@ import { formatDate, formatMoney } from '../shared/format'
 import { selectPlural } from '../shared/plural'
 import { dbGetSetting, dbSetSetting } from './settings'
 import { REMINDER_SNOOZE_UNTIL_KEY } from '../shared/settingsKeys'
-import { isReminderSnoozed } from './reminderSnooze'
+import { isReminderSnoozed } from '../shared/reminderSnooze'
 
 let tray: Tray | null = null
 let bootstrapTimer: ReturnType<typeof setTimeout> | null = null

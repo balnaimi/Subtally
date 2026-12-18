@@ -1,9 +1,16 @@
 import type { TFunction } from 'i18next'
 import { toLocalIsoDate } from '../../../shared/date'
+import { isReminderSnoozed } from '../../../shared/reminderSnooze'
+import { REMINDER_SNOOZE_UNTIL_KEY } from '../../../shared/settingsKeys'
 import i18n from '../i18n'
-import { getPrimaryCurrencyCode, getSetting, loadSubscriptions } from '../db/repo'
+import {
+  getPrimaryCurrencyCode,
+  getSetting,
+  loadSubscriptions,
+  loadSubscriptionsTrialEnding
+} from '../db/repo'
 import type { SubscriptionListRow } from '../db/repo'
-import { formatMoney, toFormatLocale, type FormatLocale } from './format'
+import { formatDate, formatMoney, toFormatLocale, type FormatLocale } from './format'
 
 const MAX_BODY = 1900
 
@@ -35,16 +42,20 @@ function truncateBody(body: string): string {
 export async function runDesktopReminders(t: TFunction): Promise<void> {
   const remindersOn = await getSetting('reminders_enabled')
   if (remindersOn !== '1') return
+  const todayIso = toLocalIsoDate()
+  if (isReminderSnoozed(await getSetting(REMINDER_SNOOZE_UNTIL_KEY), todayIso)) return
 
   const daysStr = await getSetting('reminder_due_days')
   const days = Math.max(1, Math.min(90, parseInt(daysStr ?? '7', 10) || 7))
   const locale = toFormatLocale(i18n.language)
 
-  const near = await loadSubscriptions({ dueWithinDays: days })
+  const [near, trialRows] = await Promise.all([
+    loadSubscriptions({ dueWithinDays: days }),
+    loadSubscriptionsTrialEnding(days)
+  ])
   const withDue = near.filter((s) => s.next_due_date)
   if (withDue.length > 0) {
-    const today = toLocalIsoDate()
-    const key = `due_digest_${today}`
+    const key = `due_digest_${todayIso}`
     if (!localStorage.getItem(key)) {
       const primary = await getPrimaryCurrencyCode()
       const lines = withDue.slice(0, 12).map((s) => formatSubLine(s, primary, locale))
@@ -55,6 +66,29 @@ export async function runDesktopReminders(t: TFunction): Promise<void> {
       await window.api.showNotification({
         title: t('notify.digestTitle'),
         body
+      })
+      localStorage.setItem(key, '1')
+    }
+  }
+
+  if (trialRows.length > 0) {
+    const key = `trial_digest_${todayIso}`
+    if (!localStorage.getItem(key)) {
+      const lines = trialRows.slice(0, 12).map((s) => {
+        const account = s.account_label?.trim() ? ` (${s.account_label.trim()})` : ''
+        const date = s.trial_ends_on ? formatDate(s.trial_ends_on, locale) : ''
+        return t('notify.trialLine', { title: s.title, account, date })
+      })
+      const more =
+        trialRows.length > 12
+          ? `\n… ${t('notify.digestMore', { n: trialRows.length - 12 })}`
+          : ''
+      const intro = t('notify.trialIntro', { count: trialRows.length, days })
+      const body = truncateBody(`${intro}\n${lines.join('\n')}${more}`)
+      await window.api.showNotification({
+        title: t('notify.trialTitle'),
+        body,
+        route: '/'
       })
       localStorage.setItem(key, '1')
     }

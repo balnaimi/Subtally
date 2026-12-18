@@ -1,9 +1,29 @@
+import { useEffect, useState, type RefObject } from 'react'
 import { useTranslation } from 'react-i18next'
-import { PIN_ENABLED_KEY, setSetting } from '../../db/repo'
-import type { RefObject } from 'react'
+import {
+  getSetting,
+  PIN_AUTO_LOCK_MINUTES_KEY,
+  PIN_ENABLED_KEY,
+  setSetting
+} from '../../db/repo'
+import {
+  normalizePinAutoLockMinutes,
+  PIN_AUTO_LOCK_OPTIONS,
+  type PinAutoLockMinutes
+} from '../../../../shared/pinAutoLock'
+import { announcePinSettingsChanged } from '../../lib/pinSession'
 import { PinPanels, type PinPanel } from './PinPanels'
 
 export type { PinPanel }
+
+const AUTO_LOCK_LABEL_KEYS: Record<PinAutoLockMinutes, string> = {
+  0: 'settings.pinAutoLockOff',
+  1: 'settings.pinAutoLock1',
+  5: 'settings.pinAutoLock5',
+  15: 'settings.pinAutoLock15',
+  30: 'settings.pinAutoLock30',
+  60: 'settings.pinAutoLock60'
+}
 
 export type PinSectionProps = {
   pinEnabled: boolean
@@ -50,6 +70,28 @@ export function PinSection({
   syncPinStateFromDb
 }: PinSectionProps) {
   const { t } = useTranslation()
+  const [autoLockMinutes, setAutoLockMinutes] = useState<PinAutoLockMinutes>(0)
+
+  useEffect(() => {
+    let cancelled = false
+    void getSetting(PIN_AUTO_LOCK_MINUTES_KEY).then((raw) => {
+      if (!cancelled) setAutoLockMinutes(normalizePinAutoLockMinutes(raw))
+    })
+    return () => {
+      cancelled = true
+    }
+  }, [])
+
+  useEffect(() => {
+    announcePinSettingsChanged()
+  }, [pinEnabled, pinHasStored])
+
+  async function updateAutoLock(raw: string) {
+    const minutes = normalizePinAutoLockMinutes(raw)
+    await setSetting(PIN_AUTO_LOCK_MINUTES_KEY, String(minutes))
+    setAutoLockMinutes(minutes)
+    announcePinSettingsChanged()
+  }
 
   async function saveNewPinPair() {
     setPinFeedback(null)
@@ -220,6 +262,28 @@ export function PinSection({
           </button>
         ) : null}
       </div>
+
+      {pinEnabled && pinHasStored ? (
+        <div>
+          <label className="label" htmlFor="pin-auto-lock">
+            {t('settings.pinAutoLockLabel')}
+          </label>
+          <select
+            id="pin-auto-lock"
+            className="input mt-s4 max-w-md"
+            value={String(autoLockMinutes)}
+            disabled={pinBusy || Boolean(pinPanel)}
+            onChange={(e) => void updateAutoLock(e.target.value)}
+          >
+            {PIN_AUTO_LOCK_OPTIONS.map((minutes) => (
+              <option key={minutes} value={minutes}>
+                {t(AUTO_LOCK_LABEL_KEYS[minutes])}
+              </option>
+            ))}
+          </select>
+          <p className="mt-s4 fs-12 muted">{t('settings.pinAutoLockHint')}</p>
+        </div>
+      ) : null}
 
       {pinHasStored ? (
         <div className="callout-danger">

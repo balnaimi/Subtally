@@ -9,7 +9,7 @@ import type { TestDb } from './db'
 
 export interface Recording {
   externalUrls: string[]
-  notifications: Array<{ title: string; body: string }>
+  notifications: Array<{ title: string; body: string; route?: string }>
   /** When set, the next `backupPrepareImport` returns this payload. */
   importPreview: unknown
   /** Applied on `backupApplyImport`. */
