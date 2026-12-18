@@ -63,18 +63,27 @@ If it helps you the way it helped me, it has done its job. Happy tallying.
 
 ## Highlights
 
+- **Every account, free or paid** — forums, games, AI tools, hosting, and paid services, all in one
+  searchable place.
 - **Renewals without surprises** — due dates, billing cycles, trials, pause/resume, and a "needs
   attention" panel that tells you what to pay and when.
+- **Password-manager import** — bring accounts in from Chrome, Edge, Firefox, Bitwarden, 1Password,
+  KeePassXC, or a generic CSV. Duplicates are flagged, passwords are ignored, and the file stays on
+  your device.
+- **A review you can finish** — walk through active accounts, mark them as still in use, pause,
+  cancel, or delete them, and see the monthly recurring cost you removed. Review dates are saved.
+- **One place per person** — optional account-holder labels for yourself, family, or friends, with
+  a list filter and a per-person spending breakdown.
 - **Payments that stay linked** — wallets and cards, card-expiry warnings, payment history and
   automatic balance snapshots.
 - **Spending that makes sense** — a twelve-month cash-flow forecast, a calendar of due dates,
   category budgets, price-change reports, dormant-account detection and duplicate-account checks.
-- **Quietly private** — offline by default, an optional app-lock PIN with brute-force protection,
-  encrypted backups, and a diagnostics report that never includes account data.
+- **Quietly private** — offline by default, an optional app-lock PIN with brute-force protection
+  and idle auto-lock, encrypted backups, and a diagnostics report that never includes account data.
 - **Backup and restore on your terms** — manual or scheduled exports to a folder you choose,
   encrypted or plain, plus restorable migration snapshots.
-- **Fast where it matters** — FTS5 search, incremental list rendering and a command palette
-  (`Ctrl/Cmd + K`).
+- **Fast where it matters** — FTS5 search, incremental list rendering, clipboard quick-add and a
+  command palette (`Ctrl/Cmd + K`).
 - **English first, Arabic included** — the interface opens in English; the top bar switches the
   whole app to Arabic, including a right-to-left layout.
 
@@ -88,7 +97,7 @@ Grab the latest installable from the [Releases](https://github.com/balnaimi/Subt
 | Windows | `Subtally-Setup-<version>.exe` |
 | macOS | `Subtally-<version>-mac-<arch>.dmg` |
 
-The release pipeline builds these with GitHub Actions from a version tag such as `v5.1.0`; the macOS DMG is produced by a separate workflow so macOS runner availability never blocks the release. Installers are currently
+The release pipeline builds these with GitHub Actions from a version tag such as `v5.2.0`; the macOS DMG is produced by a separate workflow so macOS runner availability never blocks the release. Installers are currently
 unsigned: on macOS, right-click the app and choose **Open** the first time; on Linux, mark the
 AppImage as executable:
 

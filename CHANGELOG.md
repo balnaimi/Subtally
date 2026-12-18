@@ -18,6 +18,39 @@ GitHub release.
 
 ## [Unreleased]
 
+## [5.2.0] - 2026-12-19
+
+### Added
+
+- **A general account holder.** Every account can carry an optional free-form holder name — you, a
+  family member, or a friend — with a filter on the accounts list and a per-holder spending breakdown
+  in Insights.
+- **Password-manager import.** Import CSV exports from Chrome/Edge, Firefox, Bitwarden, 1Password,
+  KeePassXC, or a generic CSV. The preview highlights duplicates before importing, and password
+  columns are ignored so only account metadata reaches Subtally. Files stay on the device.
+- **Guided account review.** A new Review page walks through active accounts, free and paid. Keep an
+  account, pause it, cancel its subscription, or delete it; cancel and delete ask for confirmation, and
+  the page remembers when an account was last reviewed. The session ends with a summary that includes the
+  monthly recurring cost paused or removed.
+- **Trial-ending reminders.** Desktop reminders now include free trials ending within the chosen
+  window, in addition to due payments. Snoozing now silences every reminder digest, including the
+  weekly and monthly summaries.
+- **Idle auto-lock.** When the app-lock PIN is enabled, the app can lock automatically after 1, 5,
+  15, 30, or 60 minutes without mouse or keyboard activity. Open screens stay in memory until the PIN
+  is entered.
+- **Clipboard quick-add.** “Add from clipboard” reads a copied link, derives a readable site name,
+  and opens the new-account form with the title and website prefilled.
+
+### Changed
+
+- The command palette searches account holders and includes Review and Import shortcuts.
+- The Insights summary now breaks down this month's paid spending by account holder.
+
+### Fixed
+
+- Reminder snoozing now silences the renderer-side due-soon, weekly and monthly digests as well as
+  the main-process due-today alert.
+
 ## [5.1.0] - 2026-12-18
 
 ### Added

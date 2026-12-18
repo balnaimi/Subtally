@@ -28,14 +28,15 @@ src/
 
 - SQLite is provided by `better-sqlite3` in the main process. The database is
   `app.getPath('userData')/subtally.db` with WAL mode and foreign keys on.
-- `src/main/migrations.ts` is the single ordered migration chain. `CURRENT_SCHEMA_VERSION` is 19 for
-  the 5.0 release; migrations are append-only. A pre-migration snapshot is written with
+- `src/main/migrations.ts` is the single ordered migration chain. `CURRENT_SCHEMA_VERSION` is 21 for
+  the 5.2 release; migrations are append-only. A pre-migration snapshot is written with
   `VACUUM INTO` (or a file copy) before a schema upgrade touches an existing database.
 - The renderer's data access layer (`src/renderer/src/db/repo.ts`) calls a small set of generic
   queries through IPC (`db:select`, `db:execute`, `db:executeTransaction`, `db:transaction`), keeping
   SQL and domain logic close to the UI while the native handle stays in main.
-- FTS5 trigram triggers keep `subscriptions_fts` in sync for title, notes, account label, website
-  and tags. Search falls back to `LIKE` for terms too short for trigram matching.
+- FTS5 trigram triggers keep `subscriptions_fts` in sync for title, notes, account label, login
+  username, website and tags. The account holder is checked with `LIKE`; search falls back to
+  `LIKE` for terms too short for trigram matching.
 - `src/main/backup.ts` builds and restores full/partial JSON backups. `backupCrypto.ts` wraps a
   backup in an AES-256-GCM envelope with scrypt key derivation. Both current and legacy
   `ishtarkati-encrypted-backup` envelopes are accepted on read.
@@ -83,7 +84,7 @@ in the hosted-runner queue without holding back the main release.
 ## Build and delivery
 
 - `electron-vite` builds main, preload and renderer into `out/`. React pages are lazy-loaded; the
-  renderer is minified with esbuild.
+  renderer is minified with Vite 8's built-in Oxc minifier.
 - `electron-builder.yml` defines AppImage, NSIS installers and DMG images, icon resources, ASAR
   settings and the unpacked native SQLite binary.
 - GitHub Actions:

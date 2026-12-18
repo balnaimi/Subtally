@@ -9,11 +9,14 @@ All of the following is kept in a SQLite database on your device:
 
 - Subscription/account names, notes, website URLs, categories and tags.
 - Billing model, interval, start/next-due dates, trial dates and cancellation/pause state.
+- Account holder labels, login emails/usernames/phone numbers, recovery contacts and last-review
+  dates.
 - Amounts, currency codes, optional FX snapshots and payment events.
 - Payment methods: wallet services and account text, card brand/last four digits/expiry and
   description. Full card numbers are never requested by the app.
 - Settings: primary currency, language, theme, budget, reminders, backup configuration, device label
-  and PIN status. The PIN itself is stored only as a salted scrypt hash; attempts are rate-limited.
+  and PIN status, including the optional idle auto-lock window. The PIN itself is stored only as a
+  salted scrypt hash; attempts are rate-limited.
 
 The database lives at `app.getPath('userData')/subtally.db` (SQLite with WAL). On Linux this is
 typically `~/.config/Subtally/subtally.db`; on Windows `%APPDATA%\Subtally\subtally.db`; on macOS
@@ -47,6 +50,13 @@ links to GitHub (for source, releases, discussions and issues) — following a l
 - The recovery passphrase is never stored. If you lose it, the encrypted file cannot be opened.
 - Restoring a backup replaces or merges your local data as you choose. Snapshots of the database
   before restores/migrations are kept under the app's user-data folder.
+
+## Imports and clipboard
+
+- Password-manager CSV files are read locally. Only the site name, URL, login username and notes
+  are mapped into new accounts; password columns are discarded and never written to SQLite.
+- Clipboard quick-add reads the system clipboard only when you press **Add from clipboard**. It
+  never watches the clipboard in the background.
 
 ## Diagnostics and logs
 
