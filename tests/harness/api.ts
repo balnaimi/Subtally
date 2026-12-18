@@ -96,6 +96,7 @@ export function installApi(db: TestDb, overrides: Partial<Record<string, unknown
       return { ok: true as const }
     },
     saveReportPdf: async () => ({ ok: false as const, canceled: true }),
+    openAttachment: async () => ({ ok: true as const }),
     listSnapshots: async () => [],
     restoreSnapshot: async (snapshotPath: string) => {
       recorded.restoreSnapshotCalls.push(snapshotPath)

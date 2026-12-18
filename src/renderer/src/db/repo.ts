@@ -33,6 +33,7 @@ import type {
 import { findSimilarInList } from '../lib/subscriptionSimilarity'
 import { categoryBudgetSettingKey } from '../lib/insightsExtra'
 import { parseTags, removeTagFromString, renameTagInString } from '../lib/tags'
+import { ATTACHMENT_MAX_BYTES, isAllowedAttachmentMime } from '../../../shared/attachments'
 
 /** Machine note stored for quick «mark paid»; UI shows `detail.paymentNoteMarkPaid`. */
 export const PAYMENT_NOTE_MARK_PAID = '__subtally_mark_paid__'
@@ -1306,6 +1307,10 @@ export async function mergeSubscriptionInto(keepId: number, mergeId: number): Pr
       sql: 'UPDATE subscription_audit_log SET subscription_id = $1 WHERE subscription_id = $2',
       params: [keepId, mergeId]
     },
+    {
+      sql: 'UPDATE attachments SET subscription_id = $1 WHERE subscription_id = $2',
+      params: [keepId, mergeId]
+    },
     { sql: SUBSCRIPTION_UPDATE_SQL, params: subscriptionUpdateParams(mergedRow, keepId, now) },
     {
       sql: 'UPDATE subscriptions SET is_pinned = $1, updated_at = $2 WHERE id = $3',
@@ -2029,4 +2034,83 @@ export async function loadHomePaymentMethodsStats(): Promise<{
   }))
 
   return { primaryCode, wallets, cards, recentPayments }
+}
+
+export interface AttachmentRow {
+  id: number
+  subscription_id: number
+  file_name: string
+  mime_type: string
+  size_bytes: number
+  created_at: string
+}
+
+export interface AttachmentDataRow extends AttachmentRow {
+  data_base64: string
+}
+
+export interface NewAttachment {
+  fileName: string
+  mimeType: string
+  sizeBytes: number
+  dataBase64: string
+}
+
+export async function loadAttachments(subscriptionId: number): Promise<AttachmentRow[]> {
+  const db = await getDb()
+  return db.select<AttachmentRow>(
+    `SELECT id, subscription_id, file_name, mime_type, size_bytes, created_at
+     FROM attachments
+     WHERE subscription_id = $1
+     ORDER BY created_at DESC, id DESC`,
+    [subscriptionId]
+  )
+}
+
+export async function loadAttachmentData(id: number): Promise<AttachmentDataRow | null> {
+  const db = await getDb()
+  const rows = await db.select<AttachmentDataRow>(
+    `SELECT id, subscription_id, file_name, mime_type, size_bytes, created_at, data_base64
+     FROM attachments
+     WHERE id = $1`,
+    [id]
+  )
+  return rows[0] ?? null
+}
+
+export async function insertAttachment(
+  subscriptionId: number,
+  attachment: NewAttachment
+): Promise<number> {
+  if (
+    !Number.isFinite(attachment.sizeBytes) ||
+    attachment.sizeBytes < 0 ||
+    attachment.sizeBytes > ATTACHMENT_MAX_BYTES ||
+    !isAllowedAttachmentMime(attachment.mimeType) ||
+    !attachment.dataBase64
+  ) {
+    throw new Error('attachment_invalid')
+  }
+  const db = await getDb()
+  const fileName = attachment.fileName.trim().split(/[\\/]/).pop()?.slice(0, 200) || 'attachment'
+  const result = await db.execute(
+    `INSERT INTO attachments
+       (subscription_id, file_name, mime_type, size_bytes, data_base64, created_at)
+     VALUES ($1, $2, $3, $4, $5, $6)`,
+    [
+      subscriptionId,
+      fileName,
+      attachment.mimeType,
+      attachment.sizeBytes,
+      attachment.dataBase64,
+      new Date().toISOString()
+    ]
+  )
+  if (typeof result.lastInsertId !== 'number') throw new Error('attachment_invalid')
+  return result.lastInsertId
+}
+
+export async function deleteAttachment(id: number): Promise<void> {
+  const db = await getDb()
+  await db.execute('DELETE FROM attachments WHERE id = $1', [id])
 }

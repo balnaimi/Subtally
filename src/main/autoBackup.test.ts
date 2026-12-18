@@ -232,7 +232,7 @@ describe('runChangeTriggeredBackup', () => {
     expect(files).toContain(autoBackupStampedFilename(TEST_DEVICE, STAMP))
 
     const parsed = parseBackupJson(fs.readFileSync(result.path!, 'utf8'))
-    expect(parsed.exportVersion).toBe(9)
+    expect(parsed.exportVersion).toBe(10)
     expect(parsed.subscriptions).toHaveLength(1)
     expect(dbGetSetting(db, 'last_auto_backup_at')).toBe(NOW_ISO)
   })

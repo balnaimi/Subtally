@@ -24,6 +24,7 @@ import { CURRENT_SCHEMA_VERSION, runMigrations } from './migrations'
 import { registerCoreIpc } from './ipc'
 import { registerBackupIpc } from './backupIpc'
 import { registerReportIpc } from './reportIpc'
+import { registerAttachmentIpc } from './attachmentIpc'
 import { isManagedSnapshotPath, listSnapshots, restoreSnapshotFile } from './snapshots'
 import { electronUiStrings, electronFatalStartupDialog } from './uiLocale'
 import { migrateLegacyProfile } from './profileMigration'
@@ -500,6 +501,7 @@ function registerIpc(): void {
     }
   )
   registerReportIpc()
+  registerAttachmentIpc()
 
   ipcMain.handle('app:showWindow', () => {
     showMainWindow(win)

@@ -3,7 +3,12 @@ import { buildUndoOps, type UndoSnapshot } from './undoSnapshots'
 
 export const TRASH_RETENTION_DAYS = 30
 
-const ACCOUNT_TABLES = new Set(['subscriptions', 'payment_events', 'subscription_audit_log'])
+const ACCOUNT_TABLES = new Set([
+  'subscriptions',
+  'payment_events',
+  'subscription_audit_log',
+  'attachments'
+])
 
 export interface TrashEntry {
   id: string

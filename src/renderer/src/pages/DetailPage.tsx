@@ -34,6 +34,7 @@ import { useCopyField } from '../components/detail/useCopyField'
 import { progressSubFor } from '../components/detail/progressSub'
 import { loadDetailData } from '../components/detail/loadDetail'
 import { notifyMarkPaidError } from '../components/detail/markPaidNotification'
+import { AttachmentsPanel } from '../components/detail/AttachmentsPanel'
 
 export function DetailPage() {
   const { t, i18n } = useTranslation()
@@ -314,6 +315,8 @@ export function DetailPage() {
             <p className="leading-relaxed">{sub.notes}</p>
           </div>
         ) : null}
+
+        <AttachmentsPanel subscriptionId={sub.id} />
 
         <AccountMergePanel sub={sub} onChanged={() => void reload()} />
 

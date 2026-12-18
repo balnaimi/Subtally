@@ -14,7 +14,7 @@ import { dbSetSetting } from './settings'
 import { SCHEMA_V1_STATEMENTS } from './schema'
 
 /** Highest schema version this build understands. */
-export const CURRENT_SCHEMA_VERSION = 22
+export const CURRENT_SCHEMA_VERSION = 23
 
 const V4_PAYMENT_SIDE_TABLES_DDL = `
   CREATE TABLE IF NOT EXISTS credit_cards (
@@ -772,5 +772,24 @@ export function runMigrations(database: Database.Database): void {
       CREATE INDEX IF NOT EXISTS idx_trash_deleted_at ON trash_entries(deleted_at);
     `)
     database.prepare('UPDATE schema_version SET version = 22').run()
+  }
+
+  if (version < 23) {
+    // Receipts and invoices attached to an account. The bytes live in SQLite so
+    // restored trash entries and backups keep them.
+    database.exec(`
+      CREATE TABLE IF NOT EXISTS attachments (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        subscription_id INTEGER NOT NULL REFERENCES subscriptions(id) ON DELETE CASCADE,
+        file_name TEXT NOT NULL,
+        mime_type TEXT NOT NULL,
+        size_bytes INTEGER NOT NULL,
+        data_base64 TEXT NOT NULL,
+        created_at TEXT NOT NULL
+      );
+      CREATE INDEX IF NOT EXISTS idx_attachments_subscription
+        ON attachments(subscription_id);
+    `)
+    database.prepare('UPDATE schema_version SET version = 23').run()
   }
 }

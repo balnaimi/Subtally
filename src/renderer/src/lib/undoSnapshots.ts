@@ -39,7 +39,8 @@ const UNDOABLE_TABLES = new Set([
   'categories',
   'tags',
   'credit_cards',
-  'wallet_methods'
+  'wallet_methods',
+  'attachments'
 ])
 
 const IDENTIFIER = /^[A-Za-z_][A-Za-z0-9_]*$/
@@ -70,13 +71,18 @@ export async function captureRows(table: string, ids: number[]): Promise<TableRo
 export async function captureAccount(id: number): Promise<UndoSnapshot> {
   const db = await getDb()
   const paymentIds = (
-    await db.select<{ id: number }>('SELECT id FROM payment_events WHERE subscription_id = $1', [id])
+    await db.select<{ id: number }>('SELECT id FROM payment_events WHERE subscription_id = $1', [
+      id
+    ])
   ).map((r) => r.id)
   const auditIds = (
     await db.select<{ id: number }>(
       'SELECT id FROM subscription_audit_log WHERE subscription_id = $1',
       [id]
     )
+  ).map((r) => r.id)
+  const attachmentIds = (
+    await db.select<{ id: number }>('SELECT id FROM attachments WHERE subscription_id = $1', [id])
   ).map((r) => r.id)
 
   return {
@@ -86,7 +92,8 @@ export async function captureAccount(id: number): Promise<UndoSnapshot> {
       {
         table: 'subscription_audit_log',
         rows: await captureRows('subscription_audit_log', auditIds)
-      }
+      },
+      { table: 'attachments', rows: await captureRows('attachments', attachmentIds) }
     ],
     removes: []
   }
@@ -106,6 +113,10 @@ export async function captureMerge(keepId: number, mergeId: number): Promise<Und
       {
         table: 'subscription_audit_log',
         rows: [...keep.restores[2].rows, ...merge.restores[2].rows]
+      },
+      {
+        table: 'attachments',
+        rows: [...keep.restores[3].rows, ...merge.restores[3].rows]
       }
     ],
     // Rows the merge created for the surviving account must not survive the undo.

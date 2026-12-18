@@ -105,6 +105,10 @@ function seedFullDatabase(): void {
      VALUES (1, 1, 'amount_original', '40', '50', ?)`
   ).run(NOW)
   db.prepare(
+    `INSERT INTO attachments (id, subscription_id, file_name, mime_type, size_bytes, data_base64, created_at)
+     VALUES (1, 1, 'receipt.pdf', 'application/pdf', 4, 'JVBERi0=', ?)`
+  ).run(NOW)
+  db.prepare(
     `INSERT INTO settings (key, value) VALUES
        ('primary_currency', 'QAR'),
        ('reminders_enabled', '1'),
@@ -193,12 +197,12 @@ function renderDialog(overrides: Partial<BackupImportPreview> = {}) {
 // --- scenario 1: data-layer round trip -------------------------------------
 
 describe('scenario 1: export → import round trip (real schema)', () => {
-  it('exports tags and the audit log (v9) and never carries PIN settings', () => {
+  it('exports tags, the audit log and attachments (v10) and never carries PIN settings', () => {
     seedFullDatabase()
     const payload = buildBackupPayloadFromDatabase(db, 'full')
 
     expect(payload.exportVersion).toBe(BACKUP_EXPORT_VERSION)
-    expect(BACKUP_EXPORT_VERSION).toBe(9)
+    expect(BACKUP_EXPORT_VERSION).toBe(10)
     expect(payload.exportScope).toBe('full')
 
     // v9 additions.
@@ -209,6 +213,8 @@ describe('scenario 1: export → import round trip (real schema)', () => {
     expect(audit.field_name).toBe('amount_original')
     expect(audit.old_value).toBe('40')
     expect(audit.new_value).toBe('50')
+    const attachments = payload.attachments as Array<{ file_name: string }>
+    expect(attachments.map((a) => a.file_name)).toEqual(['receipt.pdf'])
 
     // PIN material is device-local and must never leave the machine.
     const settingsKeys = (payload.settings as Array<{ key: string }>).map((s) => s.key)
@@ -246,6 +252,14 @@ describe('scenario 1: export → import round trip (real schema)', () => {
     expect(countRows('subscriptions')).toBe(1)
     expect(countRows('payment_events')).toBe(1)
     expect(countRows('subscription_audit_log')).toBe(1)
+    expect(countRows('attachments')).toBe(1)
+    expect(
+      db.prepare('SELECT subscription_id, file_name, data_base64 FROM attachments').get()
+    ).toEqual({
+      subscription_id: 1,
+      file_name: 'receipt.pdf',
+      data_base64: 'JVBERi0='
+    })
 
     const sub = getSubscription(1) as Record<string, unknown>
     expect(sub.title).toBe('Netflix')
@@ -599,5 +613,44 @@ describe('scenario 5: merge engine behaviour', () => {
     const added = getSubscription(2) as Record<string, unknown>
     expect(added.title).toBe('Brand New')
     expect(countRows('subscriptions')).toBe(2)
+  })
+
+  it('imports attachments for accounts added during a merge', () => {
+    seedLocalSubscription()
+    const payload: BackupPayload = {
+      ...mergePayload(),
+      attachments: [
+        {
+          id: 1,
+          subscription_id: 1,
+          file_name: 'first.pdf',
+          mime_type: 'application/pdf',
+          size_bytes: 4,
+          data_base64: 'JVBERi0=',
+          created_at: NOW
+        },
+        {
+          id: 2,
+          subscription_id: 2,
+          file_name: 'second.pdf',
+          mime_type: 'application/pdf',
+          size_bytes: 4,
+          data_base64: 'JVBERi0=',
+          created_at: NOW
+        }
+      ]
+    }
+
+    applyBackupImport(db, payload, {
+      strategy: 'merge',
+      onDuplicateId: 'keep_local',
+      onSimilarSubscription: 'keep_both'
+    })
+
+    const imported = db
+      .prepare('SELECT subscription_id FROM attachments WHERE file_name = ?')
+      .get('second.pdf') as { subscription_id: number }
+    expect(countRows('subscriptions')).toBe(2)
+    expect(imported.subscription_id).toBe(2)
   })
 })

@@ -645,7 +645,7 @@ describe('export payload shape', () => {
   it('includes export metadata', () => {
     seedDeviceA(db)
     const payload = buildBackupPayloadFromDatabase(db, 'full')
-    expect(payload.exportVersion).toBe(9)
+    expect(payload.exportVersion).toBe(10)
     expect(payload.exportScope).toBe('full')
     expect(payload.appVersion).toBe('3.0.0-test')
     expect(

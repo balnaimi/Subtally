@@ -5,8 +5,9 @@ import type Database from 'better-sqlite3'
 import { resolveDeviceLabelFromDb } from './deviceLabel'
 import { DEVICE_LOCAL_SETTINGS_KEYS, NON_EXPORTABLE_SETTINGS_KEYS } from '../shared/settingsKeys'
 import { decryptBackupPayload, encryptBackupPayload, isEncryptedBackup } from './backupCrypto'
+import { ATTACHMENT_MAX_BYTES, isAllowedAttachmentMime } from '../shared/attachments'
 
-export const BACKUP_EXPORT_VERSION = 9
+export const BACKUP_EXPORT_VERSION = 10
 
 /** Billing units the scheduler can step (kept in sync with `lib/schedule.ts`). */
 const VALID_INTERVAL_UNITS = new Set(['day', 'week', 'month', 'year'])
@@ -31,6 +32,8 @@ export interface BackupPayload {
   tags?: unknown[]
   /** Per-subscription change history (added in export v9). */
   subscription_audit_log?: unknown[]
+  /** Receipts and invoices (added in export v10). */
+  attachments?: unknown[]
 }
 
 export interface ImportPreviewDTO {
@@ -118,7 +121,8 @@ function validatePayload(raw: unknown): BackupPayload {
     exportVersion !== 6 &&
     exportVersion !== 7 &&
     exportVersion !== 8 &&
-    exportVersion !== 9
+    exportVersion !== 9 &&
+    exportVersion !== 10
   ) {
     throw new Error(`Unsupported backup version: ${String(exportVersion)}`)
   }
@@ -134,6 +138,7 @@ function validatePayload(raw: unknown): BackupPayload {
   const subscription_audit_log = Array.isArray(raw.subscription_audit_log)
     ? raw.subscription_audit_log
     : []
+  const attachments = Array.isArray(raw.attachments) ? raw.attachments : []
   if (!Array.isArray(categories)) throw new Error('Invalid backup: categories')
   if (!Array.isArray(subscriptions)) throw new Error('Invalid backup: subscriptions')
   if (!Array.isArray(payment_events)) throw new Error('Invalid backup: payment_events')
@@ -155,7 +160,8 @@ function validatePayload(raw: unknown): BackupPayload {
     credit_cards,
     wallet_methods,
     tags,
-    subscription_audit_log
+    subscription_audit_log,
+    attachments
   }
 }
 
@@ -222,6 +228,7 @@ export function buildBackupPayloadFromDatabase(
   const wallet_methods = database.prepare('SELECT * FROM wallet_methods ORDER BY id').all()
   const tags = selectAllIfPresent(database, 'tags', 'sort_order, id')
   const subscription_audit_log = selectAllIfPresent(database, 'subscription_audit_log', 'id')
+  const attachments = selectAllIfPresent(database, 'attachments', 'id')
   const deviceLabel = resolveDeviceLabelFromDb(database)
 
   return {
@@ -238,7 +245,8 @@ export function buildBackupPayloadFromDatabase(
     credit_cards,
     wallet_methods,
     tags,
-    subscription_audit_log
+    subscription_audit_log,
+    attachments
   }
 }
 
@@ -503,6 +511,49 @@ function normalizeImportedPayment(row: Record<string, unknown>): NormalizedImpor
         ? Math.floor(renewal_step_count)
         : null,
     note: row.note == null || row.note === '' ? null : String(row.note)
+  }
+}
+
+interface NormalizedImportAttachment {
+  sourceId: number
+  subscriptionSourceId: number
+  fileName: string
+  mimeType: string
+  sizeBytes: number
+  dataBase64: string
+  createdAt: string
+}
+
+function normalizeImportedAttachment(row: Record<string, unknown>): NormalizedImportAttachment {
+  const sourceId = Number(row.id)
+  const subscriptionSourceId = Number(row.subscription_id)
+  const fileName = String(row.file_name ?? '')
+    .trim()
+    .split(/[\\/]/)
+    .pop()
+  const mimeType = String(row.mime_type ?? '')
+  const sizeBytes = Number(row.size_bytes)
+  const dataBase64 = typeof row.data_base64 === 'string' ? row.data_base64 : ''
+  if (
+    !Number.isInteger(sourceId) ||
+    !Number.isInteger(subscriptionSourceId) ||
+    !fileName ||
+    !isAllowedAttachmentMime(mimeType) ||
+    !Number.isFinite(sizeBytes) ||
+    sizeBytes < 0 ||
+    sizeBytes > ATTACHMENT_MAX_BYTES ||
+    !dataBase64
+  ) {
+    throw new Error('Invalid attachment row')
+  }
+  return {
+    sourceId,
+    subscriptionSourceId,
+    fileName,
+    mimeType,
+    sizeBytes,
+    dataBase64,
+    createdAt: String(row.created_at ?? '') || new Date().toISOString()
   }
 }
 
@@ -808,6 +859,27 @@ function insertBackupPayloadSnapshot(
       pv.note
     )
   }
+
+  if (tableExists(database, 'attachments')) {
+    const insAttachment = database.prepare(`
+      INSERT INTO attachments
+        (id, subscription_id, file_name, mime_type, size_bytes, data_base64, created_at)
+      VALUES (?, ?, ?, ?, ?, ?, ?)
+    `)
+    for (const row of data.attachments ?? []) {
+      if (!isRecord(row)) throw new Error('Invalid attachment row')
+      const attachment = normalizeImportedAttachment(row)
+      insAttachment.run(
+        attachment.sourceId,
+        attachment.subscriptionSourceId,
+        attachment.fileName,
+        attachment.mimeType,
+        attachment.sizeBytes,
+        attachment.dataBase64,
+        attachment.createdAt
+      )
+    }
+  }
 }
 
 function insertBackupAuditLog(database: Database.Database, data: BackupPayload): void {
@@ -841,6 +913,7 @@ function resetBackupTableSequences(database: Database.Database): void {
   resetAutoincrement(database, 'wallet_methods')
   resetAutoincrement(database, 'tags')
   resetAutoincrement(database, 'subscription_audit_log')
+  resetAutoincrement(database, 'attachments')
 }
 
 const deviceLocalSettingsSet = new Set<string>(DEVICE_LOCAL_SETTINGS_KEYS)
@@ -876,6 +949,7 @@ function importIntoDb(database: Database.Database, data: BackupPayload): void {
     if (scope === 'without_settings') {
       const stripPayLinks = withoutSettingsNeedsStripPaymentLinks(data)
       database.prepare('DELETE FROM payment_events').run()
+      if (tableExists(database, 'attachments')) database.prepare('DELETE FROM attachments').run()
       database.prepare('DELETE FROM subscriptions').run()
       database.prepare('DELETE FROM wallet_methods').run()
       database.prepare('DELETE FROM credit_cards').run()
@@ -895,6 +969,7 @@ function importIntoDb(database: Database.Database, data: BackupPayload): void {
     }
 
     database.prepare('DELETE FROM payment_events').run()
+    if (tableExists(database, 'attachments')) database.prepare('DELETE FROM attachments').run()
     database.prepare('DELETE FROM subscriptions').run()
     database.prepare('DELETE FROM wallet_methods').run()
     database.prepare('DELETE FROM credit_cards').run()
@@ -1238,6 +1313,49 @@ function mergeImportIntoDb(
           pv.renewal_step_count,
           pv.note
         )
+      }
+    }
+
+    if (tableExists(database, 'attachments')) {
+      const attachmentExists = database.prepare('SELECT id FROM attachments WHERE id = ?')
+      const insAttachment = database.prepare(`
+        INSERT INTO attachments
+          (id, subscription_id, file_name, mime_type, size_bytes, data_base64, created_at)
+        VALUES (?, ?, ?, ?, ?, ?, ?)
+      `)
+      const updAttachment = database.prepare(`
+        UPDATE attachments SET subscription_id = ?, file_name = ?, mime_type = ?, size_bytes = ?,
+        data_base64 = ?, created_at = ? WHERE id = ?
+      `)
+      for (const row of data.attachments ?? []) {
+        if (!isRecord(row)) throw new Error('Invalid attachment row')
+        const attachment = normalizeImportedAttachment(row)
+        const sidFinal =
+          remapSubs.get(attachment.subscriptionSourceId) ?? attachment.subscriptionSourceId
+        if (!subProbe.get(sidFinal)) continue
+        if (attachmentExists.get(attachment.sourceId)) {
+          if (preferDup) {
+            updAttachment.run(
+              sidFinal,
+              attachment.fileName,
+              attachment.mimeType,
+              attachment.sizeBytes,
+              attachment.dataBase64,
+              attachment.createdAt,
+              attachment.sourceId
+            )
+          }
+        } else {
+          insAttachment.run(
+            attachment.sourceId,
+            sidFinal,
+            attachment.fileName,
+            attachment.mimeType,
+            attachment.sizeBytes,
+            attachment.dataBase64,
+            attachment.createdAt
+          )
+        }
       }
     }
 
