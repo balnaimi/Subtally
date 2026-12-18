@@ -28,8 +28,8 @@ src/
 
 - SQLite is provided by `better-sqlite3` in the main process. The database is
   `app.getPath('userData')/subtally.db` with WAL mode and foreign keys on.
-- `src/main/migrations.ts` is the single ordered migration chain. `CURRENT_SCHEMA_VERSION` is 21 for
-  the 5.2 release; migrations are append-only. A pre-migration snapshot is written with
+- `src/main/migrations.ts` is the single ordered migration chain. `CURRENT_SCHEMA_VERSION` is 22 for
+  the 5.4 release; migrations are append-only. A pre-migration snapshot is written with
   `VACUUM INTO` (or a file copy) before a schema upgrade touches an existing database.
 - The renderer's data access layer (`src/renderer/src/db/repo.ts`) calls a small set of generic
   queries through IPC (`db:select`, `db:execute`, `db:executeTransaction`, `db:transaction`), keeping

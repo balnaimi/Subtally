@@ -74,6 +74,8 @@ that includes non-ASCII notes to make sure they never leak into the report.
 
 ## Sharing and deletion
 
+- Deleted accounts are kept as restorable snapshots in the local database for 30 days. Trash
+  entries are not included in backup exports; replacing from a backup clears them.
 - Uninstalling the app does not delete your user-data folder. Remove it yourself if you want a full
   wipe, or use the danger zone in Settings.
 - A backup you export is a file you control; store it privately, especially if unencrypted.

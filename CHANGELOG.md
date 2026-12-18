@@ -18,6 +18,19 @@ GitHub release.
 
 ## [Unreleased]
 
+## [5.4.0] - 2026-12-19
+
+### Added
+
+- **A restorable trash.** Deleting an account now moves it — with its payments and audit history
+  — to a Trash tab. Entries stay for 30 days, can be restored, permanently removed, or emptied
+  together; the undo toast still works immediately. Restoring refuses to overwrite a record that
+  already uses the same ID.
+- **Trash in the command palette.** Jump straight to recently deleted accounts from the quick
+  switcher.
+- **Full restore clears the trash.** Replacing the database from a backup empties saved account
+  copies so old snapshots cannot be mistaken for the restored data.
+
 ## [5.3.0] - 2026-12-19
 
 ### Added
