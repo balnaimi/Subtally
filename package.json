@@ -1,11 +1,11 @@
 {
   "name": "subtally",
-  "version": "5.5.0",
+  "version": "5.5.1",
   "description": "Subtally — a private, offline-first desktop tracker for subscriptions, renewals and payments (Electron, SQLite, English-first with Arabic translation).",
   "desktopName": "subtally.desktop",
   "main": "./out/main/index.js",
   "author": "balnaimi <bghub@balnaimi.com>",
-  "license": "CC-BY-NC-SA-4.0",
+  "license": "GPL-3.0-or-later",
   "private": true,
   "repository": {
     "type": "git",

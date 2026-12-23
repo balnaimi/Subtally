@@ -1132,6 +1132,7 @@ const en = {
     storyShare:
       'It started as a personal tool for staying on top of renewals. The new Subtally identity carries that idea forward with a brighter, clearer workspace.',
     storyFree: 'Subtally is free and open source, with no cloud account, telemetry, or lock-in.',
+    licenseLine: 'Free software under the GNU GPL v3.0 or later (GPL-3.0-or-later).',
     viewSource: 'View on GitHub',
     versionLine: 'Version {{version}}'
   },

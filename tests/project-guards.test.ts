@@ -187,4 +187,21 @@ describe('English-first project', () => {
     expect(pkg.author).toContain('bghub@balnaimi.com')
     expect(pkg.repository.url).toContain('github.com/balnaimi/Subtally')
   })
+
+  it('keeps the program licensed under GPL-3.0-or-later', () => {
+    const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')) as {
+      license: string
+    }
+    const lock = JSON.parse(readFileSync(join(ROOT, 'package-lock.json'), 'utf8')) as {
+      packages: { '': { license: string } }
+    }
+    const license = readFileSync(join(ROOT, 'LICENSE'), 'utf8')
+
+    expect(pkg.license).toBe('GPL-3.0-or-later')
+    expect(lock.packages[''].license).toBe('GPL-3.0-or-later')
+    expect(license).toContain('SPDX-License-Identifier: GPL-3.0-or-later')
+    expect(license).toContain('GNU GENERAL PUBLIC LICENSE')
+    expect(license).toContain('either version 3 of the License, or')
+    expect(license).not.toContain('Creative Commons')
+  })
 })

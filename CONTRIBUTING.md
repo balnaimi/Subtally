@@ -107,4 +107,4 @@ Please do not open a public issue for a vulnerability. Follow [SECURITY.md](SECU
 ## License
 
 By contributing, you agree that your contribution is licensed under the repository's
-[CC BY-NC-SA 4.0](LICENSE) license.
+[GNU General Public License, version 3 or later](LICENSE) (GPL-3.0-or-later).

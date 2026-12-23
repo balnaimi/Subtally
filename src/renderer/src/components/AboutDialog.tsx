@@ -29,8 +29,8 @@ export function AboutDialog({ open, onClose }: AboutDialogProps) {
       <div
         className="modal full max-w-md p-s20 sh-lg"
         role="dialog"
-      ref={trapRef}
-      tabIndex={-1}
+        ref={trapRef}
+        tabIndex={-1}
         aria-modal="true"
         aria-labelledby="about-dialog-title"
         onClick={(e) => e.stopPropagation()}
@@ -58,6 +58,7 @@ export function AboutDialog({ open, onClose }: AboutDialogProps) {
         </div>
 
         <p className="mt-s16 fs-12 muted">{t('about.versionLine', { version: appVersion })}</p>
+        <p className="mt-s4 fs-12 muted">{t('about.licenseLine')}</p>
 
         <div className="mt-s20 row gap-s8 row-wrap">
           <button

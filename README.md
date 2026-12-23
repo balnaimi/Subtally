@@ -12,7 +12,7 @@
   <p>
     <a href="https://github.com/balnaimi/Subtally/actions/workflows/ci.yml"><img src="https://github.com/balnaimi/Subtally/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
     <a href="https://github.com/balnaimi/Subtally/actions/workflows/pages.yml"><img src="https://github.com/balnaimi/Subtally/actions/workflows/pages.yml/badge.svg" alt="Pages" /></a>
-    <a href="https://github.com/balnaimi/Subtally/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-CC%20BY--NC--SA%204.0-2e49f5" alt="CC BY-NC-SA 4.0" /></a>
+    <a href="https://github.com/balnaimi/Subtally/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0--or--later-2e49f5" alt="GPL-3.0-or-later" /></a>
   </p>
 </div>
 
@@ -105,7 +105,7 @@ Grab the latest installable from the [Releases](https://github.com/balnaimi/Subt
 | Windows | `Subtally-Setup-<version>.exe` |
 | macOS | `Subtally-<version>-mac-<arch>.dmg` |
 
-The release pipeline builds these with GitHub Actions from a version tag such as `v5.5.0`; the macOS DMG is produced by a separate workflow so macOS runner availability never blocks the release. Installers are currently
+The release pipeline builds these with GitHub Actions from a version tag such as `v5.5.1`; the macOS DMG is produced by a separate workflow so macOS runner availability never blocks the release. Installers are currently
 unsigned: on macOS, right-click the app and choose **Open** the first time; on Linux, mark the
 AppImage as executable:
 
@@ -219,5 +219,7 @@ Contributions are welcome — bug reports, translations, design feedback and pul
 
 ## License
 
-Subtally is licensed under [CC BY-NC-SA 4.0](LICENSE): non-commercial use, attribution and
-share-alike. See [`LICENSE`](LICENSE) for the full text.
+Subtally is free software licensed under the [GNU General Public License, version 3 or later](LICENSE)
+(GPL-3.0-or-later). You may use, study, share, and modify it; redistributed versions must keep the
+same freedoms and make the corresponding source available. See [`LICENSE`](LICENSE) for the full
+text.
