@@ -222,4 +222,4 @@ Contributions are welcome — bug reports, translations, design feedback and pul
 Subtally is free software licensed under the [GNU General Public License, version 3 or later](LICENSE)
 (GPL-3.0-or-later). You may use, study, share, and modify it; redistributed versions must keep the
 same freedoms and make the corresponding source available. See [`LICENSE`](LICENSE) for the full
-text.
+license text and [`NOTICE`](NOTICE) for the program notice.

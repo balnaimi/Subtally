@@ -23,8 +23,8 @@ GitHub release.
 ### Changed
 
 - **GPL-3.0-or-later.** Subtally is now licensed under the GNU General Public License, version 3 or
-  later. The LICENSE file, package metadata, README, website, contributing guide and the app's About
-  dialog now state the new license.
+  later. The canonical GPLv3 text is in LICENSE, the program notice is in NOTICE, and package
+  metadata, README, website, contributing guide and the app's About dialog state the new license.
 
 ## [5.5.0] - 2026-12-19
 

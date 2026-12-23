@@ -196,12 +196,15 @@ describe('English-first project', () => {
       packages: { '': { license: string } }
     }
     const license = readFileSync(join(ROOT, 'LICENSE'), 'utf8')
+    const notice = readFileSync(join(ROOT, 'NOTICE'), 'utf8')
 
     expect(pkg.license).toBe('GPL-3.0-or-later')
     expect(lock.packages[''].license).toBe('GPL-3.0-or-later')
-    expect(license).toContain('SPDX-License-Identifier: GPL-3.0-or-later')
     expect(license).toContain('GNU GENERAL PUBLIC LICENSE')
-    expect(license).toContain('either version 3 of the License, or')
+    expect(license).toContain('Version 3, 29 June 2007')
     expect(license).not.toContain('Creative Commons')
+    expect(notice).toContain('SPDX-License-Identifier: GPL-3.0-or-later')
+    expect(notice).toContain('either version 3 of the License, or')
+    expect(notice).toContain('GNU General Public License')
   })
 })
