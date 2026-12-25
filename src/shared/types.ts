@@ -39,6 +39,27 @@ export interface UpdateInfo {
   sourceUrl: string
   /** English release notes extracted from the release body. */
   notes: string
+  /** True when a matching download with a checksum sidecar is available. */
+  canDownload?: boolean
+  /** File name of the platform asset selected for this computer. */
+  assetName?: string
+  /** Asset size in bytes, when the release lists it. */
+  assetSize?: number
   /** Set when the update check could not reach the release server. */
   error?: string
+}
+
+export interface UpdateDownloadProgress {
+  version: string
+  phase: 'downloading' | 'verifying'
+  fileName: string
+  receivedBytes: number
+  totalBytes: number | null
+}
+
+export interface UpdateDownloadFile {
+  version: string
+  fileName: string
+  path: string
+  size: number
 }

@@ -17,7 +17,8 @@ other pre-5.0 visual language. The public landing page in `site/` is deployed to
   are English. Arabic lives only in `src/shared/locales/ar.ts` and `site/locales/ar.json`. A guard
   test enforces this.
 - **Offline-first.** Fonts and all UI assets are bundled. Never add a CDN or a runtime network call
-  except the GitHub Releases update check, which must degrade silently.
+  except the GitHub Releases update check and a user-started update download. The check must
+  degrade silently; downloaded updates must be checksum-verified.
 - **Offline data.** All account data stays in the local SQLite database and user-chosen backup
   folders. No telemetry, cloud account or remote storage.
 - **Privacy-sensitive.** Backups can be encrypted with the app-lock PIN. Never log, print or include

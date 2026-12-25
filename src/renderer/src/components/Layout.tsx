@@ -58,8 +58,7 @@ export function Layout() {
     dialogOpen,
     setDialogOpen,
     dismissDialog,
-    openDialog,
-    currentVersion
+    openDialog
   } = useAppUpdateCheck()
   const { open: closeChoiceOpen, setOpen: setCloseChoiceOpen } = useCloseChoiceListener()
   const autoBackupStatus = useAutoBackupStatus()
@@ -230,6 +229,7 @@ export function Layout() {
                 latest={updateState.latest}
                 downloadUrl={updateState.downloadUrl ?? ''}
                 sourceUrl={updateState.releaseUrl ?? ''}
+                canDownload={updateState.canDownload}
                 onDismiss={dismissDialog}
               />
             ) : null}
@@ -257,7 +257,7 @@ export function Layout() {
       <UpdateDialog
         open={dialogOpen}
         state={updateState}
-        currentVersion={currentVersion}
+        currentVersion={appVersion}
         onClose={() => setDialogOpen(false)}
         onDismiss={updateAvailable ? dismissDialog : undefined}
       />

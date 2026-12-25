@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { APP_VERSION } from '../version'
 import { formatUiError } from '../lib/uiErrors'
 import {
   dismissUpdate,
@@ -69,6 +68,7 @@ export function useAppUpdateCheck() {
           latest: info.latestVersion,
           downloadUrl: info.url,
           releaseUrl: info.sourceUrl,
+          canDownload: info.canDownload,
           notes: info.notes || t('updates.noNotes')
         })
         if (opts?.autoPrompt && info.hasUpdate && !isUpdateDismissed(info.latestVersion)) {
@@ -117,7 +117,6 @@ export function useAppUpdateCheck() {
     setDialogOpen,
     check,
     dismissDialog,
-    openDialog,
-    currentVersion: APP_VERSION
+    openDialog
   }
 }

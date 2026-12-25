@@ -1,6 +1,12 @@
 import { app, clipboard, ipcMain } from 'electron'
 import type { AppState, Language } from '../shared/types'
 import { checkForUpdates } from './updates'
+import {
+  cancelUpdateDownload,
+  downloadUpdate,
+  openDownloadedUpdate,
+  showDownloadedUpdate
+} from './updateDownload'
 
 export interface CoreIpcHost {
   /** Current UI language, persisted by the host (SQLite settings table). */
@@ -11,7 +17,7 @@ export interface CoreIpcHost {
 
 /**
  * Core IPC surface: app state, language preference, clipboard and the GitHub
- * update check.
+ * update check and its in-app download.
  *
  * Application-specific channels (database, backups, PIN, notifications…) are
  * registered by the host next to the code that owns them.
@@ -35,4 +41,26 @@ export function registerCoreIpc(host: CoreIpcHost): void {
   ipcMain.handle('clipboard:readText', () => clipboard.readText())
 
   ipcMain.handle('updates:check', () => checkForUpdates())
+
+  ipcMain.handle('updates:download', (event, rawVersion: unknown) => {
+    if (typeof rawVersion !== 'string') return { ok: false, error: 'invalid-version' }
+    return downloadUpdate(rawVersion, (progress) => {
+      if (!event.sender.isDestroyed()) event.sender.send('updates:downloadProgress', progress)
+    })
+  })
+
+  ipcMain.handle('updates:cancelDownload', () => ({
+    ok: true,
+    canceled: cancelUpdateDownload()
+  }))
+
+  ipcMain.handle('updates:openDownloaded', (_event, rawVersion: unknown) => {
+    if (typeof rawVersion !== 'string') return { ok: false, error: 'invalid-version' }
+    return openDownloadedUpdate(rawVersion)
+  })
+
+  ipcMain.handle('updates:showDownloaded', (_event, rawVersion: unknown) => {
+    if (typeof rawVersion !== 'string') return { ok: false, error: 'invalid-version' }
+    return showDownloadedUpdate(rawVersion)
+  })
 }

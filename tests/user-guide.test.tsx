@@ -62,6 +62,7 @@ describe('UserGuidePage', () => {
     expect(await screen.findByText('Covers Subtally v5.0.0-test')).toBeTruthy()
     expect(screen.getByRole('heading', { name: 'Start here' })).toBeTruthy()
     expect(screen.getByRole('heading', { name: 'Backups and restore' })).toBeTruthy()
+    expect(screen.getByRole('heading', { name: 'Updates' })).toBeTruthy()
     expect(screen.getByRole('link', { name: 'Add an account' }).getAttribute('href')).toBe('/new')
 
     fireEvent.click(screen.getByRole('button', { name: 'GitHub Discussions' }))
@@ -72,9 +73,7 @@ describe('UserGuidePage', () => {
     await setLanguage('ar')
     renderWithProviders(<UserGuidePage />)
 
-    expect(
-      await screen.findByRole('heading', { level: 1, name: ar.guide.title })
-    ).toBeTruthy()
+    expect(await screen.findByRole('heading', { level: 1, name: ar.guide.title })).toBeTruthy()
     expect(screen.getByRole('heading', { name: ar.guide.sections.start.title })).toBeTruthy()
     expect(screen.getByRole('link', { name: ar.guide.quick.accounts }).getAttribute('href')).toBe(
       '/new'

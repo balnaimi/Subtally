@@ -3,6 +3,15 @@ import { useFocusTrap } from '../hooks/useFocusTrap'
 import { formatReleaseNotesBody } from '../lib/appUpdate'
 import type { UpdateCheckState } from '../lib/appUpdate'
 import { formatUiError } from '../lib/uiErrors'
+import {
+  cancelUpdateDownload,
+  isUpdateDownloadActive,
+  openDownloadedUpdate,
+  showDownloadedUpdateInFolder,
+  startUpdateDownload,
+  useUpdateDownloadFor
+} from '../lib/updateDownload'
+import { UpdateDownloadStatus } from './UpdateDownloadStatus'
 
 interface UpdateDialogProps {
   open: boolean
@@ -21,12 +30,14 @@ export function UpdateDialog({
 }: UpdateDialogProps) {
   const trapRef = useFocusTrap<HTMLDivElement>(open)
   const { t, i18n } = useTranslation()
+  const download = useUpdateDownloadFor(state.latest)
 
   if (!open) return null
 
   const lines = state.notes ? formatReleaseNotesBody(state.notes) : []
   const hasUpdate = state.status === 'available' && state.latest
   const hasError = state.status === 'error'
+  const downloading = hasUpdate && isUpdateDownloadActive(download.status)
 
   async function openDownload() {
     const url = state.downloadUrl ?? state.releaseUrl
@@ -37,8 +48,8 @@ export function UpdateDialog({
     <div
       className="fixed inset-0 z-80 row row-center-x bg-black/45 p-s16"
       role="dialog"
-    ref={trapRef}
-    tabIndex={-1}
+      ref={trapRef}
+      tabIndex={-1}
       aria-modal="true"
       aria-labelledby="update-dialog-title"
       onClick={onClose}
@@ -75,7 +86,7 @@ export function UpdateDialog({
             {i18n.language.startsWith('ar') ? (
               <p className="mb-s8 fs-12 soft">{t('updates.notesEnglishOnly')}</p>
             ) : null}
-            <ul className="stack-s6 fs-14">
+            <ul className="stack-s6 fs-14" dir="ltr">
               {lines.map((line) => {
                 if (line.startsWith('### ')) {
                   return (
@@ -101,23 +112,86 @@ export function UpdateDialog({
           </div>
         ) : null}
 
-        <div className="row row-wrap row-end-x gap-s8 bordered-t bordered px-s20 py-s16">
-          {hasUpdate ? (
-            <>
-              {onDismiss ? (
-                <button type="button" className="btn btn-secondary" onClick={onDismiss}>
-                  {t('updates.remindLater')}
+        <div className="stack-s8 bordered-t bordered px-s20 py-s16">
+          {hasUpdate && state.latest ? <UpdateDownloadStatus version={state.latest} /> : null}
+          <div className="row row-wrap row-end-x gap-s8">
+            {hasUpdate ? (
+              downloading ? (
+                <button
+                  type="button"
+                  className="btn btn-secondary"
+                  onClick={() => void cancelUpdateDownload()}
+                >
+                  {t('updates.cancelDownload')}
                 </button>
-              ) : null}
-              <button type="button" className="btn btn-primary" onClick={() => void openDownload()}>
-                {t('updates.download')}
+              ) : download.status === 'done' ? (
+                <>
+                  <button
+                    type="button"
+                    className="btn btn-secondary"
+                    onClick={() => void showDownloadedUpdateInFolder()}
+                  >
+                    {t('updates.showInFolder')}
+                  </button>
+                  <button type="button" className="btn btn-secondary" onClick={onClose}>
+                    {t('common.close')}
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-primary"
+                    onClick={() => void openDownloadedUpdate()}
+                  >
+                    {t('updates.openUpdate')}
+                  </button>
+                </>
+              ) : download.status === 'error' || download.status === 'cancelled' ? (
+                <>
+                  {onDismiss ? (
+                    <button type="button" className="btn btn-secondary" onClick={onDismiss}>
+                      {t('updates.remindLater')}
+                    </button>
+                  ) : null}
+                  {(state.downloadUrl || state.releaseUrl) && (
+                    <button
+                      type="button"
+                      className="btn btn-secondary"
+                      onClick={() => void openDownload()}
+                    >
+                      {t('updates.openDownloadPage')}
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    className="btn btn-primary"
+                    onClick={() => void startUpdateDownload(state.latest!)}
+                  >
+                    {download.status === 'error' ? t('updates.tryAgain') : t('updates.download')}
+                  </button>
+                </>
+              ) : (
+                <>
+                  {onDismiss ? (
+                    <button type="button" className="btn btn-secondary" onClick={onDismiss}>
+                      {t('updates.remindLater')}
+                    </button>
+                  ) : null}
+                  <button
+                    type="button"
+                    className="btn btn-primary"
+                    onClick={() =>
+                      void (state.canDownload ? startUpdateDownload(state.latest!) : openDownload())
+                    }
+                  >
+                    {state.canDownload ? t('updates.download') : t('updates.openDownloadPage')}
+                  </button>
+                </>
+              )
+            ) : (
+              <button type="button" className="btn btn-primary" onClick={onClose}>
+                {hasError ? t('common.close') : t('common.ok')}
               </button>
-            </>
-          ) : (
-            <button type="button" className="btn btn-primary" onClick={onClose}>
-              {hasError ? t('common.close') : t('common.ok')}
-            </button>
-          )}
+            )}
+          </div>
         </div>
       </div>
     </div>

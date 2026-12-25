@@ -1154,7 +1154,28 @@ const en = {
       'Release notes are shown in English until an Arabic translation is published for this version.',
     noNotes: 'No release notes for this version.',
     download: 'Download update',
-    remindLater: 'Remind me later'
+    remindLater: 'Remind me later',
+    downloadStarting: 'Preparing download…',
+    downloading: 'Downloading update…',
+    downloadProgress: 'Downloading update… {{percent}}%',
+    downloadVerifying: 'Verifying the download…',
+    downloadComplete: 'Update downloaded.',
+    cancelDownload: 'Cancel download',
+    downloadCanceled: 'Download canceled.',
+    openUpdate: 'Open update',
+    showInFolder: 'Show in folder',
+    openDownloadPage: 'Open download page',
+    tryAgain: 'Try again',
+    unitMb: 'MB',
+    unitKb: 'KB',
+    downloadErrorNetwork: 'Download failed. Check your connection and try again.',
+    downloadErrorUnavailable: 'No compatible update file is available for this computer.',
+    downloadErrorChecksum: 'Could not verify the downloaded update. Nothing was saved.',
+    downloadErrorStorage:
+      'Could not save the update file. Check available disk space and permissions.',
+    downloadErrorGeneric: 'Could not complete the update download.',
+    downloadBusy: 'An update download is already running.',
+    downloadFileMissing: 'The downloaded update file is no longer available. Download it again.'
   },
   pin: {
     title: 'Enter login PIN',
@@ -1736,6 +1757,30 @@ const en = {
           }
         ]
       },
+      updates: {
+        title: 'Updates',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Subtally checks GitHub Releases at launch and periodically. If the check fails it stays quiet and never blocks the app.'
+          },
+          {
+            type: 'bullets',
+            items: [
+              'To check immediately, open Settings → App settings and choose Check for updates.',
+              'When a newer version exists, choose Download update in the update dialog or banner. The matching file for this computer downloads inside the app with progress and a Cancel button.',
+              'Subtally verifies the downloaded file against the release’s SHA-256 checksum before keeping it.',
+              'After the download finishes, choose Open update to launch the installer, DMG or AppImage, or Show in folder to find it. Updates are never installed silently.',
+              'On Linux, AppImage files are marked executable. On macOS, open the DMG and drag Subtally to Applications. On Windows, run the Setup file.',
+              'If in-app download is unavailable, Open download page takes you to the GitHub release.'
+            ]
+          },
+          {
+            type: 'note',
+            text: 'Downloading an update is your choice and sends no account data. The app still works offline; updates are only offered when GitHub can be reached.'
+          }
+        ]
+      },
       privacy: {
         title: 'PIN, privacy and security',
         blocks: [
@@ -1749,7 +1794,7 @@ const en = {
               'Set an app-lock PIN in Settings → App settings. It is stored as a salted scrypt hash; attempts are rate-limited; idle auto-lock can be set to 1, 5, 15, 30 or 60 minutes or turned off.',
               'With the PIN enabled, the app starts locked and locks again after the chosen idle time. The lock overlay keeps the open screen in memory until you unlock.',
               'The clipboard is read only when you press Add from clipboard. Attachment previews are written to a temporary folder for the system viewer and the folder is cleared on the next start.',
-              'The only routine network request is the optional GitHub Releases update check. No analytics, crash reporting or cloud sync is included.',
+              'The only network requests are the GitHub Releases update check and an update download you explicitly start. Both send no account data, and no analytics, crash reporting or cloud sync is included.',
               'Diagnostics contains versions, counts, permission states and configuration flags but not account titles, notes, amounts, usernames or emails.'
             ]
           },
@@ -1845,7 +1890,6 @@ const en = {
   },
   update: {
     available: 'Update available',
-    download: 'Download',
     source: 'Source'
   },
   currencies: {

@@ -11,6 +11,8 @@ import type {
   DbExecuteResult,
   DbTransactionOp,
   Language,
+  UpdateDownloadFile,
+  UpdateDownloadProgress,
   UpdateInfo
 } from '../shared/types'
 
@@ -34,6 +36,20 @@ const api = {
   writeClipboard: (text: string): Promise<void> => ipcRenderer.invoke('clipboard:write', text),
   readClipboard: (): Promise<string> => ipcRenderer.invoke('clipboard:readText'),
   checkForUpdates: (): Promise<UpdateInfo> => ipcRenderer.invoke('updates:check'),
+  downloadUpdate: (version: string): Promise<Result<UpdateDownloadFile>> =>
+    ipcRenderer.invoke('updates:download', version),
+  cancelUpdateDownload: (): Promise<Result<{ canceled: boolean }>> =>
+    ipcRenderer.invoke('updates:cancelDownload'),
+  openDownloadedUpdate: (version: string): Promise<Result<Record<string, never>>> =>
+    ipcRenderer.invoke('updates:openDownloaded', version),
+  showDownloadedUpdate: (version: string): Promise<Result<Record<string, never>>> =>
+    ipcRenderer.invoke('updates:showDownloaded', version),
+  onUpdateDownloadProgress: (handler: (progress: UpdateDownloadProgress) => void): (() => void) => {
+    const listener = (_evt: Electron.IpcRendererEvent, progress: UpdateDownloadProgress): void =>
+      handler(progress)
+    ipcRenderer.on('updates:downloadProgress', listener)
+    return () => ipcRenderer.removeListener('updates:downloadProgress', listener)
+  },
 
   // --- application surface ----------------------------------------------
   dbSelect: (sql: string, params: unknown[]): Promise<unknown[]> =>

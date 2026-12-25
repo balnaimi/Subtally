@@ -21,6 +21,7 @@ export const GUIDE_SECTIONS = [
   { id: 'insights', icon: 'insights' },
   { id: 'trash', icon: 'trash' },
   { id: 'backup', icon: 'folder' },
+  { id: 'updates', icon: 'download' },
   { id: 'privacy', icon: 'shield' },
   { id: 'settings', icon: 'settings' },
   { id: 'shortcuts', icon: 'help' }

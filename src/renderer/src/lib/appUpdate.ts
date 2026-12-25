@@ -13,6 +13,8 @@ export interface UpdateCheckState {
   latest?: string
   downloadUrl?: string
   releaseUrl?: string
+  /** A platform asset and checksum sidecar are available for in-app download. */
+  canDownload?: boolean
   notes?: string
   error?: string
 }
@@ -33,10 +35,14 @@ export function dismissUpdate(version: string): void {
   }
 }
 
-/** Strip the leading title line; keep markdown sections readable in plain UI. */
+function plainReleaseText(line: string): string {
+  return line.replace(/\*\*([^*]+)\*\*/g, '$1').replace(/`([^`]+)`/g, '$1')
+}
+
+/** Strip the leading title line and inline markdown; keep sections readable in plain UI. */
 export function formatReleaseNotesBody(raw: string): string[] {
   if (!raw) return []
   const lines = raw.split('\n').map((line) => line.trimEnd())
   const withoutTitle = lines[0]?.startsWith('# ') ? lines.slice(1) : lines
-  return withoutTitle.map((line) => line.trim()).filter((line) => line.length > 0)
+  return withoutTitle.map((line) => plainReleaseText(line.trim())).filter((line) => line.length > 0)
 }

@@ -23,7 +23,7 @@ import { formatUiError } from '../lib/uiErrors'
 import type { BackupImportPreview } from '../types/backupIPC'
 import { type AppLocale, loadAppLocale } from '../lib/appLocale'
 import { applyThemeMode, loadThemePreference, watchSystemTheme } from '../lib/theme'
-import type { ThemePreference } from '../../../shared/types'
+import type { ThemePreference, UpdateInfo } from '../../../shared/types'
 import { LanguageSection } from '../components/settings/LanguageSection'
 import { AppearanceSection } from '../components/settings/AppearanceSection'
 import { CloseActionSection, type CloseActionPref } from '../components/settings/CloseActionSection'
@@ -99,7 +99,7 @@ export function SettingsPage() {
   const [lastManualBackup, setLastManualBackup] = useState<string | null>(null)
   const [updateMsg, setUpdateMsg] = useState<string | null>(null)
   const [updateBusy, setUpdateBusy] = useState(false)
-  const [updateDownloadUrl, setUpdateDownloadUrl] = useState<string | null>(null)
+  const [updateInfo, setUpdateInfo] = useState<UpdateInfo | null>(null)
   const { hydrate, refresh, fx } = useFxManager()
 
   const syncFxAt = useCallback(async () => {
@@ -377,8 +377,8 @@ export function SettingsPage() {
             setUpdateMsg={setUpdateMsg}
             updateBusy={updateBusy}
             setUpdateBusy={setUpdateBusy}
-            updateDownloadUrl={updateDownloadUrl}
-            setUpdateDownloadUrl={setUpdateDownloadUrl}
+            updateInfo={updateInfo}
+            setUpdateInfo={setUpdateInfo}
           />
 
           <DiagnosticsSection />

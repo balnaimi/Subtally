@@ -1,26 +1,30 @@
 import { app } from 'electron'
 import type { UpdateInfo } from '../shared/types'
 import { compareVersions, latestReleaseInfo } from './version'
+import { selectUpdateAsset, type UpdateAsset } from './updateAssets'
 
 /** GitHub API root used for release metadata. */
 export const UPDATE_API = 'https://api.github.com'
 /** Public repository that publishes Subtally's releases. */
 export const UPDATE_REPO = 'balnaimi/Subtally'
 
-interface RawRelease {
+export interface RawRelease {
   draft?: boolean
   prerelease?: boolean
   tag_name?: string
   name?: string
   html_url?: string
   body?: string
-  assets?: Array<{ name?: string; browser_download_url?: string }>
+  assets?: UpdateAsset[]
 }
 
 /** Fetch the release list. Returns `null` when the server cannot be reached. */
-async function fetchReleases(): Promise<RawRelease[] | null> {
+export async function fetchReleases(signal?: AbortSignal): Promise<RawRelease[] | null> {
   const controller = new AbortController()
   const timer = setTimeout(() => controller.abort(), 8000)
+  const abort = (): void => controller.abort()
+  if (signal?.aborted) controller.abort()
+  signal?.addEventListener('abort', abort, { once: true })
   try {
     const res = await fetch(`${UPDATE_API}/repos/${UPDATE_REPO}/releases?per_page=30`, {
       headers: {
@@ -37,22 +41,8 @@ async function fetchReleases(): Promise<RawRelease[] | null> {
     return null
   } finally {
     clearTimeout(timer)
+    signal?.removeEventListener('abort', abort)
   }
-}
-
-/** Pick the asset that matches the running operating system, else the release page. */
-function pickDownloadUrl(release: RawRelease): string {
-  const assets = release.assets ?? []
-  const patterns: RegExp[] =
-    process.platform === 'win32'
-      ? [/\.exe$/i, /\.msi$/i]
-      : process.platform === 'darwin'
-        ? [/\.dmg$/i, /\.zip$/i]
-        : [/\.AppImage$/i, /\.deb$/i]
-  const match = assets.find((asset) =>
-    patterns.some((pattern) => pattern.test(asset.name ?? ''))
-  )
-  return match?.browser_download_url || release.html_url || assets[0]?.browser_download_url || ''
 }
 
 /**
@@ -79,13 +69,22 @@ export async function checkForUpdates(): Promise<UpdateInfo> {
   if (!latest) return empty
 
   const raw = releases.find((r) => (r.tag_name || '').replace(/^v/i, '') === latest.tag) ?? {}
+  const selected = selectUpdateAsset(raw.assets ?? [], process.platform, process.arch)
+  const externalUrl =
+    selected?.downloadUrl ||
+    raw.html_url ||
+    raw.assets?.find((asset) => asset.browser_download_url)?.browser_download_url ||
+    ''
 
   return {
     currentVersion,
     latestVersion: latest.tag,
     hasUpdate: compareVersions(latest.tag, currentVersion) > 0,
     name: latest.name,
-    url: pickDownloadUrl(raw),
+    url: externalUrl,
+    canDownload: Boolean(selected?.checksumUrl && selected.downloadUrl),
+    assetName: selected?.assetName,
+    assetSize: selected?.sizeBytes ?? undefined,
     sourceUrl: latest.sourceUrl,
     notes: (raw.body ?? '').trim()
   }

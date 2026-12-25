@@ -6,6 +6,7 @@
  * with these stubs is exercising the app's real data layer.
  */
 import type { TestDb } from './db'
+import type { UpdateDownloadProgress } from '../../src/shared/types'
 
 export interface Recording {
   externalUrls: string[]
@@ -21,6 +22,8 @@ export interface Recording {
   restoreSnapshotCalls: string[]
   /** What `backupPrepareImport` should answer; defaults to a canceled dialog. */
   onPrepareImport?: (args: unknown) => unknown
+  /** Progress callbacks the renderer registered for update downloads. */
+  updateDownloadProgressHandlers: Array<(progress: UpdateDownloadProgress) => void>
 }
 
 const toPos = (sql: string): string => sql.replace(/\$(\d+)/g, '?')
@@ -32,7 +35,8 @@ export function installApi(db: TestDb, overrides: Partial<Record<string, unknown
     backupExportCalls: [],
     backupPrepareCalls: [],
     backupApplyCalls: [],
-    restoreSnapshotCalls: []
+    restoreSnapshotCalls: [],
+    updateDownloadProgressHandlers: []
   }
   let currentLanguage: 'ar' | 'en' = 'en'
 
@@ -53,9 +57,21 @@ export function installApi(db: TestDb, overrides: Partial<Record<string, unknown
       hasUpdate: false,
       name: '',
       url: '',
+      canDownload: false,
       sourceUrl: '',
       notes: ''
     }),
+    downloadUpdate: async () => ({ ok: false as const, canceled: true }),
+    cancelUpdateDownload: async () => ({ ok: true as const, canceled: false }),
+    openDownloadedUpdate: async () => ({ ok: false as const, error: 'update-not-downloaded' }),
+    showDownloadedUpdate: async () => ({ ok: false as const, error: 'update-not-downloaded' }),
+    onUpdateDownloadProgress: (handler: (progress: UpdateDownloadProgress) => void) => {
+      recorded.updateDownloadProgressHandlers.push(handler)
+      return () => {
+        const index = recorded.updateDownloadProgressHandlers.indexOf(handler)
+        if (index >= 0) recorded.updateDownloadProgressHandlers.splice(index, 1)
+      }
+    },
 
     // --- database -----------------------------------------------------------
     dbSelect: async (sql: string, params: unknown[] = []) => db.prepare(toPos(sql)).all(...params),
