@@ -23,6 +23,8 @@ src/
 - **Renderer** renders React 19 with a `HashRouter` so deep links work in Electron's `file://`
   context. Pages are loaded lazily. The locale bootstrap loads the saved language (default English)
   and the saved theme before the app shell renders.
+- The built-in user guide is a lazy `/guide` route. Its English and Arabic content lives in the
+  locale bundles, so the guide follows the active interface language.
 
 ## Data layer
 

@@ -18,6 +18,23 @@ GitHub release.
 
 ## [Unreleased]
 
+## [5.6.0] - 2026-12-25
+
+### Added
+
+- **A built-in user guide.** A new Guide page covers getting started, the Home dashboard, accounts
+  and subscriptions, payments and receipts, account review, password-manager import, bank-statement
+  scanning, insights and reports, Trash, backups, privacy, settings and shortcuts. It follows the
+  selected interface language and is available in English and Arabic.
+- **Guide entry points.** Use the question-mark button in the top bar, press **F1** from any screen,
+  or open it from the command palette. The keyboard shortcuts dialog also lists F1 and links to the
+  guide, and Settings shows the same shortcut.
+
+### Changed
+
+- The keyboard shortcuts dialog now calls `?` "Show keyboard shortcuts" and includes the F1 guide
+  shortcut.
+
 ## [5.5.1] - 2026-12-23
 
 ### Changed

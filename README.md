@@ -90,6 +90,8 @@ If it helps you the way it helped me, it has done its job. Happy tallying.
   and idle auto-lock, encrypted backups, and a diagnostics report that never includes account data.
 - **Backup and restore on your terms** — manual or scheduled exports to a folder you choose,
   encrypted or plain, plus restorable migration snapshots.
+- **A guide inside the app** — press F1 or the question-mark button for a full English and Arabic
+  walkthrough of accounts, payments, reviews, statement scans, reports, backups and privacy.
 - **Fast where it matters** — FTS5 search, incremental list rendering, clipboard quick-add and a
   command palette (`Ctrl/Cmd + K`).
 - **English first, Arabic included** — the interface opens in English; the top bar switches the
@@ -105,7 +107,7 @@ Grab the latest installable from the [Releases](https://github.com/balnaimi/Subt
 | Windows | `Subtally-Setup-<version>.exe` |
 | macOS | `Subtally-<version>-mac-<arch>.dmg` |
 
-The release pipeline builds these with GitHub Actions from a version tag such as `v5.5.1`; the macOS DMG is produced by a separate workflow so macOS runner availability never blocks the release. Installers are currently
+The release pipeline builds these with GitHub Actions from a version tag such as `v5.6.0`; the macOS DMG is produced by a separate workflow so macOS runner availability never blocks the release. Installers are currently
 unsigned: on macOS, right-click the app and choose **Open** the first time; on Linux, mark the
 AppImage as executable:
 
