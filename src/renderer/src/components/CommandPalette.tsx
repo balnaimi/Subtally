@@ -33,7 +33,8 @@ export function CommandPalette({ open, onClose }: CommandPaletteProps) {
       { kind: 'nav', id: 'new', label: t('commandPalette.newAccount'), to: '/new' },
       { kind: 'nav', id: 'payments', label: t('nav.payments'), to: '/payments' },
       { kind: 'nav', id: 'insights', label: t('nav.insights'), to: '/insights' },
-      { kind: 'nav', id: 'settings', label: t('nav.settings'), to: '/settings' }
+      { kind: 'nav', id: 'settings', label: t('nav.settings'), to: '/settings' },
+      { kind: 'nav', id: 'guide', label: t('guide.open'), to: '/guide' }
     ],
     [t]
   )

@@ -81,6 +81,7 @@ export function Layout() {
     onPalette: () => setPaletteOpen(true),
     onNew: () => nav('/new'),
     onHelp: () => setHelpOpen(true),
+    onGuide: () => nav('/guide'),
     onCloseOverlay: () => {
       setPaletteOpen(false)
       setHelpOpen(false)
@@ -198,6 +199,15 @@ export function Layout() {
                 {t('nav.arabic')}
               </button>
             </div>
+
+            <Link
+              to="/guide"
+              className="icon-btn topbar-icon no-underline"
+              title={`${t('guide.open')} (F1)`}
+              aria-label={`${t('guide.open')} (F1)`}
+            >
+              <Icon name="help" size={16} />
+            </Link>
 
             <button
               type="button"

@@ -14,6 +14,7 @@ export function useGlobalShortcuts(opts: {
   onPalette: () => void
   onNew: () => void
   onHelp: () => void
+  onGuide: () => void
   paletteOpen: boolean
   helpOpen: boolean
   aboutOpen: boolean
@@ -24,6 +25,7 @@ export function useGlobalShortcuts(opts: {
     onPalette,
     onNew,
     onHelp,
+    onGuide,
     paletteOpen,
     helpOpen,
     aboutOpen,
@@ -47,6 +49,12 @@ export function useGlobalShortcuts(opts: {
         return
       }
 
+      if (e.key === 'F1') {
+        e.preventDefault()
+        onGuide()
+        return
+      }
+
       if (isTypingTarget(e.target)) return
 
       if (e.key === '?') {
@@ -63,5 +71,15 @@ export function useGlobalShortcuts(opts: {
 
     window.addEventListener('keydown', handler)
     return () => window.removeEventListener('keydown', handler)
-  }, [onPalette, onNew, onHelp, paletteOpen, helpOpen, aboutOpen, closeChoiceOpen, onCloseOverlay])
+  }, [
+    onPalette,
+    onNew,
+    onHelp,
+    onGuide,
+    paletteOpen,
+    helpOpen,
+    aboutOpen,
+    closeChoiceOpen,
+    onCloseOverlay
+  ])
 }

@@ -26,6 +26,12 @@ export function ShortcutsSection() {
           </kbd>{' '}
           — {t('shortcuts.help')}
         </li>
+        <li>
+          <kbd className="r-xs bordered bg-surface-2 px-s6 py-s2 mono fs-12">
+            {t('shortcuts.guideKeys')}
+          </kbd>{' '}
+          — {t('shortcuts.guide')}
+        </li>
       </ul>
     </section>
   )

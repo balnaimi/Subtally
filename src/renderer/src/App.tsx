@@ -31,6 +31,9 @@ const SettingsPage = lazy(() =>
   import('./pages/SettingsPage').then((m) => ({ default: m.SettingsPage }))
 )
 const ReviewPage = lazy(() => import('./pages/ReviewPage').then((m) => ({ default: m.ReviewPage })))
+const UserGuidePage = lazy(() =>
+  import('./pages/UserGuidePage').then((m) => ({ default: m.UserGuidePage }))
+)
 
 function PageFallback() {
   return (
@@ -116,6 +119,14 @@ export default function App() {
                   element={
                     <LazyPage>
                       <SettingsPage />
+                    </LazyPage>
+                  }
+                />
+                <Route
+                  path="guide"
+                  element={
+                    <LazyPage>
+                      <UserGuidePage />
                     </LazyPage>
                   }
                 />

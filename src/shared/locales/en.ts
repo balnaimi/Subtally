@@ -1065,7 +1065,8 @@ const en = {
     budgetLabel: 'Monthly limit',
     budgetPlaceholder: 'Leave empty to disable',
     shortcutsTitle: 'Keyboard shortcuts',
-    shortcutsHint: 'Works outside text fields. Press ? anywhere for the full list.',
+    shortcutsHint:
+      'Press ? for the shortcut list and F1 for the user guide. Single-key shortcuts work outside text fields.',
     closeActionTitle: 'When closing the window',
     closeActionHint: 'Choose what happens when you click the window close button (X).',
     closeActionAsk: 'Ask every time',
@@ -1439,15 +1440,384 @@ const en = {
   },
   shortcuts: {
     title: 'Keyboard shortcuts',
-    subtitle: 'Available from any screen (except while typing in a field).',
+    subtitle:
+      'Most shortcuts work anywhere; single-key shortcuts are ignored while typing in a field.',
     palette: 'Open command palette',
     paletteKeys: 'Ctrl+K',
     new: 'Add new account',
     newKeys: 'n',
-    help: 'Show this help',
+    help: 'Show keyboard shortcuts',
     helpKeys: '?',
+    guide: 'Open the user guide',
+    guideKeys: 'F1',
     escape: 'Close palette or dialog',
     escapeKeys: 'Esc'
+  },
+  guide: {
+    open: 'Open user guide',
+    eyebrow: 'Help',
+    title: 'User guide',
+    subtitle:
+      'A practical walkthrough of Subtally, from the first account to backups, reviews and receipts.',
+    version: 'Covers Subtally v{{version}}',
+    contents: 'On this page',
+    quickTitle: 'Quick start',
+    quickBody: 'New here? These four actions cover the essentials.',
+    quick: {
+      accounts: 'Add an account',
+      import: 'Import or scan',
+      review: 'Review accounts',
+      backup: 'Set up backups'
+    },
+    supportTitle: 'Need a hand?',
+    supportBody:
+      'If something here is unclear or the app does something unexpected, ask on GitHub Discussions or open a GitHub issue. Please do not post personal account data in public.',
+    supportDiscussions: 'GitHub Discussions',
+    supportIssues: 'Report an issue',
+    sections: {
+      start: {
+        title: 'Start here',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Subtally is a private, offline desktop tracker for every online account you use, free or paid. It keeps renewal dates, payment details, budgets, receipts and reports on this device.'
+          },
+          {
+            type: 'steps',
+            items: [
+              'Finish the short setup: choose your primary currency, optionally set an app-lock PIN and add a payment method if you use one.',
+              'Open My accounts and choose Add. Pick Currently free for an account with no payment, or With payment for a subscription or one-time purchase.',
+              'Enter the service name and whatever details you know. You can complete the rest later by editing the account.',
+              'Use Review accounts now and then, and turn on automatic backups once the data matters to you.'
+            ]
+          },
+          {
+            type: 'bullets',
+            items: [
+              'The interface opens in English. Switch between English and Arabic from the top bar at any time.',
+              'Use the search button (Ctrl/Cmd+K) or keyboard shortcuts to move faster; this guide opens with F1 or the question-mark button in the top bar.'
+            ]
+          },
+          {
+            type: 'note',
+            text: 'Nothing is uploaded to a cloud. To move your data to another computer, use a backup file from Settings → Backup & export.'
+          }
+        ]
+      },
+      home: {
+        title: 'Home',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Home is the daily overview: what is due, what needs action and what changed recently.'
+          },
+          {
+            type: 'bullets',
+            items: [
+              'The stat cards show active accounts, accounts due this month, accounts due within 30 days and recurring billing accounts.',
+              'Needs your attention collects reached due dates, upcoming due dates, free trials ending soon and cards expiring within three months. Use Mark paid when a payment is complete.',
+              'The cash-flow summary groups due amounts by schedule in your primary currency. Pin the accounts you check most often and they appear on Home.',
+              'The budget banner appears when a monthly limit is set. Adjust the limit from Home or from Settings → App settings.'
+            ]
+          },
+          {
+            type: 'note',
+            text: 'Home is about upcoming and overdue money. For past payments and yearly totals, open Insights.'
+          }
+        ]
+      },
+      accounts: {
+        title: 'Accounts and subscriptions',
+        blocks: [
+          {
+            type: 'p',
+            text: 'My accounts is the full list of your accounts. Each one can be free or paid, and the payment mode can be changed later from the account page.'
+          },
+          {
+            type: 'bullets',
+            items: [
+              'Choose Currently free for a login with no payment. Free accounts can still hold login details, notes, holder, category and tags.',
+              'For paid accounts choose With payment, then Recurring or One-time. Set the amount, currency, interval, start date and next due date.',
+              'Account holder is a free-form name for the person who uses the account: you, a family member or a friend. Account is a separate label for telling apart two logins on the same site.',
+              'Trial end date and auto-renew are optional; they control trial reminders and Home indicators.',
+              'Website, login username, email, phone and recovery contact are optional. Passwords are never requested or stored.',
+              'Use the search box, the All / Due soon / Overdue chips and Filter & sort to narrow by title, site, holder, email, category, tag, currency, platform, payment status or due window.'
+            ]
+          },
+          {
+            type: 'p',
+            text: 'Open any row to see its details. There you can edit it, record payments, attach receipts, merge a duplicate, review the audit trail, pause it, mark it cancelled or delete it.'
+          },
+          {
+            type: 'note',
+            text: 'Paused accounts stay saved but leave due dates, reminders and projections. Deleted from sites keeps accounts you can no longer sign in to; Trash holds accounts deleted by mistake.'
+          }
+        ]
+      },
+      payments: {
+        title: 'Payments, methods and receipts',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Subtally records payments and stores the payment methods you use. It never connects to a bank or charges a card.'
+          },
+          {
+            type: 'bullets',
+            items: [
+              'Add wallets or services and cards from Payment methods. A card keeps the brand, last four digits, expiry and an optional description; the full card number is never requested.',
+              'Link the payment method to an account in the account form. Cards close to expiry appear on Home.',
+              'From an account page, use Record payment to save a payment and optionally advance the next due date. Recurring accounts can also generate past payments for a date range.',
+              'Mark paid is the fast action on Home, the accounts list and the account page. For recurring accounts it records a payment and moves the schedule forward.',
+              'Payment history keeps every saved payment. Accounts that were cancelled or had payment tracking stopped remain readable.'
+            ]
+          },
+          {
+            type: 'p',
+            text: 'Receipts and attachments: on the account page, use Receipts and attachments → Add files. PNG, JPEG, WebP and PDF files up to 10 MB each are accepted. Open with the system viewer or remove an attachment after confirmation. Attachments are stored in the local database, follow the account into Trash and merges, and are included in backups.'
+          },
+          {
+            type: 'note',
+            text: 'Deleting an account moves its payments, audit changes and receipts to Trash for 30 days.'
+          }
+        ]
+      },
+      review: {
+        title: 'Review accounts',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Review accounts is a guided pass over every active account, free and paid. It is useful after a price change, at the end of a trial or once a month.'
+          },
+          {
+            type: 'steps',
+            items: [
+              'Open Review accounts from My accounts, the command palette or the page itself.',
+              'For each account choose Still using — keep, Pause, Cancel subscription or Delete account. Cancel and delete ask for confirmation.',
+              'The session ends with a summary of what changed and the monthly recurring cost you paused or removed.'
+            ]
+          },
+          {
+            type: 'bullets',
+            items: [
+              'The queue starts with the accounts you have not reviewed for the longest time, and every decision saves the review date.'
+            ]
+          },
+          {
+            type: 'note',
+            text: 'Pause keeps the account and its history but removes it from due dates and reminders. Cancel marks the subscription as ended. Delete moves the account to Trash for 30 days.'
+          }
+        ]
+      },
+      import: {
+        title: 'Import accounts',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Bring existing logins in from a password manager without copying them by hand.'
+          },
+          {
+            type: 'bullets',
+            items: [
+              'Supported CSV exports: Chrome, Edge, Firefox, Bitwarden, 1Password, KeePassXC and generic CSV.',
+              'Open Settings → Backup & export → Import accounts, choose the file and check the preview. It shows detected format, entries, ready accounts, duplicates and skipped rows.',
+              'Only the site name, URL, username or email and notes are read. Password columns are ignored and never saved.',
+              'Keep Skip accounts that already exist on to avoid duplicates. Imported accounts start as free accounts; open one later to enable payment tracking.'
+            ]
+          },
+          {
+            type: 'note',
+            text: 'Files are processed on this device. A file larger than 5 MB is rejected.'
+          }
+        ]
+      },
+      scan: {
+        title: 'Scan a bank or card statement',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Use a statement to find merchants that charge you on a repeating schedule, including ones you forgot to add.'
+          },
+          {
+            type: 'steps',
+            items: [
+              'Export a CSV statement with date, description and amount (or debit) columns.',
+              'Open Settings → Backup & export → Scan a bank or card statement and choose the file.',
+              'Review each merchant: occurrences, rhythm, last charge, statement amount and any possible match in your accounts.',
+              'Choose Open account for a likely match, or Add account to start a new form with the merchant prefilled.'
+            ]
+          },
+          {
+            type: 'bullets',
+            items: [
+              'Three to twelve months works best. The scan needs at least two similar charges from the same merchant.',
+              'It recognises weekly, every-two-weeks, monthly, quarterly, every-six-months and yearly rhythms.',
+              'When a debit column exists, only debit rows are used. A type column that says credit is skipped. Ambiguous dates are read day-first unless the file clearly uses month-first.',
+              'Possible matches are suggestions based on shared words in account titles and website names. Check the account before you decide.'
+            ]
+          },
+          {
+            type: 'note',
+            text: 'The file is processed in memory on this device. Statement transactions are not stored; only accounts you choose to add are saved.'
+          }
+        ]
+      },
+      insights: {
+        title: 'Insights and reports',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Insights turns your saved accounts and payments into spending, timing and price-change views. It has four tabs: Summary, Calendar, Payment history and Year in review.'
+          },
+          {
+            type: 'bullets',
+            items: [
+              'Summary: next 12 months projection, possible double payments, possibly unused accounts, budgets by category and spending by holder.',
+              'Calendar: year and month views of due dates. Payment history: past payments filtered by month or account, with totals.',
+              'Year in review: total paid, number of payments, accounts paid, highest month, top accounts, month by month rows and recorded price changes.',
+              'Save as PDF on Year in review exports just the report. Exchange rates used for estimates can be refreshed or adjusted in Settings.'
+            ]
+          },
+          {
+            type: 'note',
+            text: 'Possible double payments and possibly unused accounts are hints. Open the account before merging or cancelling.'
+          }
+        ]
+      },
+      trash: {
+        title: 'Trash and recovery',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Deleting an account is recoverable. The account, its payment history, changes and receipts move to Trash.'
+          },
+          {
+            type: 'bullets',
+            items: [
+              'Open My accounts → Trash. Restore returns an account only when its saved record ID is free; if something else uses that ID, Subtally refuses instead of overwriting it.',
+              'Delete permanently removes one saved copy; Empty trash removes all of them. Both ask for confirmation.',
+              'Entries older than 30 days are removed automatically when Trash is opened.',
+              'The delete toast also offers immediate Undo. Trash is local and is not included in backups; a full replace from a backup clears it.'
+            ]
+          },
+          {
+            type: 'note',
+            text: 'Cancelled accounts are different: they stay in Deleted from sites and can be reactivated. Trash is for accounts you delete in Subtally.'
+          }
+        ]
+      },
+      backup: {
+        title: 'Backups and restore',
+        blocks: [
+          {
+            type: 'p',
+            text: 'A backup is a JSON file you control. It contains accounts, payments, categories, payment methods, tags, audit history, settings and receipts. Use it to move to another computer or recover from a mistake.'
+          },
+          {
+            type: 'steps',
+            items: [
+              'Open Settings → Backup & export.',
+              'Use Backup to save a file. Add a passphrase to encrypt it with AES-256; the app asks for that passphrase when restoring.',
+              'Enable Automatic backup, choose a folder and set how many dated copies to keep. The latest file is refreshed after data changes.',
+              'On another computer use Restore and pick the file. Replace everything wipes current data first and takes a safety copy; Merge adds data without deleting.'
+            ]
+          },
+          {
+            type: 'bullets',
+            items: [
+              'When an ID already exists in Merge, choose whether to keep the local record or replace it with the imported one. Similar accounts can be reviewed before merging.',
+              'Backups include receipts and use export format version 10. Older backups remain readable.',
+              'Recovery copies in the same tab hold snapshots taken before migrations and restores. Restore one from there if an upgrade or restore goes wrong.',
+              'The same tab also exports a CSV spreadsheet and an .ics calendar of due dates.'
+            ]
+          },
+          {
+            type: 'note',
+            text: 'An encrypted backup cannot be opened without its passphrase. Plain backups are readable JSON, so store them privately.'
+          }
+        ]
+      },
+      privacy: {
+        title: 'PIN, privacy and security',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Subtally is offline-first. Data lives in a local SQLite database and there is no account, cloud service or telemetry.'
+          },
+          {
+            type: 'bullets',
+            items: [
+              'Set an app-lock PIN in Settings → App settings. It is stored as a salted scrypt hash; attempts are rate-limited; idle auto-lock can be set to 1, 5, 15, 30 or 60 minutes or turned off.',
+              'With the PIN enabled, the app starts locked and locks again after the chosen idle time. The lock overlay keeps the open screen in memory until you unlock.',
+              'The clipboard is read only when you press Add from clipboard. Attachment previews are written to a temporary folder for the system viewer and the folder is cleared on the next start.',
+              'The only routine network request is the optional GitHub Releases update check. No analytics, crash reporting or cloud sync is included.',
+              'Diagnostics contains versions, counts, permission states and configuration flags but not account titles, notes, amounts, usernames or emails.'
+            ]
+          },
+          {
+            type: 'note',
+            text: 'Settings → Reset deletes all local data after a confirmation code and cannot be undone. Take a backup first.'
+          }
+        ]
+      },
+      settings: {
+        title: 'Settings and preferences',
+        blocks: [
+          {
+            type: 'p',
+            text: 'Settings has five tabs: App settings, Categories, Tags, Backup & export and Reset.'
+          },
+          {
+            type: 'bullets',
+            items: [
+              'App settings: language, appearance (system, light or dark), close behavior, monthly budget, keyboard shortcuts, primary currency, reminders, trial reminders, app-lock PIN, auto-lock, exchange rates, updates and diagnostics.',
+              'Desktop reminders can be turned on with a due window, trial reminders, weekly and monthly digests. Snooze quiets all desktop reminders for 1 day or 1 week without changing due dates.',
+              'When closing the window you can choose to ask every time, run in the background with a tray icon, or quit completely.',
+              'Categories and Tags organise accounts. Both can be managed with their account counts.',
+              'Backup & export: import accounts, statement scan, manual backup, automatic backup, CSV and iCalendar files, and recovery copies.',
+              'Reset: delete all local data after a generated confirmation code. Useful before handing over the computer or starting fresh.'
+            ]
+          },
+          {
+            type: 'note',
+            text: 'Language and theme can also be switched quickly from the top bar.'
+          }
+        ]
+      },
+      shortcuts: {
+        title: 'Shortcuts and daily tips',
+        blocks: [
+          {
+            type: 'p',
+            text: 'These shortcuts work from most screens. Ctrl applies on Windows and Linux; Cmd applies on macOS.'
+          },
+          {
+            type: 'bullets',
+            items: [
+              'Ctrl/Cmd + K — open the command palette.',
+              'N — add a new account.',
+              '? — show the keyboard shortcuts.',
+              'F1 — open this user guide.',
+              'Esc — close a dialog, palette or overlay.',
+              '/ — focus the search box on My accounts.'
+            ]
+          },
+          {
+            type: 'bullets',
+            items: [
+              'Use Add from clipboard on My accounts to paste a copied link and prefill the title and website.',
+              'Pin the accounts you check often so they appear on Home.',
+              'Run Review accounts after a trial ends or a price changes.',
+              'Run the statement scan when you suspect a subscription is missing.',
+              'Turn on Automatic backup into a folder you control and test a restore now and then.'
+            ]
+          },
+          {
+            type: 'note',
+            text: 'The command palette searches your accounts and also jumps to pages.'
+          }
+        ]
+      }
+    }
   },
   budget: {
     title: 'Monthly budget',

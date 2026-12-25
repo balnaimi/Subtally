@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next'
+import { Link } from 'react-router-dom'
 
 interface ShortcutsHelpDialogProps {
   open: boolean
@@ -13,6 +14,7 @@ export function ShortcutsHelpDialog({ open, onClose }: ShortcutsHelpDialogProps)
     { keys: t('shortcuts.paletteKeys'), desc: t('shortcuts.palette') },
     { keys: t('shortcuts.newKeys'), desc: t('shortcuts.new') },
     { keys: t('shortcuts.helpKeys'), desc: t('shortcuts.help') },
+    { keys: t('shortcuts.guideKeys'), desc: t('shortcuts.guide') },
     { keys: t('shortcuts.escapeKeys'), desc: t('shortcuts.escape') }
   ]
 
@@ -35,9 +37,14 @@ export function ShortcutsHelpDialog({ open, onClose }: ShortcutsHelpDialogProps)
             </div>
           ))}
         </dl>
-        <button type="button" className="btn btn-primary mt-s20 full" onClick={onClose}>
-          {t('common.confirm')}
-        </button>
+        <div className="mt-s20 row gap-s8">
+          <Link to="/guide" className="btn btn-secondary grow no-underline" onClick={onClose}>
+            {t('guide.open')}
+          </Link>
+          <button type="button" className="btn btn-primary grow" onClick={onClose}>
+            {t('common.confirm')}
+          </button>
+        </div>
       </div>
     </div>
   )
