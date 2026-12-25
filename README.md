@@ -20,8 +20,8 @@
 
 Subtally is a desktop app that keeps every subscription, trial, renewal and payment method in one
 calm, private workspace. There is no account to create, no server to trust and no telemetry: your
-data lives in a local SQLite database, and the only network request the app makes is an optional
-update check against GitHub Releases.
+data lives in a local SQLite database, and the only network requests the app makes are update
+checks against GitHub Releases and update downloads you start yourself.
 
 The 5.0 release is a complete relaunch: a new name, a new transparent-background icon, the
 **Tally** design system (cool paper, ink, electric cobalt and acid lime), and a top command bar
@@ -92,6 +92,9 @@ If it helps you the way it helped me, it has done its job. Happy tallying.
   encrypted or plain, plus restorable migration snapshots.
 - **A guide inside the app** — press F1 or the question-mark button for a full English and Arabic
   walkthrough of accounts, payments, reviews, statement scans, reports, backups and privacy.
+- **Updates without the browser** — Subtally checks GitHub Releases automatically, downloads the
+  right installer for this computer inside the app with progress and cancellation, verifies its
+  SHA-256 checksum, and lets you open it when you are ready. Updates never install silently.
 - **Fast where it matters** — FTS5 search, incremental list rendering, clipboard quick-add and a
   command palette (`Ctrl/Cmd + K`).
 - **English first, Arabic included** — the interface opens in English; the top bar switches the
@@ -107,7 +110,7 @@ Grab the latest installable from the [Releases](https://github.com/balnaimi/Subt
 | Windows | `Subtally-Setup-<version>.exe` |
 | macOS | `Subtally-<version>-mac-<arch>.dmg` |
 
-The release pipeline builds these with GitHub Actions from a version tag such as `v5.6.0`; the macOS DMG is produced by a separate workflow so macOS runner availability never blocks the release. Installers are currently
+The release pipeline builds these with GitHub Actions from a version tag such as `v5.7.0`; the macOS DMG is produced by a separate workflow so macOS runner availability never blocks the release. Installers are currently
 unsigned: on macOS, right-click the app and choose **Open** the first time; on Linux, mark the
 AppImage as executable:
 
@@ -117,7 +120,10 @@ chmod +x Subtally-*.AppImage
 ```
 
 The app checks for newer releases through the GitHub Releases API and never blocks on the network.
-Failures can be ignored; the rest of the app keeps working offline.
+When an update is available, **Download update** fetches the matching installer, verifies its
+published SHA-256 checksum and saves it to your Downloads folder. You can open it from the update
+dialog, or reveal it in the folder and run it later. Failures can be ignored; the rest of the app
+keeps working offline.
 
 ## Screenshots
 

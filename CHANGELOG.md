@@ -18,6 +18,33 @@ GitHub release.
 
 ## [Unreleased]
 
+## [5.7.0] - 2026-12-25
+
+### Added
+
+- **In-app update downloads.** When a newer release exists, **Download update** now downloads the
+  matching Linux AppImage, Windows Setup or macOS DMG inside Subtally with progress, cancellation
+  and a remaining-bytes readout. The app streams the file to a `.part` path, verifies it against
+  the release's published SHA-256 sidecar, and only then moves it into your Downloads folder (or an
+  app-managed update folder when Downloads is unavailable). After verification you can open the
+  installer/DMG/AppImage or reveal it in its folder.
+- **Shared update state.** The update dialog, top banner and Settings all use the same download
+  state, so progress and completion remain visible wherever you start or reopen the update.
+- **Guide and privacy documentation.** The built-in user guide has a new Updates section, and the
+  README, privacy page, architecture notes and landing page now describe the user-started download
+  flow.
+
+### Changed
+
+- The update banner, dialog and Settings no longer send you to the release page for a normal
+  update. **Open download page** remains as a fallback for platforms without a matching asset.
+- Downloads are verified and never installed silently; installation only begins when you open the
+  downloaded file.
+- The update dialog now takes the running version from the main process instead of a build-time
+  fallback, so it cannot show a stale version after an upgrade.
+- Release notes in the update dialog now strip inline Markdown markers, and English notes are
+  left-aligned inside the Arabic interface.
+
 ## [5.6.0] - 2026-12-25
 
 ### Added

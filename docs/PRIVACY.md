@@ -30,13 +30,19 @@ The old files are left in place and are never modified by the copy.
 
 ## Network activity
 
-The app is offline-first. The only routine network request is an optional update check:
+The app is offline-first. Its only network requests are update checks and an update download you
+explicitly start:
 
 - `GET https://api.github.com/repos/balnaimi/Subtally/releases?per_page=30`
   with no authentication, no query parameters carrying account data and no cookies.
-- Release notes and asset links come from the public GitHub release. Clicking a download or source
-  link opens the URL in your default browser.
-- The app degrades silently when this request fails and keeps working offline.
+- Release notes, asset links and SHA-256 sidecars come from the public GitHub release.
+- When you choose **Download update**, the app downloads the matching installer, DMG or AppImage
+  and its `.sha256` sidecar from GitHub over HTTPS, verifies the checksum, and saves the file to
+  your Downloads folder (or the app's update folder when Downloads is unavailable). Partial files
+  are deleted on failure or cancellation.
+- Opening a release/source link uses your default browser. The app never downloads or runs an
+  update without your action, and it never installs one silently.
+- The app degrades silently when the check fails and keeps working offline.
 
 The GitHub pages website loads its fonts and scripts from the same GitHub Pages origin. There are no
 analytics scripts, advertising pixels, third-party embeds or external font CDNs. The public site

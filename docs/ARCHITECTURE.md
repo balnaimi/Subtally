@@ -60,6 +60,8 @@ bridge is the only way the renderer can reach the main process; it is typed in
 - `shell.openExternal` only accepts `http:`, `https:` and `mailto:` URLs.
 - PINs are stored as salted scrypt hashes; attempts are rate-limited.
 - The update checker reads public GitHub Releases over HTTPS and degrades silently when offline.
+- Update downloads are started by the user, limited to the selected release asset, streamed to
+  disk, and verified against the release's SHA-256 sidecar before they are kept.
 - No token or credential is baked into the app. The repository's GitHub token is not stored in the
   project; the app needs no token at runtime.
 
@@ -68,8 +70,17 @@ bridge is the only way the renderer can reach the main process; it is typed in
 `src/main/updates.ts` calls
 `https://api.github.com/repos/balnaimi/Subtally/releases?per_page=30`, filters out drafts and
 prereleases, picks the newest semantic version and selects the asset matching the running platform
-(AppImage/DEB on Linux, EXE/MSI on Windows, DMG/ZIP on macOS). A failure returns `hasUpdate: false`
-with a network marker; the UI reports it quietly.
+(AppImage/DEB on Linux, EXE/MSI on Windows, DMG/ZIP on macOS) and architecture. Asset selection and
+checksum parsing live in `src/main/updateAssets.ts`. A failure returns `hasUpdate: false` with a
+network marker; the UI reports it quietly.
+
+`src/main/updateDownload.ts` resolves the selected version again from the same public metadata
+rather than trusting a URL from the renderer. It streams the asset to a `.part` file, hashes it
+while writing, verifies the `.sha256` sidecar, and only then renames it into the Downloads folder.
+Cancellation aborts the request and removes the partial file. The renderer store in
+`src/renderer/src/lib/updateDownload.ts` shares progress and completion across the update dialog,
+the update banner and Settings. Downloaded files are only opened when the user chooses **Open
+update**; the app does not run or install updates automatically.
 
 The release tag is `v<version>`. `.github/workflows/release.yml` builds the Linux and Windows
 artifacts on tag push and publishes them through `softprops/action-gh-release`; the separate
