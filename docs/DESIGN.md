@@ -55,17 +55,18 @@ the required WOFF2 files into `site/assets/fonts/`. There is no Google Fonts or 
 
 ## Shell
 
-The desktop shell is a responsive **top command bar**:
+The desktop shell uses a **top command bar** sized for desktop windows:
 
 - Brand lockup (tally mark + wordmark with a lime dot + short descriptor).
 - Navigation pills: Home, My Accounts, Payment Methods, Spending & Calendar, Settings.
 - Quick actions: command palette trigger, Add account, update badge, tri-state theme switch,
   English/Arabic switch and About.
 
-Below 1360px the navigation wraps onto its own row; the page itself scrolls below a sticky header.
+Below 1180px the navigation wraps onto its own row; the page itself scrolls below a sticky header.
 The app footer is a thin status line with the wordmark/version and auto-backup status. Onboarding
 uses a split brand panel + form panel layout, and the main window, loading screen and lock screen all
-use the same icon and colour language.
+use the same icon and colour language. The app is desktop-only: phone layouts, mobile metadata and
+touch-first flows are intentionally absent.
 
 ## Surfaces and components
 

@@ -62,7 +62,7 @@ export function AccountRow({
     <div
       role="button"
       tabIndex={0}
-      className={`panel-row ${needsPaid ? 'ring-needs-pay' : ''} ${tone ? dueListRowHighlightClass(tone) : ''}`.trim()}
+      className={`panel-row accounts-row ${needsPaid ? 'ring-needs-pay' : ''} ${tone ? dueListRowHighlightClass(tone) : ''}`.trim()}
       onClick={() => onOpen(s.id)}
       onKeyDown={(e) => {
         if (e.key === 'Enter' || e.key === ' ') {
@@ -71,7 +71,7 @@ export function AccountRow({
         }
       }}
     >
-      <div className="row min-0 gap-s8 lg-col-span-1">
+      <div className="row min-0 gap-s8">
         <PinToggleButton
           pinned={Boolean(s.is_pinned)}
           variant="compact"
@@ -133,7 +133,7 @@ export function AccountRow({
         </div>
       </div>
 
-      <div className="hidden center-text fs-11 lg-block">
+      <div className="center-text fs-11">
         {free ? (
           <span className={`tag ${payBadgeClass(accountPaymentStatus(s))}`}>
             {t(accountPaymentStatusI18nKey(accountPaymentStatus(s)))}
@@ -143,9 +143,9 @@ export function AccountRow({
         )}
       </div>
 
-      <div className="row row-between gap-s8 lg-block lg-center-text">
+      <div className="row row-center-x gap-s8">
         {free ? (
-          <span className="soft lg-center-text">—</span>
+          <span className="soft">—</span>
         ) : (
           <DualCurrencyAmounts
             size="xs"
@@ -153,12 +153,12 @@ export function AccountRow({
             originalCode={s.currency_code}
             approxAmount={showApprox ? s.amount_qar_snapshot : null}
             approxCode={primaryCode}
-            className="lg-items-center"
+            className="items-center"
           />
         )}
       </div>
 
-      <div className="row row-between gap-s8 fs-11 lg-block lg-center-text">
+      <div className="center-text fs-11">
         {free || !s.next_due_date ? (
           <span className="soft">—</span>
         ) : (
@@ -171,10 +171,7 @@ export function AccountRow({
         )}
       </div>
 
-      <div
-        className="row row-between gap-s8 lg-justify-center"
-        onClick={(e) => e.stopPropagation()}
-      >
+      <div className="row row-center-x gap-s8" onClick={(e) => e.stopPropagation()}>
         {needsPaid ? (
           <button
             type="button"
@@ -206,10 +203,9 @@ export function AccountRow({
             {t('list.summaryDueSoon')}
           </span>
         )}
-        <Icon name="chevron" size={16} className="muted lg-hidden" />
       </div>
 
-      <Icon name="chevron" size={16} className="muted hidden lg-block" />
+      <Icon name="chevron" size={16} className="muted" />
     </div>
   )
 }

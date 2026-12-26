@@ -23,6 +23,9 @@ calm, private workspace. There is no account to create, no server to trust and n
 data lives in a local SQLite database, and the only network requests the app makes are update
 checks against GitHub Releases and update downloads you start yourself.
 
+Subtally is a desktop-only application for Linux, Windows and macOS. There is no mobile app or
+phone layout.
+
 The 5.0 release is a complete relaunch: a new name, a new transparent-background icon, the
 **Tally** design system (cool paper, ink, electric cobalt and acid lime), and a top command bar
 instead of the old sidebar. English is now the default language; Arabic ships as a full translation.
@@ -110,7 +113,7 @@ Grab the latest installable from the [Releases](https://github.com/balnaimi/Subt
 | Windows | `Subtally-Setup-<version>.exe` |
 | macOS | `Subtally-<version>-mac-<arch>.dmg` |
 
-The release pipeline builds these with GitHub Actions from a version tag such as `v5.7.0`; the macOS DMG is produced by a separate workflow so macOS runner availability never blocks the release. Installers are currently
+The release pipeline builds these with GitHub Actions from a version tag such as `v5.7.1`; the macOS DMG is produced by a separate workflow so macOS runner availability never blocks the release. Installers are currently
 unsigned: on macOS, right-click the app and choose **Open** the first time; on Linux, mark the
 AppImage as executable:
 
@@ -141,7 +144,7 @@ The redesign is a fresh system rather than a reskin:
   Every colour is a token in `src/renderer/src/styles/global.css`, including a full dark theme.
 - **Typography** — Sora for display, Manrope for interface text and IBM Plex Sans Arabic for the
   Arabic locale. All fonts are bundled; nothing is fetched from a CDN.
-- **Shell** — a responsive top command bar with navigation pills, search, a quick-add button, a
+- **Shell** — a desktop top command bar with navigation pills, search, a quick-add button, a
   tri-state theme switch and the language switch. The old fixed sidebar is gone.
 - **Icon** — four tally bars crossed by a lime slash on a transparent background. The source lives
   at [`build/icon.svg`](build/icon.svg); `npm run gen:icon` exports PNG, ICO and ICNS assets.

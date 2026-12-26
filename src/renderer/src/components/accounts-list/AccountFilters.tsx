@@ -58,7 +58,7 @@ export function AccountFilters({
   const { t } = useTranslation()
 
   return (
-    <div className="grid gap-s8 bordered-t bordered px-s12 py-s8 grid-cols-2 lg-grid-4">
+    <div className="grid-4 gap-s8 bordered-t bordered px-s12 py-s8">
       <div>
         <label className="label" htmlFor="list-email-filter">
           {t('accounts.filterByEmail')}

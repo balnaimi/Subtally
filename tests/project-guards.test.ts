@@ -104,6 +104,64 @@ describe('stylesheet contract', () => {
   })
 })
 
+describe('desktop-only application', () => {
+  it('ships no mobile viewport metadata or touch-only activity handling', () => {
+    const html = readFileSync(join(ROOT, 'src/renderer/index.html'), 'utf8')
+    expect(html).not.toMatch(/name=["']viewport["']/i)
+    expect(html).not.toContain('apple-touch-icon')
+    const pinGate = readFileSync(join(RENDERER, 'components/PinGate.tsx'), 'utf8')
+    expect(pinGate).not.toContain("'touchstart'")
+  })
+
+  it('has no phone-width layouts or responsive column-hiding in the app', () => {
+    const narrowBreakpoints = [...css.matchAll(/@media\s*\(max-width:\s*(\d+)px\)/g)]
+      .map((match) => Number(match[1]))
+      .filter((width) => width <= 900)
+    expect(narrowBreakpoints).toEqual([])
+    expect(css).not.toMatch(/pointer:\s*coarse|hover:\s*none|env\(safe-area-inset/)
+    expect(css).not.toMatch(
+      /\.lg-(?:hidden|block|flex|items-center|justify-between|justify-center|center-text|grid-4|col-span-1)\b/
+    )
+    const offenders = walk(RENDERER)
+      .filter((file) => /\.tsx?$/.test(file))
+      .filter((file) =>
+        /\blg-(?:hidden|block|flex|items-center|justify-between|justify-center|center-text|grid-4|col-span-1)\b/.test(
+          readFileSync(file, 'utf8')
+        )
+      )
+      .map((file) => file.replace(`${RENDERER}/`, ''))
+    expect(offenders).toEqual([])
+  })
+
+  it('enforces a desktop minimum window size', () => {
+    const main = readFileSync(join(ROOT, 'src/main/index.ts'), 'utf8')
+    const width = Number(/minWidth:\s*(\d+)/.exec(main)?.[1])
+    const height = Number(/minHeight:\s*(\d+)/.exec(main)?.[1])
+    expect(width).toBeGreaterThanOrEqual(1024)
+    expect(height).toBeGreaterThanOrEqual(640)
+  })
+
+  it('has no mobile runtime or packaging targets', () => {
+    const pkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8')) as {
+      dependencies?: Record<string, string>
+      devDependencies?: Record<string, string>
+      scripts?: Record<string, string>
+    }
+    const dependencies = [
+      ...Object.keys(pkg.dependencies ?? {}),
+      ...Object.keys(pkg.devDependencies ?? {})
+    ]
+    expect(
+      dependencies.filter((name) => /^(?:@?capacitor|@?cordova|react-native|expo)/i.test(name))
+    ).toEqual([])
+    expect(
+      Object.keys(pkg.scripts ?? {}).filter((name) => /android|ios|mobile/i.test(name))
+    ).toEqual([])
+    const builder = readFileSync(join(ROOT, 'electron-builder.yml'), 'utf8')
+    expect(builder).not.toMatch(/android|ios|mobile/i)
+  })
+})
+
 describe('English-first project', () => {
   const ARABIC = /[\u0600-\u06ff]/
   const TEXT_FILE = /\.(ts|tsx|js|mjs|cjs|json|md|yml|yaml|html|css|txt|cff)$/

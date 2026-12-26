@@ -32,7 +32,7 @@ export function AccountsTable({
 
   return (
     <div className="panel">
-      <div className="list-row upper">
+      <div className="list-row accounts-row upper">
         <span>{t('list.colAccount')}</span>
         <span className="center-text">{t('list.colPayDue')}</span>
         <span className="center-text">{t('list.amountAndApprox', { code: primaryCode })}</span>

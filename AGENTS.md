@@ -13,6 +13,9 @@ other pre-5.0 visual language. The public landing page in `site/` is deployed to
 
 - **English first.** New installs open in English. Language choice is persisted and switchable from
   the top bar or Settings.
+- **Desktop only.** Subtally is an Electron desktop app for Linux, Windows and macOS. Do not add
+  mobile or phone layouts, touch-first flows or mobile packaging. Keep the interface and minimum
+  window size designed for desktop use.
 - **English-only source.** Code, comments, tests, documentation, commit messages and release notes
   are English. Arabic lives only in `src/shared/locales/ar.ts` and `site/locales/ar.json`. A guard
   test enforces this.
@@ -36,7 +39,7 @@ other pre-5.0 visual language. The public landing page in `site/` is deployed to
   accents (`--accent`). Light and dark themes share the same semantic tokens.
 - Type: Sora for display, Manrope for UI, IBM Plex Sans Arabic for Arabic. Do not remove the bundled
   font imports in `src/renderer/src/main.tsx`.
-- Shell: a responsive top command bar (`.topbar`) with navigation pills and a language switch. The
+- Shell: a desktop top command bar (`.topbar`) with navigation pills and a language switch. The
   old `.sidebar` shell is intentionally gone.
 - The app icon is a transparent-background tally mark. Edit `build/icon.svg`, then run
   `npm run gen:icon`; never edit generated PNG/ICO/ICNS files by hand.

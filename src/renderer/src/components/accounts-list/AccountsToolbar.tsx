@@ -26,7 +26,7 @@ export function AccountsToolbar({
 
   return (
     <div className="sticky-toolbar">
-      <div className="row gap-s8 lg-items-center lg-justify-between">
+      <div className="row row-between gap-s8">
         <label className="search-box max-w-xl grow">
           <Icon name="search" size={16} />
           <input

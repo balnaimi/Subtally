@@ -537,8 +537,8 @@ function createWindow(): void {
   win = new BrowserWindow({
     width: 1200,
     height: 780,
-    minWidth: 800,
-    minHeight: 560,
+    minWidth: 1024,
+    minHeight: 640,
     show: false,
     autoHideMenuBar: true,
     title: 'Subtally',

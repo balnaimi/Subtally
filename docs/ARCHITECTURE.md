@@ -25,6 +25,8 @@ src/
   and the saved theme before the app shell renders.
 - The built-in user guide is a lazy `/guide` route. Its English and Arabic content lives in the
   locale bundles, so the guide follows the active interface language.
+- The app is desktop-only. The `BrowserWindow` minimum is 1024 × 640, and the interface has no
+  phone-width layouts, mobile viewport metadata or responsive column-hiding.
 
 ## Data layer
 

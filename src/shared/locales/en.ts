@@ -1515,6 +1515,7 @@ const en = {
           {
             type: 'bullets',
             items: [
+              'Subtally is a desktop-only app for Linux, Windows and macOS; there is no mobile version.',
               'The interface opens in English. Switch between English and Arabic from the top bar at any time.',
               'Use the search button (Ctrl/Cmd+K) or keyboard shortcuts to move faster; this guide opens with F1 or the question-mark button in the top bar.'
             ]

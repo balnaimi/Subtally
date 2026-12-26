@@ -1293,6 +1293,16 @@ tbody tr:last-child td {
   border-bottom: none;
 }
 
+.accounts-row {
+  display: grid;
+  grid-template-columns:
+    minmax(280px, 2.2fr) minmax(96px, 0.9fr) minmax(140px, 1.1fr)
+    minmax(88px, 0.8fr) minmax(100px, 0.9fr) 18px;
+  align-items: center;
+  gap: 12px;
+  padding-inline: 22px;
+}
+
 /* ==========================================================================
    8. Badges, tags, status
    ========================================================================== */
@@ -2067,7 +2077,7 @@ html[lang='ar'] .onboarding-title {
 }
 
 /* ==========================================================================
-   13. Responsive
+   13. Desktop window widths
    ========================================================================== */
 
 @media (max-width: 1500px) {
@@ -2106,129 +2116,6 @@ html[lang='ar'] .onboarding-title {
   .home-hero-mark {
     width: 140px;
     height: 140px;
-  }
-}
-
-@media (max-width: 900px) {
-  .main-inner {
-    padding: 20px;
-  }
-
-  .app-footer {
-    padding-inline: 20px;
-  }
-
-  .grid-2,
-  .grid-4,
-  .grid-auto {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .form-row {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .page-header {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .home-hero {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 28px;
-  }
-
-  .home-hero-mark {
-    display: none;
-  }
-
-  .onboarding {
-    grid-template-columns: minmax(0, 1fr);
-    overflow-y: auto;
-  }
-
-  .onboarding-brand {
-    min-height: 230px;
-    padding: 28px;
-  }
-
-  .onboarding-brand-title {
-    font-size: 34px;
-    margin-top: 8px;
-  }
-
-  .onboarding-brand-copy,
-  .onboarding-brand-foot {
-    display: none;
-  }
-
-  .onboarding-main {
-    padding: 24px 20px 32px;
-  }
-}
-
-@media (max-width: 760px) {
-  .topbar-actions {
-    gap: 5px;
-  }
-
-  .topbar-add span {
-    display: none;
-  }
-
-  .topbar-add {
-    width: 36px;
-    padding: 0;
-  }
-
-  .onboarding-card {
-    padding: 24px;
-  }
-
-  .update-notice {
-    align-items: flex-start;
-  }
-
-  .update-notice-actions {
-    width: 100%;
-    margin-inline-start: 0;
-  }
-}
-
-.lg-hidden,
-.lg-block,
-.lg-flex {
-  /* base declarations come from the element's own classes */
-}
-
-@media (min-width: 1024px) {
-  .lg-hidden {
-    display: none;
-  }
-  .lg-block {
-    display: block;
-  }
-  .lg-flex {
-    display: flex;
-  }
-  .lg-items-center {
-    align-items: center;
-  }
-  .lg-justify-between {
-    justify-content: space-between;
-  }
-  .lg-justify-center {
-    justify-content: center;
-  }
-  .lg-center-text {
-    text-align: center;
-  }
-  .lg-grid-4 {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-  .lg-col-span-1 {
-    grid-column: span 1 / span 1;
   }
 }
 
@@ -2328,6 +2215,9 @@ html[lang='ar'] .onboarding-title {
 }
 .row-start {
   align-items: flex-start;
+}
+.items-center {
+  align-items: center;
 }
 .row-end {
   align-items: flex-end;
@@ -2777,30 +2667,6 @@ html[lang='ar'] .onboarding-title {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-}
-
-@media (max-width: 900px) {
-  .guide-layout {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .guide-toc {
-    position: static;
-  }
-
-  .guide-toc-list {
-    flex-direction: row;
-    flex-wrap: wrap;
-  }
-
-  .guide-toc-link {
-    width: auto;
-    background: var(--surface-2);
-  }
-
-  .guide-content {
-    max-width: none;
-  }
 }
 
 @media print {

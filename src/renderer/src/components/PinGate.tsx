@@ -14,7 +14,7 @@ import { normalizePinAutoLockMinutes } from '../../../shared/pinAutoLock'
 import { LoadingScreen } from './LoadingScreen'
 import { SUBTALLY_MARK_SRC } from '../lib/publicAssets'
 
-const ACTIVITY_EVENTS = ['pointerdown', 'pointermove', 'keydown', 'wheel', 'touchstart'] as const
+const ACTIVITY_EVENTS = ['pointerdown', 'pointermove', 'keydown', 'wheel'] as const
 
 export function PinGate({ children }: { children: React.ReactNode }) {
   const { t } = useTranslation()
