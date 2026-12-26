@@ -18,6 +18,20 @@ GitHub release.
 
 ## [Unreleased]
 
+## [5.7.1] - 2026-12-26
+
+### Changed
+
+- **Desktop-only interface.** Removed the phone-width breakpoints, mobile viewport/touch metadata
+  and responsive column-hiding from the app. The account table now always shows its full desktop
+  columns, and the minimum BrowserWindow size is 1024 × 640. Breakpoints for supported desktop
+  window widths remain; there are no phone layouts.
+- The README, architecture notes, design notes and built-in guide now state that Subtally is a
+  desktop-only app for Linux, Windows and macOS. The public landing page remains a responsive
+  website.
+- Added guard tests that keep mobile metadata, phone breakpoints, responsive column-hiding and
+  mobile packaging out of the desktop app.
+
 ## [5.7.0] - 2026-12-25
 
 ### Added
