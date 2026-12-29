@@ -26,7 +26,10 @@ checks against GitHub Releases and update downloads you start yourself.
 Subtally is a desktop-only application for Linux, Windows and macOS. There is no mobile app or
 phone layout.
 
-> **Intended use.** Subtally is intended for personal use and learning.
+> **A personal project.** I built Subtally for myself and as a way to learn how to build software,
+> not as a general product for everyone. It follows my own needs rather than a roadmap for other
+> users, so it won't cover everyone's requirements. I share it publicly in case someone finds it
+> useful, wants something similar, or wants to learn from it too.
 
 The 5.0 release is a complete relaunch: a new name, a new transparent-background icon, the
 **Tally** design system (cool paper, ink, electric cobalt and acid lime), and a top command bar
