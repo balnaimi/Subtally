@@ -26,6 +26,8 @@ checks against GitHub Releases and update downloads you start yourself.
 Subtally is a desktop-only application for Linux, Windows and macOS. There is no mobile app or
 phone layout.
 
+> **Intended use.** Subtally is intended for personal use and learning.
+
 The 5.0 release is a complete relaunch: a new name, a new transparent-background icon, the
 **Tally** design system (cool paper, ink, electric cobalt and acid lime), and a top command bar
 instead of the old sidebar. English is now the default language; Arabic ships as a full translation.

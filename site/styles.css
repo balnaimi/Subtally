@@ -627,6 +627,14 @@ svg {
   text-transform: none;
 }
 
+.hero-use {
+  margin-top: 12px;
+  color: var(--text);
+  font-size: 0.82rem;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
 .hero-glow {
   position: absolute;
   border-radius: 50%;
